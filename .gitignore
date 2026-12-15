@@ -14,3 +14,17 @@ entrega/
 skills-lock.json
 .skill-lock.json
 .hallmark/
+
+# (15-dic-2026, seguridad) llaves, contraseñas y configuraciones locales: nunca entran al repositorio (SECURITY.md)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+local.properties
+google-services.json
+.env
+.env.*
+!.env.example
