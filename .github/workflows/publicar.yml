@@ -1,9 +1,12 @@
 name: Publicar Run Scooter (APK + GitHub Pages)
 on:
   push:
-    branches: [ccr-cbc7f0af-0306uo, main]
+    branches: [main]   # (15-dic, seguridad) solo main publica; antes también una rama vieja de trabajo
     paths: ['web/**', 'apk/**', '.github/workflows/publicar.yml', 'tools/verify.mjs', 'tools/comentarios-tragados.mjs']
   workflow_dispatch:
+# (15-dic, seguridad) el token solo lee; el trabajo que sube a gh-pages pide su permiso de escritura abajo
+permissions:
+  contents: read
 concurrency: { group: publicar, cancel-in-progress: false }
 jobs:
   apk:
