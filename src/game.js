@@ -735,7 +735,7 @@ function step(g, dt, inp) {
     g.items = g.items.filter(i => i.alive && i.s > cut);
     g.dels = g.dels.filter(d => d.s > cut - 12);
     g.xs = g.xs.filter(X => X.s > cut - 20); g.crs = g.crs.filter(c => !c.done || c.s > cut); g.shops = g.shops.filter(q => q.s > cut - 20);
-    g.nars = g.nars.filter(n => n.b > cut); g.parks = g.parks.filter(p => p[1] > cut); g.corners = g.corners.filter(c => c.s > cut - 40);
+    g.nars = g.nars.filter(n => n.b > cut); g.parks = g.parks.filter(p => p[1] > cut); g.corners = g.corners.filter(c => c.s > cut - 40); g.forks = g.forks.filter(f => f.b > cut);   /* (2.6) las bifurcaciones viejas ya no se acumulan */
     while (g.zt.length > 4 && g.zt[2].s < cut - 300) g.zt.shift();
     g.scen = g.scen.filter(sc => sc.s > cut - (sc.k === 'bld' || sc.k === 'hill' || sc.k === 'ped' ? 30 : 0));
   }

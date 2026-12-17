@@ -7,6 +7,6 @@ const files = [...pick('src'), ...pick('tools'), 'web/index.html', 'web/orbe/ind
 const ui = fs.readFileSync(path.join(root, 'src/ui.js'), 'utf8'), ver = (ui.match(/VERSION = '([\d.]+)'/) || [])[1];
 const lines = files.map(f => crypto.createHash('sha256').update(fs.readFileSync(path.join(root, f))).digest('hex') + '  ' + f);
 const total = crypto.createHash('sha256').update(lines.join('\n')).digest('hex');
-const txt = `Run Scooter · huellas SHA-256 de la obra\nVersión ${ver} · generado ${new Date().toISOString().slice(0, 10)}\nTitular: Juan Felipe Rico (ver AVISO-LEGAL.md)\nHuella del conjunto (sha256 de esta lista): ${total}\n\n${lines.join('\n')}\n`;
+const txt = `Run Scooter · huellas SHA-256 de la obra\nVersión ${ver} · generado ${new Date().toISOString().slice(0, 10)}\nTitular: el autor, cuenta de GitHub juanfeliperico369-stack (ver AVISO-LEGAL.md)\nHuella del conjunto (sha256 de esta lista): ${total}\n\n${lines.join('\n')}\n`;
 fs.mkdirSync(path.join(root, 'docs/legal'), { recursive: true }); fs.writeFileSync(path.join(root, 'docs/legal/HUELLAS.txt'), txt);
 console.log('docs/legal/HUELLAS.txt', files.length, 'archivos · conjunto', total.slice(0, 16));
