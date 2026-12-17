@@ -1,0 +1,7 @@
+# (2.6, seguridad) avisa cuando una acción fijada por SHA tiene versión nueva o un parche de seguridad
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
