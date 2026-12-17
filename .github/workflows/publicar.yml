@@ -75,7 +75,7 @@ jobs:
           rm -f "$RUNNER_TEMP"/*.jks
           "$BT/apksigner" verify --print-certs "out/$APK" | grep -E 'SHA-256|DN' | tee out/certificado.txt
           ls -la out
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: "apk-${{ matrix.ed }}", path: out, retention-days: 30 }
   pages:
     needs: apk
