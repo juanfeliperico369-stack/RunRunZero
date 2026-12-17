@@ -4,7 +4,39 @@ Corredor sin fin en 3D (estilo arcade) por una ciclovía con 9 vehículos: scoot
 Estética de la revista **EMSAY** (portada teal y crema, páginas amarilla, gris, roja, marino con naranja y mostaza) y la edición neón de **Doc Element**.
 Funciona **sin internet**, en un solo `index.html`, sin librerías externas (motor WebGL propio y audio sintetizado).
 
-**Jugar:** https://juanfeliperico369-stack.github.io/RunRunZero/ · **APK:** https://juanfeliperico369-stack.github.io/RunRunZero/RunScooter.apk
+## Descargas (versión 2.6.0)
+
+| Edición | Web | APK Android |
+|---|---|---|
+| **Original** (la idea del autor) | https://juanfeliperico369-stack.github.io/RunRunZero/ | https://juanfeliperico369-stack.github.io/RunRunZero/RunScooter.apk |
+| **Orbe** (pedidos con destino y mapa) | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/ | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/RunScooter-Orbe.apk |
+| **Anteriores** (2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
+
+Las dos ediciones son el mismo videojuego con firmas distintas, así que se instalan juntas en el teléfono. Detalles en
+`docs/proyecto/BIBLIA.md`. Derechos: `AVISO-LEGAL.md` y `docs/legal/`. Seguridad: `SECURITY.md`.
+
+## Novedades 2.6.0 (17‑dic‑2026)
+- **Edición Orbe**, la segunda versión:
+  - **pedidos con destino**: lleva el paquete 📦 a un barrio; en las esquinas una calle va hacia allá, y llegar rápido da más
+    puntos;
+  - **mapa de Orbe**, con los 15 barrios por descubrir (◉ 50 por cada uno nuevo);
+  - color propio y guardado aparte; la primera vez trae tu progreso de la Original.
+- **Arreglos en las dos ediciones**:
+  - margen de salto al salir de un borde y salto anticipado al caer: ya no sale un «truco a medias» que tumba;
+  - aviso de hielo y arena;
+  - los avisos salen en cola y no chocan al empezar;
+  - un segundo dedo no borra el deslizamiento;
+  - el perk Brazo largo muestra su alcance real;
+  - el andamio lleva letrero de obra;
+  - bajo el paraguas no se pega la caída rápida;
+  - botones de la portada de 44 px.
+- **Seguridad**:
+  - política CSP con la huella del script;
+  - importar partida validado;
+  - acciones de CI fijadas por SHA;
+  - pruebas en cada PR;
+  - APK de publicación no depurable y firmada con llave propia por edición;
+  - cachés sin conexión separadas.
 
 ## La historia
 EMSAY, la editorial del momento, necesita repartir sus revistas, periódicos, correo y pósters con «las nuevas nuevas» de la semana por **Orbe**, la ciudad donde caben todas las ciudades. Empiezas a pie y escalas vehículos mientras recuperas las 112 páginas perdidas (historia de Don Gustavo, farándula, noticias, libros, eventos y editorial).

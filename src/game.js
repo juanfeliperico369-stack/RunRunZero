@@ -129,7 +129,7 @@ function newGame(o) {
     p: { s: 0, x: LX(2), lane: 2, from: 2, laneT: -9, y: 0, vy: 0, gv: 0, gy: 0, v: 0, air: false, airT: 0, crouch: 0, fastFall: 0, jumps: 0, stumble: 0, slow: 1, inv: 0, alive: true, deadT: 0,
       magnet: 0, turbo: 0, x2: 0, glide: 0, shield: v.id === 'auto' ? 1 : 0, boost: 0, sl: 0, trickHit: 0, phase: 0, brake: 0, en: 0, tapT: 9, over: 0, trN: 0, trT: 9, grind: 0, grT: 0, inPark: 0 },
     obs: [], coins: [], items: [], scen: [], ev: [], lf: [0, 0, 0, 0], resv: [0, 0, 0, 0], sideBusy: [0, 0],
-    zt: [{ s: 0, z: o.ruta ? ZRUTA[0] : 0, ed: 0 }], zseq: o.ruta ? ZRUTA : null, ruta: o.ruta ? 1 : 0, corners: [], turns: 0, free: o.free ? 1 : 0, drI: 0, drB: 0, drills: 0, drP: 0, drCur: 0, drNeed: 1, falls: 0,
+    zt: [{ s: 0, z: o.ruta ? ZRUTA[0] : 0, ed: 0 }], zseq: o.ruta ? ZRUTA : null, ruta: o.ruta ? 1 : 0, ped: o.ped ? 1 : 0, dest: -1, pedN: 0, pedT: 0, corners: [], turns: 0, free: o.free ? 1 : 0, drI: 0, drB: 0, drills: 0, drP: 0, drCur: 0, drNeed: 1, falls: 0,
     xs: [], crs: [], nars: [], parks: [], shops: [], forks: [], fork: null, evt: o.evt || '', vs: v.spd * (1 + 0.02 * ((o.vup || {}).v || 0)), hk: v.hnd * (1 + 0.05 * ((o.vup || {}).h || 0)), pads: 0, forksN: 0, nar: null, park: null, pol: null, riv: null, _cars: [],
     genS: 42, scenS: -30, nextGate: 1000, nextSeg: o.free ? 30 : 520, segI: 0, nextCrit: 640, nextRiv: o.free ? 1e12 : 850, nextKio: 420,
     dels: [], deliv: 0, perf: 0, dStreak: 0, dBest: 0, nextDel: 105, stolen: 0, tuns: [], pet: !!o.pet, petSide: 1, edition: 0, score: 0, coinsRun: 0, starsRun: 0, clues: 0, gifts: 0, jumps: 0, ducks: 0, tricks: 0, powers: 0, trucks: 0,
@@ -195,6 +195,7 @@ function genSeg(g) {
     if (g.resv.some(x => x > C - 10)) { g.nextSeg = Math.max(...g.resv) + 12; return; }
     const z = zinfo(g, C).z, o = [], sq = g.zseq || ZSEQ, kz = Math.max(0, sq.indexOf(z)); for (let i = 1; i < sq.length; i++) o.push(sq[(kz + i) % sq.length]);
     for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = o[i]; o[i] = o[j]; o[j] = t; }
+    if (g.ped && g.dest >= 0 && g.dest !== z && o[0] !== g.dest && o[1] !== g.dest && g.xr() < 0.6) o[g.xr() < 0.5 ? 0 : 1] = g.dest;   /* (Edición Orbe) una de las calles suele llevar al barrio del pedido */
     const nL = r() < 0.5 ? 1 : 2, nR = r() < 0.65 ? 3 - nL : nL;
     g.corners.push({ s: C, z, L: { z: o[0], n: nL }, R: { z: o[1], n: nR }, done: 0, ai: null });
     g.sideBusy[0] = g.sideBusy[1] = C + 12;
@@ -432,6 +433,13 @@ function deliver(g, side, auto) {
   if (g.tutWait && g.tutWait.need === 'deliver') g.tutWait.ok = 1;
   return true;
 }
+/* (2.6 · Edición Orbe) pedidos con destino: lleva el paquete a un barrio; llegar rápido da más puntos */
+function newDest(g, cur) { const sq = g.zseq || ZSEQ; let z = cur; for (let i = 0; i < 12 && (z === cur || z === g.dest); i++) z = sq[Math.floor(g.xr() * sq.length)]; g.dest = z; g.pedT = g.t; ev(g, 'dest', z); }
+function pedido(g, z) {
+  if (g.dest < 0) { newDest(g, z); return; }
+  if (z !== g.dest) return;
+  const pts = Math.round((500 + 6 * Math.max(0, 120 - (g.t - g.pedT))) * g.mult); g.pedN++; g.score += pts; g.coinsRun += 30; style(g, 0.3); ev(g, 'pedido', { z, pts }); newDest(g, z);
+}
 function chase(g, k, d) { if (g.free) return; const P = g.p; g.pol = { k, d, t: 0, vp: k === 'pol' ? Math.max(vEst(g, P.s) * 1.1 + 3.5, P.v * 0.92) : 16.5 }; ev(g, 'chase', k); }
 
 function input(g, k) {
@@ -442,9 +450,10 @@ function input(g, k) {
     if (nl !== P.lane) { P.from = P.lane; P.lane = nl; P.laneT = g.t; ev(g, 'lane'); }
   } else if (k === 'U') {
     const jv = Math.sqrt(2 * GRAV * 1.55 * V.jmp);
-    if (!P.air) { P.crouch = 0; P.air = true; P.airT = 0; P.vy = jv + Math.max(0, P.gv) * 0.5; P.jumps = 1; P.trickHit = 0; P.trN = 0; P.trT = 9; g.jumps++; ev(g, 'jump'); }
+    if (!P.air || (P.coy > 0 && !P.jumps && P.glide <= 0)) { P.coy = 0; P.jbuf = 0; P.crouch = 0; P.air = true; P.airT = 0; P.vy = jv + Math.max(0, P.gv) * 0.5; P.jumps = 1; P.trickHit = 0; P.trN = 0; P.trT = 9; g.jumps++; ev(g, 'jump'); }
     else if (P.glide > 0) return;
     else if (P.jumps < g.maxJ) { P.vy = jv * 0.85; P.jumps++; g.jumps++; ev(g, 'jump2'); }
+    else if (P.vy < 0 && P.y - P.gy < 0.9) P.jbuf = 0.16;   /* (2.6) salto anticipado: se guarda y salta al tocar el piso, ya no es un truco que te tumba */
     else if (P.trN < 2 && P.airT > 0.06) { P.trN++; P.trT = 0; P.vy += 2.2; ev(g, 'trickGo', P.trN); }
   } else if (k === 'B') {
     if (P.en >= g.enCost) { const up = V.kind === 'h' ? 1 + Math.max(0, P.sl) * 8 : 1; P.en = Math.max(0, P.en - g.enCost * up); P.tapT = 0; P.boost = Math.min(1, P.boost + 0.13); g.boosts++; ev(g, 'boost', P.boost); }
@@ -454,7 +463,7 @@ function input(g, k) {
   else if (k === 'Q') deliver(g, -1);
   else if (k === 'E') deliver(g, 1);
   else if (k === 'D') {
-    if (P.air) { P.vy = Math.min(P.vy, -26); P.fastFall = 1; } else P.crouch = 0.62;
+    if (P.air) { if (P.glide > 0) return; P.vy = Math.min(P.vy, -26); P.fastFall = 1; } else P.crouch = 0.62;   /* (2.6) bajo el paraguas no se queda pegada la caída rápida */
     ev(g, 'duck');
   }
 }
@@ -584,7 +593,7 @@ function step(g, dt, inp) {
   // descanso en el parque: detente unos segundos para recuperar energía (y curar una lesión)
   if (inPark && P.v < 1.2 && !P.air) { if ((g.restT = (g.restT || 0) + dt) > 2.5 && !g.rested) { g.rested = 1; P.en = g.enMax; ev(g, 'rest'); } } else g.restT = 0;
   // velocidad: v = (14 + 21·(1 − e^(−s/2600)))·vehículo·pendiente + impulso
-  const base = vEst(g, P.s); P.slow = Math.min(1, P.slow + dt * 0.35); if (P.slip > 0) P.slip -= dt; P.boost = Math.max(0, P.boost - dt * 0.24);
+  const base = vEst(g, P.s); P.slow = Math.min(1, P.slow + dt * 0.35); if (P.slip > 0) P.slip -= dt; if (P.coy > 0) P.coy -= dt; if (P.jbuf > 0) P.jbuf -= dt; P.boost = Math.max(0, P.boost - dt * 0.24);
   const tv = (base * hillK(g, sl) + g.bmax * P.boost) * (P.turbo > 0 ? 1.4 : 1) * P.slow;
   if (P.brake && P.turbo <= 0 && P.glide <= 0) P.v = Math.max(0, P.v - g.brakeDec * dt);
   else P.v += (tv - P.v) * Math.min(1, dt * (P.v < tv ? 2.2 : 6));
@@ -603,16 +612,18 @@ function step(g, dt, inp) {
     if (P.y <= gnd && P.vy <= 0) {
       P.y = gnd; P.vy = 0; P.air = false; P.gv = 0;
       if (P.fastFall) { P.crouch = 0.55; P.fastFall = 0; }
-      if (P.trN > 0 && P.trT < 0.22) { P.trN = 0; stumble(g, { T: { name: 'un truco incompleto' }, pat: 'truco' }, false); if (!P.alive) return; }
+      if (P.trN > 0 && P.trT < 0.22) { P.trN = 0; P.slow = Math.min(P.slow, 0.85); ev(g, 'trickMiss'); }   /* (2.6) el truco a medias ya no tumba: solo frena y no da puntos */
       else if ((P.airT > 0.42 || P.trN > 0) && !P.trickHit) {
         const pts = Math.round(((P.airT > 0.8 ? 60 : 30) + 45 * P.trN) * (V.id === 'skate' ? 2 : 1) * (K.trucos ? 2 : 1) * (inPark ? 2 : 1) * g.mult * g.combo);
         g.score += pts; g.tricks += 1 + P.trN; if (inPark) g.parkTr += 1 + P.trN; style(g, 0.2 + 0.2 * P.trN); ev(g, 'trick', { pts, name: (TRK[V.id] || TRK.foot)[Math.min(2, P.trN)] });
       }
       P.jumps = 0; P.trN = 0; ev(g, 'land', P.airT);
+      if (P.jbuf > 0) { P.jbuf = 0; input(g, 'U'); }
     }
   } else {
     if (gnd >= P.y - 0.001) { P.gv = (gnd - P.y) / dt; P.y = gnd; }
-    else { P.air = true; P.airT = 0; P.trickHit = 0; P.trN = 0; P.vy = P.grind ? 5.5 : Math.max(0, Math.min(P.gv, 14)); P.gv = 0; P.vy -= GRAV * dt; P.y += P.vy * dt; }
+    else { P.coy = P.grind ? 0 : 0.11; P.air = true; P.airT = 0; P.trickHit = 0; P.trN = 0;   /* (2.6) margen de salto al salir del borde */
+      P.vy = P.grind ? 5.5 : Math.max(0, Math.min(P.gv, 14)); P.gv = 0; P.vy -= GRAV * dt; P.y += P.vy * dt; }
   }
   if (gO && gO.t === 'truck' && !gO.counted && !P.air) { gO.counted = 1; g.trucks++; ev(g, 'truck'); }
   // barandas: deslizar da puntos, estilo y energía
@@ -712,6 +723,7 @@ function step(g, dt, inp) {
   // puntuación por distancia
   const ds = P.s - s0; g.score += ds * mul; g.cleanS += ds;
   const Zi = zinfo(g, P.s); if (Zi.ed > g.edition) { g.edition = Zi.ed; if (RAINY(Zi.ed)) g.rainSeen = 1; ev(g, 'zone', { ed: Zi.ed, z: Zi.z }); }
+  if (g.ped) pedido(g, Zi.z);
   for (const c of g.corners) if (!c.done && P.s >= c.s - 1) { c.done = 1; const dir = P.lane === 0 ? -1 : P.lane === 3 ? 1 : 0; if (dir && P.alive) turnAt(g, c, dir); else ev(g, 'straight', c); break; }
   if (g.free) drillStep(g);
   if (!g.tunSeen && g.tuns.length && g.tuns.some(t => P.s > t[0] + 5 && P.s < t[1])) g.tunSeen = 1;
@@ -723,7 +735,7 @@ function step(g, dt, inp) {
     g.items = g.items.filter(i => i.alive && i.s > cut);
     g.dels = g.dels.filter(d => d.s > cut - 12);
     g.xs = g.xs.filter(X => X.s > cut - 20); g.crs = g.crs.filter(c => !c.done || c.s > cut); g.shops = g.shops.filter(q => q.s > cut - 20);
-    g.nars = g.nars.filter(n => n.b > cut); g.parks = g.parks.filter(p => p[1] > cut); g.corners = g.corners.filter(c => c.s > cut - 40);
+    g.nars = g.nars.filter(n => n.b > cut); g.parks = g.parks.filter(p => p[1] > cut); g.corners = g.corners.filter(c => c.s > cut - 40); g.forks = g.forks.filter(f => f.b > cut);   /* (2.6) las bifurcaciones viejas ya no se acumulan */
     while (g.zt.length > 4 && g.zt[2].s < cut - 300) g.zt.shift();
     g.scen = g.scen.filter(sc => sc.s > cut - (sc.k === 'bld' || sc.k === 'hill' || sc.k === 'ped' ? 30 : 0));
   }
@@ -829,7 +841,7 @@ function aiThink(g, skill = 1) {
 
 /* Simulación rápida sin render (bot de pruebas) */
 function simulate(o) {
-  const g = newGame({ ruta: o.ruta, seed: o.seed, veh: o.veh || 'foot', ai: true, up: o.up, mult: 1, cluesLeft: 12, pet: o.pet, letters: 'EMSAY', fit: o.fit == null ? 50 : o.fit, inj: o.inj, perks: o.perks, skill: o.skill2 || 0, tut: o.tut, evt: o.evt, vup: o.vup, free: o.free });
+  const g = newGame({ ruta: o.ruta, ped: o.ped, seed: o.seed, veh: o.veh || 'foot', ai: true, up: o.up, mult: 1, cluesLeft: 12, pet: o.pet, letters: 'EMSAY', fit: o.fit == null ? 50 : o.fit, inj: o.inj, perks: o.perks, skill: o.skill2 || 0, tut: o.tut, evt: o.evt, vup: o.vup, free: o.free });
   const maxT = o.maxT || 240; let n = 0, inp = null, errs = [], stuck = 0; g.aiPad = !!o.padRoute;
   while (g.p.alive && g.t < maxT) {
     if (n % 3 === 0) inp = aiThink(g, o.skill == null ? 1 : o.skill); else inp = null;
@@ -845,5 +857,5 @@ function simulate(o) {
   }
   return { seed: o.seed, veh: g.veh.id, dist: Math.round(g.p.s), t: +g.t.toFixed(1), score: Math.round(g.score), coins: g.coinsRun, cause: g.p.alive ? 'tiempo' : g.cause, pat: g.causePat || '', bad: g.bad, rows: g.rows,
     jumps: g.jumps, ducks: g.ducks, tricks: g.tricks, trucks: g.trucks, gifts: g.gifts, clues: g.clues, powers: g.powers, deliv: g.deliv, pads: g.pads, forks: g.forksN, perf: g.perf, cross: g.crossN, red: g.redRuns, civic: g.civic, fines: g.fines, esc: g.escapes,
-    badK: g.badK || '', near: g.near, vaults: g.vaults, grind: Math.round(g.grindM), duels: g.duels, rivLost: g.rivLost, crit: g.critOk, turns: g.turns, drills: g.drills, falls: g.falls, ed: g.edition, errs };
+    badK: g.badK || '', near: g.near, vaults: g.vaults, grind: Math.round(g.grindM), duels: g.duels, rivLost: g.rivLost, crit: g.critOk, turns: g.turns, drills: g.drills, falls: g.falls, ed: g.edition, ped: g.pedN, errs };
 }

@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = n => Math.round(n).toLocaleString('es-CO');
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const VERSION = '2.5.1', SKEY = 'runscooter.v1';
+const VERSION = '2.6.0', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
 const MREW = [100, 200, 350, 550, 800], MXP = [150, 300, 500, 800, 1200], DAILY = [100, 150, 200, 's1', 300, 400, 's3'];
 
 const SV = {
@@ -12,7 +12,7 @@ const SV = {
     return { v: 1, coins: 0, stars: 0, xp: 0, best: 0, bestDist: 0, veh: 'foot', owned: { foot: 1 }, cos: { casco: 'h0', ropa: 'r0', pintura: 'p0', estela: 't0', mascota: 'm0', piel: 's0', pelo: 'k0' }, ownedCos: { h0: 1, r0: 1, p0: 1, t0: 1, m0: 1 }, ach: {},
       fit: 25, skill: 0, inj: 0, ment: {}, vup: {}, cnt: { footM: 0, near: 0, perf: 0, boosts: 0, civic: 0, grind: 0, duels: 0, esc: 0 }, riv: { w: 0, l: 0 },
       up: { magnet: 0, turbo: 0, x2: 0, gift: 0, en: 0, rue: 0, fre: 0, mor: 0 }, clues: 0, readClues: 0, mis: [], misLvl: {}, misDone: 0, daily: { last: '', streak: 0 }, ch: { day: '', best: 0, rew: '' }, word: { day: '', got: '', done: 0, doneDay: '' }, boostTip: 0, rank: 0,
-      set: { sfx: 1, music: 1, vib: 1, q: 'auto', fps: 0, lh: 0, mus: 'mix' }, tut: 1, runs: [], tot: { runs: 0, dist: 0, coins: 0, time: 0, deliv: 0 }, created: Date.now() };
+      set: { sfx: 1, music: 1, vib: 1, q: 'auto', fps: 0, lh: 0, mus: 'mix' }, orbe: { zv: {}, ped: 0, imp: 0 }, tut: 1, runs: [], tot: { runs: 0, dist: 0, coins: 0, time: 0, deliv: 0 }, created: Date.now() };
   },
   merge(a, b) {
     if (!b || typeof b !== 'object' || Array.isArray(b)) return a;
@@ -25,7 +25,7 @@ const SV = {
     }
     return a;
   },
-  load() { let d = null; try { d = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { d = null; } this.S = this.merge(this.def(), d); this.fix(); return this.S; },
+  load() { let d = null, imp = 0; try { d = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (!d && EDICION === 'orbe') { d = JSON.parse(localStorage.getItem('runscooter.v1') || 'null'); imp = d ? 1 : 0; } } catch (e) { d = null; } this.S = this.merge(this.def(), d); this.fix(); if (imp) { this.S.orbe.imp = 1; this.save(); } this._imp = imp; return this.S; },   /* (Orbe) la primera vez trae el progreso de la Edición Original */
   fix() {
     const S = this.S;
     S.owned.foot = 1; if (!VEHI[S.veh] || !S.owned[S.veh]) S.veh = 'foot';
@@ -98,9 +98,10 @@ const UI = {
   },
   hideScreens() { for (const s of document.querySelectorAll('.scr')) s.classList.remove('on'); this.cur = ''; },
   ov(id, on) { $(id).classList.toggle('on', !!on); },
-  toast(txt, cls = '') {
-    const box = $('toasts'); if (box.children.length > 3) box.firstChild.remove();
-    const d = document.createElement('div'); d.className = 'toast ' + cls; d.textContent = txt; box.appendChild(d); setTimeout(() => d.remove(), 2500);
+  toast(txt, cls = '') {   /* (2.6) cola: los avisos salen uno tras otro y no chocan al empezar */
+    const now = performance.now(), at = Math.max(now, this._tq || 0); if (at - now > 5000 || txt === this._tl) return; this._tq = at + 700; this._tl = txt; setTimeout(() => { if (this._tl === txt) this._tl = ''; }, at - now + 700);
+    const show = () => { const box = $('toasts'); if (box.children.length > 2) box.firstChild.remove(); const d = document.createElement('div'); d.className = 'toast ' + cls; d.textContent = txt; box.appendChild(d); setTimeout(() => d.remove(), 2600); };
+    if (at <= now) show(); else setTimeout(show, at - now);
   },
   wallet() { const S = SV.S; return `<span>◉ <b>${fmt(S.coins)}</b></span><span>✦ <b>${fmt(S.stars)}</b></span>`; },
   bars(S) { return `<div class="bar2"><span>Físico</span><i><b style="width:${S.fit.toFixed(0)}%"></b></i><span>${S.fit.toFixed(0)}</span></div><div class="bar2 sk"><span>Habilidad</span><i><b style="width:${S.skill.toFixed(0)}%"></b></i><span>${S.skill.toFixed(0)}</span></div>`; },
@@ -226,10 +227,12 @@ const UI = {
     if (c !== H.c) { H.c = c; $('hCoins').textContent = fmt(c); }
     const wd = SV.S.word, wg = wd.day === dayKey() ? wd.got : ''; if (wg !== H.w) { H.w = wg; $('hWord').innerHTML = 'EMSAY'.split('').map((ch, i) => `<i class="${i < wg.length ? 'on' : ''}">${ch}</i>`).join(''); }
     const dl = g.deliv + ':' + g.dStreak; if (dl !== H.dl) { H.dl = dl; const el = $('hDel'); el.hidden = !g.deliv; el.innerHTML = `✉ <b>${g.deliv}</b>${g.dStreak > 1 ? ' <small>racha ×' + g.dStreak + '</small>' : ''}`; }
-    const CN = g.corners.find(c => !c.done && c.s - P.s < 150 && c.s - P.s > -2), sel = P.lane === 0 ? 'l' : P.lane === 3 ? 'r' : 's', ck = CN ? CN.s + sel : '';
+    if (g.dest !== H.dst) { H.dst = g.dest; const el = $('hDest'); el.hidden = !(g.ped && g.dest >= 0); if (!el.hidden) el.innerHTML = `📦 Pedido para <b>${esc(zShort(ZONES[g.dest]))}</b>`; }
+    const CN = g.corners.find(c => !c.done && c.s - P.s < 150 && c.s - P.s > -2), sel = P.lane === 0 ? 'l' : P.lane === 3 ? 'r' : 's', ck = CN ? CN.s + sel + g.dest : '';
     if (ck !== H.ck) { H.ck = ck; const el = $('hCorner'); el.hidden = !CN;
       if (CN) { const nm = b => b.n === 1 ? 'callejón · 1 carril' : 'calle · 2 carriles';
-        el.innerHTML = `<div class="cb l${sel === 'l' ? ' on' : ''}"><b>${esc(zShort(ZONES[CN.L.z]))}</b><small>${nm(CN.L)}</small></div><div class="cb s${sel === 's' ? ' on' : ''}"><b>SIGUE</b><small>${esc(zShort(ZONES[CN.z]))}</small></div><div class="cb r${sel === 'r' ? ' on' : ''}"><b>${esc(zShort(ZONES[CN.R.z]))}</b><small>${nm(CN.R)}</small></div>`; } }
+        const pk = b => g.ped && b.z === g.dest ? '📦 ' : '';
+        el.innerHTML = `<div class="cb l${sel === 'l' ? ' on' : ''}"><b>${pk(CN.L)}${esc(zShort(ZONES[CN.L.z]))}</b><small>${nm(CN.L)}</small></div><div class="cb s${sel === 's' ? ' on' : ''}"><b>SIGUE</b><small>${esc(zShort(ZONES[CN.z]))}</small></div><div class="cb r${sel === 'r' ? ' on' : ''}"><b>${pk(CN.R)}${esc(zShort(ZONES[CN.R.z]))}</b><small>${nm(CN.R)}</small></div>`; } }
     if (g.free) { const dk = g.drI + ':' + Math.floor(g.drCur * 10); if (dk !== H.dk) { H.dk = dk; const D = DRILL[g.drI % DRILL.length], el = $('hDrill'); el.hidden = false; el.style.setProperty('--p', (g.drP * 100).toFixed(0) + '%');
       el.innerHTML = `🎯 RETO ${g.drI + 1} · ${esc(drillTxt(D, g.drNeed))} <small>${D.k === 'combo' ? '×' + g.combo.toFixed(1) : fmtN(Math.min(g.drCur, g.drNeed))}/${D.k === 'combo' ? g.drNeed.toFixed(1) : fmtN(g.drNeed)}</small>`; } }
     if (d !== H.d) { H.d = d; $('hDist').textContent = fmt(d) + ' M · ED. ' + (g.edition + 1); }
@@ -251,7 +254,7 @@ const UI = {
     if (top !== H.top) { H.top = top; const set = (id, t, cl) => { const el = $(id); el.hidden = !t; if (t) { if (id === 'hLight') { el.className = 'lt ' + cl; el.innerHTML = '<i></i>' + t; } else el.textContent = t; } }; set('hLight', lt, ltc); set('hPol', pol); set('hWarn', warn); set('hRiv', riv); set('hCombo', combo); }
     // botones de entrega: aparecen cuando hay un buzón, casita, muro o kiosco a tiro
     for (const sd of [-1, 1]) {
-      let d = null; for (const q of g.dels) { if (q.done || q.miss || q.side !== sd) continue; const a = q.s - P.s; if (a < -2.5 || a > 22) continue; if (!d || q.s < d.s) d = q; }
+      let d = null; for (const q of g.dels) { if (q.done || q.miss || q.side !== sd) continue; const a = q.s - P.s; if (a < -2.5 || a > (g.perks.brazo ? 28 : 22)) continue; if (!d || q.s < d.s) d = q; }
       const el = $(sd < 0 ? 'bDelL' : 'bDelR'), key = d ? d.k + (d.s - P.s >= 2 && d.s - P.s <= 9.5 ? '!' : '') : '';
       if (key !== el._k) { el._k = key; el.hidden = !d; if (d) { el.querySelector('.ic').innerHTML = DSVG[d.k]; el.querySelector('small').textContent = key.endsWith('!') ? '¡YA!' : DNAME[d.k]; el.style.setProperty('--dc', DCOLS[d.k]); el.classList.toggle('ok', key.endsWith('!')); } }
       if (d) el.style.setProperty('--o', (113 * clamp((d.s - P.s) / 22, 0, 1)).toFixed(0));
@@ -264,8 +267,13 @@ const UI = {
     for (const p of pw) { const el = $('pb-' + p[0]); if (el) el.style.width = (P[p[0]] / g.dur[p[0]] * 100).toFixed(1) + '%'; }
     $('hStum').hidden = !(P.stumble > 0 && P.alive);
   },
-  pop(txt, cls = '') { const el = $('hPop'); el.className = ''; void el.offsetWidth; el.className = 'pop ' + cls; el.textContent = txt; },
+  pop(txt, cls = '') { const el = $('hPop'); el.className = ''; el.textContent = txt; cancelAnimationFrame(this._pr); this._pr = requestAnimationFrame(() => { el.className = 'pop ' + cls; }); },   /* (2.6) sin forzar reflow */
   banner(ed, zi) { const z = ZONES[zi == null ? ed % ZONES.length : zi]; setTimeout(() => { this.bsub = ''; }, 0); $('hBanner').innerHTML = `<div class="banner"><div class="sp">Edición ${ed + 1}${RAINY(ed) ? ' · ☂ lluvia' : ''}${this.bsub ? ' · ' + this.bsub : ''}</div><div class="mega">${esc(z.name)}</div></div>`; },
+  mapa() {   /* (Edición Orbe) mapa de barrios descubiertos y pedidos entregados */
+    const S = SV.S, M = S.orbe.zv, all = ZSEQ.concat(ZRUTA), n = all.filter(z => M[z]).length;
+    $('mapaIn').innerHTML = `<p class="kick" style="font-size:18px;margin:0 0 8px">Descubriste ${n} de ${all.length} barrios · 📦 ${fmt(S.orbe.ped)} pedidos</p><div class="mapa">${all.map(z => { const Z = ZONES[z], v = M[z] | 0; return `<div class="mz${v ? ' on' : ''}" style="--c:${Z.ui || '#0e6378'}"><b>${v ? esc(Z.name) : '? ? ?'}</b><small>${v ? v + (v === 1 ? ' visita' : ' visitas') : 'dobla en una esquina'}</small></div>`; }).join('')}</div><p style="font-size:13px;margin:8px 0">Cada barrio nuevo da ◉ 50. El pedido 📦 dice a qué barrio ir: en las esquinas busca la calle marcada.</p><button class="btn pri" data-act="closeMapa">Cerrar</button>`;
+    this.ov('oMapa', 1);
+  },
   tut(i) { const T = TUT[i]; const el = $('hTut'); if (i < 0 || !T) { el.hidden = true; return; } el.innerHTML = `<b>${T.msg}</b><small>${esc(T.pc)}</small>`; el.hidden = false; }
 };
 
@@ -294,8 +302,9 @@ function exportCSV() {
   const H = ['fecha', 'carrera_dia', 'entregas', 'perfectas', 'duelos', 'semaforos', 'vehiculo', 'metros', 'puntos', 'monedas', 'estrellas', 'paginas', 'regalos', 'saltos', 'agachadas', 'trucos', 'poderes', 'furgones', 'edicion', 'revivir', 'segundos', 'causa', 'semilla'];
   return [H.join(';')].concat(SV.S.runs.map(r => K.map(k => '"' + String(r[k] == null ? '' : r[k]).replace(/"/g, '""') + '"').join(';'))).join('\n');
 }
-function importJSON(text) {
-  let o; try { o = JSON.parse(text); } catch (e) { return false; }
-  const p = o && o.perfil ? o.perfil : o; if (!p || p.v !== 1 || typeof p.coins !== 'number') return false;
+function importJSON(text) {   /* (2.6, seguridad) tamaño máximo, sin claves peligrosas y solo campos conocidos (merge) */
+  if (typeof text !== 'string' || text.length > 2e6) return false;
+  let o; try { o = JSON.parse(text, (k, v) => (k === '__proto__' || k === 'constructor' || k === 'prototype') ? undefined : v); } catch (e) { return false; }
+  const p = o && typeof o === 'object' && o.perfil ? o.perfil : o; if (!p || typeof p !== 'object' || p.v !== 1 || typeof p.coins !== 'number' || !Number.isFinite(p.coins)) return false;
   SV.S = SV.merge(SV.def(), p); SV.fix(); SV.save(); return true;
 }

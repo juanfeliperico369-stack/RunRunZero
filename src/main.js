@@ -25,8 +25,9 @@ function startRun(ch, free, ruta) {
   if (S.tut === 1 && !S.tutPedido) { S.tut = 0; if (!S.tutAvisado) { S.tutAvisado = 1; setTimeout(() => UI.toast('¿Primera vez? En ⚙️ Ajustes → Tutorial lo activas (opcional)'), 1200); } SV.save(); }
   const NO = ({ seed: ch ? daySeed() : (Math.random() * 4294967295) >>> 0, veh: S.veh, up: S.up, mult: 1 + 0.25 * rankOf(S.xp), cluesLeft: STORY.length - S.clues, letters: (S.word.day !== dayKey() ? (S.word = { day: dayKey(), got: '', done: S.word.done || 0, doneDay: S.word.doneDay || '' }, 'EMSAY') : S.word.doneDay === dayKey() ? '' : 'EMSAY'.slice(S.word.got.length)), tut: S.tut === 1, pet: S.cos.mascota && S.cos.mascota !== 'm0', fit: S.fit, inj: S.inj, perks: perksOf(S), skill: S.skill, rivLv: rankOf(S.xp), evt: evToday().id, vup: S.vup[S.veh] });
   if (lastFree) Object.assign(NO, { free: 1, tut: false, letters: '', cluesLeft: 0 });
-  if (lastRuta) NO.ruta = 1;   /* C‑R40: la carretera de la nada (costa, desierto, nevado y bosque de lagos) */
-  G = newGame(NO); $('pEnd').hidden = !lastFree; $('hDrill').hidden = true; $('hCorner').hidden = true;
+  if (lastRuta) NO.ruta = 1;
+  if (EDICION === 'orbe' && !lastCh && !lastFree) NO.ped = 1;   /* Edición Orbe: pedidos con destino */   /* C‑R40: la carretera de la nada (costa, desierto, nevado y bosque de lagos) */
+  G = newGame(NO); if (EDICION === 'orbe' && !lastFree) mapVisit(G.zt[0].z); $('pEnd').hidden = !lastFree; $('hDrill').hidden = true; $('hCorner').hidden = true;
   setTimeout(() => { if (mode === 'play') { const E = evToday(); UI.toast('📅 HOY: ' + E.name + ' · ' + E.desc, 'g'); } }, 900);
   if (ch) { G.race = 1; G.nextRiv = 260; }
   $('enL').textContent = ENL[G.veh.kind]; $('bBrake').classList.remove('hit');
@@ -69,7 +70,9 @@ function events(g) {
       case 'stumble': AU.sfx('stumble'); vib(40); break;
       case 'crash': AU.sfx('crash'); vib([60, 40, 90]); break;
       case 'power': AU.sfx('power'); UI.toast({ magnet: '∩ IMÁN', turbo: '⚡ TURBO', x2: '×2 PUNTOS', shield: '⛑ CASCO PROTECTOR', glide: '☂ PARAGUAS PLANEADOR: ¡a volar!' }[e.a] || 'PODER', 'g'); break;
-      case 'zone': UI.banner(e.a.ed, e.a.z); AU.sfx('zone'); AU.zone = e.a.ed; break;
+      case 'zone': UI.banner(e.a.ed, e.a.z); AU.sfx('zone'); AU.zone = e.a.ed; if (play && EDICION === 'orbe' && !g.free) mapVisit(e.a.z); break;
+      case 'dest': if (g.t > 1) UI.toast('📦 Nuevo pedido: llévalo a ' + ZONES[e.a].name, 'g'); else setTimeout(() => { if (mode === 'play') UI.toast('📦 Pedido: llévalo a ' + ZONES[e.a].name + ' · en las esquinas busca 📦', 'g'); }, 1800); break;
+      case 'pedido': AU.sfx('rank'); vib(30); S.orbe.ped++; UI.pop('📦 ¡Pedido entregado en ' + zShort(ZONES[e.a.z]) + '! +' + fmt(e.a.pts) + ' · ◉ +30'); break;
       case 'turn': AU.sfx('near'); vib(25); UI.bsub = (e.a.dir < 0 ? '↰ ' : '↱ ') + (e.a.n === 1 ? 'callejón de 1 carril' : 'calle de 2 carriles'); break;
       case 'rivShake': AU.sfx('rank'); UI.toast('🏁 Despistaste a ' + e.a.name + ' en la esquina', 'g'); break;
       case 'drill': AU.sfx('rank'); vib(30); UI.toast('🎯 Reto ' + e.a.i + ' cumplido: ' + e.a.t + ' · +◉ 25', 'g'); break;
@@ -120,6 +123,11 @@ function events(g) {
       case 'civic': AU.sfx('buy'); UI.pop('🚦 Buen ciudadano +' + Math.round(60 * g.mult)); break;
       case 'crit': AU.sfx('warn'); break;
       case 'splash': AU.sfx('duck'); break;
+      case 'ice': AU.sfx('stumble'); vib(20); UI.pop('❄ ¡Hielo! Un momento sin cambiar de carril', 'miss'); break;
+      case 'slip': if (now - (events.sl || 0) > 1) { events.sl = now; UI.pop('❄ Resbalando… espera', 'miss'); } break;
+      case 'sand': if (now - (events.sa || 0) > 1.5) { events.sa = now; UI.pop('🏖 La arena te frena'); } break;
+      case 'bump': AU.sfx('land'); break;
+      case 'trickMiss': AU.sfx('dmiss'); UI.pop('Truco a medias · sin puntos', 'miss'); break;
       case 'letter': {
         const W = S.word; if (W.day !== dayKey()) { W.day = dayKey(); W.got = ''; } W.got += e.a; AU.sfx('clue'); UI.pop('🔤 LETRA ' + e.a + ' · ' + 'EMSAY'.split('').map((c, i) => i < W.got.length ? c : '_').join(' '));
         if (W.got === 'EMSAY') { W.doneDay = dayKey(); W.done = (W.done || 0) + 1; S.stars += 2; g.coinsRun += 500; UI.toast('🔤 ¡EMSAY COMPLETO! +✦ 2 · +◉ 500', 'g'); AU.sfx('rank'); }
@@ -259,6 +267,8 @@ function act(a, arg, el) {
     case 'daily': claimDaily(); break;
     case 'stab': UI.stab = arg; UI.story(); break;
     case 'mprof': UI.mprof(arg); break;
+    case 'mapa': UI.mapa(); break;
+    case 'closeMapa': if (el && (el.id === 'oMapa' || el.closest('button'))) UI.ov('oMapa', 0); break;
     case 'closeMent': if (el && (el.id === 'oMent' || el.closest('button'))) UI.ov('oMent', 0); break;
     case 'vup': { const V = VEHI[S.veh], VU = S.vup[S.veh] || (S.vup[S.veh] = {}), lv = VU[arg] || 0; if (lv >= 5) break; const pr = vupCost(V, lv); if (S.coins >= pr) { S.coins -= pr; VU[arg] = lv + 1; SV.save(); AU.sfx('buy'); UI.garage(); } else UI.toast('Te faltan ◉ ' + fmt(pr - S.coins)); break; }
     case 'mus': S.set.mus = arg; SV.save(); AU.style = arg; UI.settings(); break;
@@ -284,16 +294,18 @@ function act(a, arg, el) {
 }
 
 /* ---- entrada: deslizar / teclado ---- */
+/* (Edición Orbe) cada barrio nuevo queda en el mapa y da monedas */
+function mapVisit(z) { const M = SV.S.orbe.zv; if (!ZONES[z]) return; const nuevo = !M[z]; M[z] = (M[z] | 0) + 1; if (nuevo) { SV.S.coins += 50; UI.toast('🗺 Barrio nuevo en tu mapa: ' + ZONES[z].name + ' · ◉ +50', 'g'); } }
 let sw = null;
 function key(k) { if (mode === 'play' && G && G.p.alive && (Q.length < 4 || k === 'k')) Q.push(k); }
-window.addEventListener('pointerdown', e => { if (mode !== 'play') return; if (e.target.closest && e.target.closest('button')) return; sw = { x: e.clientX, y: e.clientY, id: e.pointerId, used: false }; }, { passive: true });
+window.addEventListener('pointerdown', e => { if (mode !== 'play') return; if (e.target.closest && e.target.closest('button')) return; if (sw && !sw.used && sw.id !== e.pointerId) return; sw = { x: e.clientX, y: e.clientY, id: e.pointerId, used: false }; }, { passive: true });
 window.addEventListener('pointermove', e => {
   if (!sw || sw.used || e.pointerId !== sw.id) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y, th = 24;
   if (Math.max(Math.abs(dx), Math.abs(dy)) < th) return; sw.used = true;
   key(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'L' : 'R') : (dy < 0 ? 'U' : 'D'));
 }, { passive: true });
-window.addEventListener('pointerup', () => { sw = null; }, { passive: true });
-window.addEventListener('pointercancel', () => { sw = null; }, { passive: true });
+window.addEventListener('pointerup', e => { if (sw && sw.id === e.pointerId) sw = null; }, { passive: true });   /* (2.6) multitáctil: un segundo dedo no borra el deslizamiento */
+window.addEventListener('pointercancel', e => { if (sw && sw.id === e.pointerId) sw = null; }, { passive: true });
 window.addEventListener('keyup', e => { if ((e.key === 'x' || e.key === 'X' || e.key === 'Control') && G) Q.push('k'); });
 window.addEventListener('keydown', e => {
   const k = e.key, m = { ArrowLeft: 'L', a: 'L', A: 'L', ArrowRight: 'R', d: 'R', D: 'R', ArrowUp: 'U', w: 'U', W: 'U', ' ': 'U', ArrowDown: 'D', s: 'D', S: 'D', f: 'B', F: 'B', Shift: 'B', q: 'Q', Q: 'Q', e: 'E', E: 'E', x: 'K', X: 'K', Control: 'K' }[k];
@@ -353,7 +365,7 @@ function tick(dt) {
 
 /* ---- inicio ---- */
 function boot() {
-  SV.load();
+  SV.load(); if (SV._imp) setTimeout(() => UI.toast('🌐 Tu progreso de la Edición Original viajó a Orbe', 'g'), 900);
   const cv = $('cv'); let ok = false;
   try { ok = R.init(cv); } catch (e) { ERR.push('webgl: ' + e.message); }
   if (!ok) { document.body.insertAdjacentHTML('beforeend', '<div class="nogl"><div><h1 class="mega" style="font-size:60px;color:#1d4e79">RUN SCOOTER</h1><p>Tu navegador no tiene WebGL activado. Prueba con Chrome, Safari o Firefox actualizados.</p></div></div>'); return; }

@@ -42,6 +42,15 @@
 - **Gemini:** corre `node tools/sim.mjs 100 240` y anota el resultado.
 
 ## La IA de Run Scooter (Codex «astra» o Claude): lo fuerte
+
+> **✅ Hecho por Claude (17‑dic‑2026, versión 2.6.0):**
+> - el punto 1 (cola de avisos);
+> - el punto 4 (aviso a Motor City: anclas intactas e importador probado);
+> - el punto 5 (pruebas);
+> - además, la **Edición Orbe**, la seguridad y los documentos.
+>
+> Detalle en `docs/RELEVO-2026-12-17.md`. Siguen pendientes los puntos 2 (realismo) y 3 (tutoriales opcionales).
+
 1. **Que nada choque al arrancar.** El banner «HOY: …» y el aviso «IMPULSO…» salen al mismo tiempo sobre el marcador. Ponlos en una cola y muéstralos uno tras otro. Lo vio la auditoría de Gemini.
 2. **Más realismo, familiar:**
    - asfalto con desgaste y parches;

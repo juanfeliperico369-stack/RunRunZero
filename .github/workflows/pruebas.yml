@@ -1,0 +1,30 @@
+name: Pruebas (ramas y pull requests)
+# (2.6, seguridad) corre el código de cualquier PR sin secretos y con token de solo lectura; nunca pull_request_target
+on:
+  pull_request:
+  push:
+    branches-ignore: [main, gh-pages]
+permissions:
+  contents: read
+concurrency: { group: "pruebas-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 20 }
+      - name: Ningún comentario de línea se traga código
+        run: node tools/comentarios-tragados.mjs
+      - name: La web publicada sale exactamente de src/ (las dos ediciones)
+        run: node tools/build.mjs && git diff --exit-code -- web/index.html web/orbe/index.html
+      - name: Bot de lógica (0 errores y 0 filas imposibles)
+        run: |
+          node tools/sim.mjs 100 240 | tee sim.json
+          node -e 'const r=JSON.parse(require("fs").readFileSync("sim.json","utf8").slice(require("fs").readFileSync("sim.json","utf8").indexOf("{")));if(r.errores||r.filasImposibles){console.error("fallan",r.errores,r.filasImposibles);process.exit(1)}'
+      - name: Sin secretos en el repositorio
+        run: |
+          if git ls-files | grep -Ei '\.(jks|keystore|p12|pfx|pem|key)$|(^|/)\.env|keystore\.properties|google-services\.json'; then echo "::error::hay archivos de llaves o secretos versionados"; exit 1; fi
+          if git grep -nIE '(ghp_|github_pat_|gho_)[A-Za-z0-9_]{20,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}' -- . ':!*.enc'; then echo "::error::posible secreto en el código"; exit 1; fi

@@ -1,76 +1,140 @@
 name: Publicar Run Scooter (APK + GitHub Pages)
+# (2.6, seguridad) solo main publica · token de solo lectura · acciones fijadas por SHA de 40 caracteres ·
+# las llaves de firma van cifradas en firma/ y su clave vive solo en los Secrets FIRMA_ORIGINAL y FIRMA_ORBE.
 on:
   push:
-    branches: [main]   # (15-dic, seguridad) solo main publica; antes también una rama vieja de trabajo
-    paths: ['web/**', 'apk/**', '.github/workflows/publicar.yml', 'tools/verify.mjs', 'tools/comentarios-tragados.mjs']
+    branches: [main]
+    paths: ['web/**', 'apk/**', 'versiones/**', 'firma/**', '.github/workflows/publicar.yml', 'tools/verify.mjs', 'tools/comentarios-tragados.mjs']
   workflow_dispatch:
-# (15-dic, seguridad) el token solo lee; el trabajo que sube a gh-pages pide su permiso de escritura abajo
 permissions:
   contents: read
 concurrency: { group: publicar, cancel-in-progress: false }
 jobs:
   apk:
+    name: APK ${{ matrix.ed }}
     runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ed: original, www: web, id: com.juanfeliperico.runscooter, nombre: Run Scooter, color: '#0e6378', fondo: '#f3efe0', iconos: apk, apk: RunScooter.apk }
+          - { ed: orbe, www: web/orbe, id: com.juanfeliperico.runscooter.orbe, nombre: Run Scooter Orbe, color: '#2a1a5e', fondo: '#f7f1fb', iconos: apk/orbe, apk: RunScooter-Orbe.apk }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 20 }
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with: { distribution: temurin, java-version: 21 }
       - name: "Ningún comentario de línea se traga código"
         run: node tools/comentarios-tragados.mjs
-      - name: Proyecto Capacitor
+      - name: Proyecto Capacitor (versiones exactas)
+        env: { WWW: "${{ matrix.www }}", APPID: "${{ matrix.id }}", NOMBRE: "${{ matrix.nombre }}", COLOR: "${{ matrix.color }}" }
         run: |
-          mkdir -p cap/www && cp -r web/. cap/www/ && rm -f cap/www/sw.js cap/www/RunScooter.apk
+          mkdir -p cap/www && cp "$WWW"/*.* cap/www/ && rm -f cap/www/sw.js cap/www/*.apk
+          # en la APK el puente nativo de Capacitor inyecta su propio script: la CSP con huella es solo para la web
+          sed -i '/http-equiv="Content-Security-Policy"/d' cap/www/index.html
           cd cap && npm init -y >/dev/null
-          npm i --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/filesystem@7 @capacitor/share@7
-          echo '{"appId":"com.juanfeliperico.runscooter","appName":"Run Scooter","webDir":"www","android":{"backgroundColor":"#0e6378"}}' > capacitor.config.json
+          npm i --no-audit --no-fund --save-exact @capacitor/core@7.6.11 @capacitor/cli@7.6.11 @capacitor/android@7.6.11 @capacitor/filesystem@7.1.9 @capacitor/share@7.0.4
+          node -e 'require("fs").writeFileSync("capacitor.config.json", JSON.stringify({ appId: process.env.APPID, appName: process.env.NOMBRE, webDir: "www", android: { backgroundColor: process.env.COLOR, allowMixedContent: false, webContentsDebuggingEnabled: false } }))'
           npx cap add android && npx cap sync android
-      - name: Íconos y orientación vertical
+      - name: Íconos, orientación y endurecimiento del manifiesto
+        env: { ICONOS: "${{ matrix.iconos }}", COLOR: "${{ matrix.color }}", FONDO: "${{ matrix.fondo }}" }
         run: |
-          cd cap && mkdir -p assets && cp ../apk/*.png assets/
-          npx --yes @capacitor/assets@3 generate --android --iconBackgroundColor '#0e6378' --iconBackgroundColorDark '#0e6378' --splashBackgroundColor '#f3efe0' --splashBackgroundColorDark '#0e6378' || echo "aviso: no se generaron íconos"
-          sed -i '0,/<activity/s//<activity android:screenOrientation="sensor"/' android/app/src/main/AndroidManifest.xml
-      - name: Compilar APK
-        run: cd cap/android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon -q
-      - run: cp cap/android/app/build/outputs/apk/debug/app-debug.apk RunScooter.apk && ls -la RunScooter.apk
-      - uses: actions/upload-artifact@v4
-        with: { name: RunScooter-apk, path: RunScooter.apk, retention-days: 30 }
+          cd cap && mkdir -p assets && cp "../$ICONOS"/*.png assets/
+          npx --yes @capacitor/assets@3.0.5 generate --android --iconBackgroundColor "$COLOR" --iconBackgroundColorDark "$COLOR" --splashBackgroundColor "$FONDO" --splashBackgroundColorDark "$COLOR" || echo "aviso: no se generaron íconos"
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i '0,/<activity/s//<activity android:screenOrientation="sensor"/' "$M"
+          grep -q 'usesCleartextTraffic' "$M" || sed -i '0,/<application/s//<application android:usesCleartextTraffic="false"/' "$M"
+      - name: Compilar APK de publicación (no depurable)
+        run: cd cap/android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon -q
+      - name: Alinear y firmar
+        env:
+          ED: ${{ matrix.ed }}
+          APK: ${{ matrix.apk }}
+          F_ORIGINAL: ${{ secrets.FIRMA_ORIGINAL }}
+          F_ORBE: ${{ secrets.FIRMA_ORBE }}
+        run: |
+          if [ "$ED" = orbe ]; then CLAVE="$F_ORBE"; else CLAVE="$F_ORIGINAL"; fi; export CLAVE; unset F_ORIGINAL F_ORBE
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          mkdir -p out && U=cap/android/app/build/outputs/apk/release/app-release-unsigned.apk
+          cp "$U" "out/sin-firmar-$APK"
+          "$BT/zipalign" -f -p 4 "$U" "$RUNNER_TEMP/alineada.apk"
+          if [ -n "$CLAVE" ] && [ -f "firma/runscooter-$ED.jks.enc" ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "firma/runscooter-$ED.jks.enc" -out "$RUNNER_TEMP/llave.jks" -pass env:CLAVE
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/llave.jks" --ks-key-alias "runscooter-$ED" --ks-pass env:CLAVE --key-pass env:CLAVE --out "out/$APK" "$RUNNER_TEMP/alineada.apk"
+            echo estable > out/firma.txt
+          else
+            echo "::warning::Sin el Secret de firma de la edición $ED: se firma con una llave temporal. Ver SECURITY.md (paso 1)."
+            T=$(openssl rand -hex 24); export T
+            keytool -genkeypair -keystore "$RUNNER_TEMP/temp.jks" -alias temp -keyalg RSA -keysize 2048 -validity 30 -storepass "$T" -keypass "$T" -dname "CN=Run Scooter temporal" >/dev/null 2>&1
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/temp.jks" --ks-key-alias temp --ks-pass env:T --key-pass env:T --out "out/$APK" "$RUNNER_TEMP/alineada.apk"
+            echo temporal > out/firma.txt
+          fi
+          rm -f "$RUNNER_TEMP"/*.jks
+          "$BT/apksigner" verify --print-certs "out/$APK" | grep -E 'SHA-256|DN' | tee out/certificado.txt
+          ls -la out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: "apk-${{ matrix.ed }}", path: out, retention-days: 30 }
   pages:
     needs: apk
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions: { contents: write, pages: write }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { name: RunScooter-apk, path: apkout }
-      - name: Subir a la rama gh-pages
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { name: apk-original, path: apk-original }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { name: apk-orbe, path: apk-orbe }
+      - name: Armar el sitio (Original en /, Orbe en /orbe/, versiones anteriores en /versiones/)
         run: |
-          mkdir site && cp -r web/. site/ && cp apkout/RunScooter.apk site/ && touch site/.nojekyll && echo "${{ github.sha }}" > site/version.txt
+          VER=$(grep -oE "VERSION = '[0-9.]+'" src/ui.js | grep -oE '[0-9.]+')
+          mkdir site && cp -r web/. site/ && touch site/.nojekyll && echo "${{ github.sha }}" > site/version.txt
+          [ -d versiones ] && cp -r versiones site/versiones
+          mkdir -p site/sin-firmar
+          for ED in original orbe; do
+            A=$([ $ED = orbe ] && echo RunScooter-Orbe.apk || echo RunScooter.apk); D=$([ $ED = orbe ] && echo site/orbe || echo site)
+            FIJA="versiones/$VER/RunScooter-$ED-$VER.apk"
+            # la APK firmada con la llave estable manda: la del Secret, o la que el autor dejó firmada en versiones/
+            if [ "$(cat apk-$ED/firma.txt)" = estable ] || [ ! -f "$FIJA" ]; then cp "apk-$ED/$A" "$D/$A"; else cp "$FIJA" "$D/$A"; fi
+            cp "apk-$ED/sin-firmar-$A" site/sin-firmar/
+            echo "$ED: firma $(cat apk-$ED/firma.txt) · $(ls -la "$D/$A")"
+          done
+      - name: Subir a la rama gh-pages
+        env: { TOKEN: "${{ secrets.GITHUB_TOKEN }}", REPO: "${{ github.repository }}", SHA: "${{ github.sha }}" }
+        run: |
           cd site && git init -q -b gh-pages && git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Publicar Run Scooter ${{ github.sha }}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Publicar Run Scooter $SHA"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" gh-pages
       - name: Activar Pages desde gh-pages
         continue-on-error: true
-        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", REPO: "${{ github.repository }}" }
         run: |
-          gh api -X POST "repos/${{ github.repository }}/pages" -f "source[branch]=gh-pages" -f "source[path]=/" || gh api -X PUT "repos/${{ github.repository }}/pages" -f "source[branch]=gh-pages" -f "source[path]=/" || true
-          sleep 5; gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
-          gh api "repos/${{ github.repository }}/pages" || true
+          gh api -X POST "repos/$REPO/pages" -f "source[branch]=gh-pages" -f "source[path]=/" || gh api -X PUT "repos/$REPO/pages" -f "source[branch]=gh-pages" -f "source[path]=/" || true
+          sleep 5; gh api -X POST "repos/$REPO/pages/builds" || true
   verificar:
     needs: pages
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 20 }
       - run: npm i --no-save --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
       - name: Esperar a que el enlace publique esta versión
+        env: { OWNER: "${{ github.repository_owner }}", NAME: "${{ github.event.repository.name }}", SHA: "${{ github.sha }}" }
         run: |
-          URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
-          for i in $(seq 1 60); do v=$(curl -fsSL "${URL}version.txt?t=$i" 2>/dev/null || true); [ "$v" = "${{ github.sha }}" ] && echo "publicado ($i)" && exit 0; sleep 10; done; echo "no publicó a tiempo"; exit 1
-      - name: Verificar carga, service worker, modo sin conexión e instalabilidad
+          URL="https://$OWNER.github.io/$NAME/"
+          for i in $(seq 1 60); do v=$(curl -fsSL "${URL}version.txt?t=$i" 2>/dev/null || true); [ "$v" = "$SHA" ] && echo "publicado ($i)" && exit 0; sleep 10; done; echo "no publicó a tiempo"; exit 1
+      - name: Verificar las dos ediciones (carga, service worker, sin conexión e instalable)
+        env: { OWNER: "${{ github.repository_owner }}", NAME: "${{ github.event.repository.name }}" }
         run: |
-          URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
-          node tools/verify.mjs "$URL" | tee resultado.json
-          { echo '### Verificación de '"$URL"; echo '```json'; cat resultado.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          for P in "" "orbe/"; do
+            URL="https://$OWNER.github.io/$NAME/$P"
+            node tools/verify.mjs "$URL" | tee resultado.json
+            { echo '### Verificación de '"$URL"; echo '```json'; cat resultado.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          done
