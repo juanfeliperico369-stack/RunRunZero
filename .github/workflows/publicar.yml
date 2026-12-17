@@ -46,6 +46,10 @@ jobs:
           npx --yes @capacitor/assets@3.0.5 generate --android --iconBackgroundColor "$COLOR" --iconBackgroundColorDark "$COLOR" --splashBackgroundColor "$FONDO" --splashBackgroundColorDark "$COLOR" || echo "aviso: no se generaron íconos"
           M=android/app/src/main/AndroidManifest.xml
           sed -i '0,/<activity/s//<activity android:screenOrientation="sensor"/' "$M"
+          # la versión de la app sale de src/ui.js (2.6.0 → versionCode 20600) para que cada APK nueva actualice encima
+          VER=$(grep -oE "VERSION = '[0-9.]+'" ../src/ui.js | grep -oE '[0-9.]+'); CODE=$(echo "$VER" | awk -F. '{print $1*10000+$2*100+$3}')
+          sed -i -E "s/versionCode [0-9]+/versionCode $CODE/; s/versionName \"[^\"]*\"/versionName \"$VER\"/" android/app/build.gradle
+          grep -E 'versionCode|versionName' android/app/build.gradle
           grep -q 'usesCleartextTraffic' "$M" || sed -i '0,/<application/s//<application android:usesCleartextTraffic="false"/' "$M"
       - name: Compilar APK de publicación (no depurable)
         run: cd cap/android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon -q
