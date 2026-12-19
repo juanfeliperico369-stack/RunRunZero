@@ -126,7 +126,7 @@ void main(){vec4 t=texture2D(uTex,vT);if(t.a<uCut)discard;vec3 base=vC*t.rgb;
 vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;float d=max(dot(n,uL),0.0);d=mix(d,floor(d*3.0+0.5)/3.0,0.3);
 vec3 V=normalize(uCam-vW);float sp=pow(max(dot(reflect(-uL,n),V),0.0),18.0)*0.24*uSun*(1.0-0.75*vPF);float rim=pow(1.0-max(dot(n,V),0.0),3.0)*0.2;
 float ao=mix(mix(0.68,1.0,clamp(vH*1.3+0.2,0.0,1.0)),1.0,step(0.8,n.y));
-vec3 c=base*(uAmb*(0.72+0.28*n.y)+uSun*d)*ao+vec3(sp)+base*rim*uAmb;c=mix(c,base*1.3,vE*uEmit);
+vec3 c=base*(uAmb*(0.72+0.28*n.y)+uSun*d)*ao+vec3(sp)+base*rim*uAmb;c=mix(c,base*1.3,vE*uEmit);c=mix(vec3(dot(c,vec3(0.299,0.587,0.114))),c,mix(0.9,1.0,vE*uEmit));
 float f=clamp((vD-uFogR.x)/(uFogR.y-uFogR.x),0.0,1.0);c=mix(c,uFog,f*f);gl_FragColor=vec4(c,t.a*uAlpha);}`;
 const SVS = `attribute vec2 aP;varying vec2 vU;void main(){vU=aP*0.5+0.5;gl_Position=vec4(aP,0.9999,1.0);}`;
 const SFS = `precision mediump float;varying vec2 vU;uniform vec3 uTop,uHor,uSunC,uSun;uniform float uStars,uAsp,uHy,uTime;

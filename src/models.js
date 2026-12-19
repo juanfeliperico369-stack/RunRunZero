@@ -79,8 +79,10 @@ const MOD = {
   road() {
     const m = new MB(), S = 4;
     for (let k = -11; k < 60; k++) {
-      const z0 = -k * S, z1 = z0 - S, alt = k & 1, q = (x0, x1, y, col, e = 0, uv) => m.quad([x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], col, e, uv);
+      const z0 = -k * S, z1 = z0 - S, alt = k & 1, q = (x0, x1, y, col, e = 0, uv, za = z0, L = S) => m.quad([x0, y, za], [x1, y, za], [x1, y, za - L], [x0, y, za - L], col, e, uv);
       q(-3.2, 3.2, 0, PC(0, alt ? 1 : 0.955));
+      /* (2.7) realismo familiar: parches y desgaste del asfalto, y juntas de las baldosas del andén */
+      const wr = ((k * 2654435761) >>> 0) % 7; if (wr < 3) { const px = -2.6 + wr * 1.7, pl = 0.9 + wr * 0.5; q(px, px + 0.7 + wr * 0.35, 0.006, PC(0, wr === 1 ? 1.07 : 0.88), 0, null, z0 - 0.6, pl); }
       for (const lx of [-1.6, 1.6]) { m.quad([lx - 0.05, 0.012, z0], [lx + 0.05, 0.012, z0], [lx + 0.05, 0.012, z0 - 2], [lx - 0.05, 0.012, z0 - 2], PC(3), 1); }
       for (const lx of [-0.1, 0.1]) q(lx - 0.035, lx + 0.035, 0.012, PC(4, 1.1), 1);
       for (const sd of [-1, 1]) {
@@ -89,6 +91,7 @@ const MOD = {
         m.quad([c0, 0, z0], [c0, 0.16, z0], [c0, 0.16, z1], [c0, 0, z1], PC(4, 0.8), 1);
         const w0 = sd * 3.5, w1 = sd * 5.3; q(Math.min(w0, w1), Math.max(w0, w1), 0.16, PC(1, alt ? 1 : 0.92));
         m.quad([w1, 0.16, z0], [w1, 0, z0], [w1, 0, z1], [w1, 0.16, z1], PC(1, 0.75));
+        for (const j of [0, 2]) q(Math.min(w0, w1), Math.max(w0, w1), 0.163, PC(1, 0.8), 0, null, z0 - j, 0.05);
         const g0 = sd * 5.3, g1 = sd * 80; q(Math.min(g0, g1), Math.max(g0, g1), 0, PC(2, (k >> 1) & 1 ? 1 : 0.9));
       }
       if (k % 10 === 0) {

@@ -65,6 +65,8 @@ Cada candidato describe el problema técnico, lo que hace Run Scooter y su posib
 - La capacidad física que define el aliento y el impulso.
 - La policía por exceso de velocidad con vehículos eléctricos.
 - Los pedidos con destino y el mapa de barrios (Edición Orbe).
+- El fantasma de la carrera del día y la postal (2.7). Son ideas conocidas en los juegos de carreras: no hay novedad
+  patentable. Su expresión (el código, el dibujo de la postal y los textos) sí queda protegida por derecho de autor.
 - **Protección real:** derecho de autor sobre la expresión (código, textos, arte) y la marca. La idea suelta no se protege.
 
 ## 3. Cuánto cuesta (orden de magnitud, por confirmar)

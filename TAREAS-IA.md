@@ -43,6 +43,10 @@
 
 ## La IA de Run Scooter (Codex «astra» o Claude): lo fuerte
 
+> **✅ Hecho por Claude (19‑dic‑2026, versión 2.7.0):** el punto 2 (realismo: parches, baldosa y menos saturación; faltan
+> los árboles con más volumen) y el 3 (los tutoriales ya eran opcionales desde el motor 3.0). Además, el fantasma de la carrera
+> del día, la postal, el ancho por vehículo y el bot que busca el destino (Orbe). Detalle en `docs/RELEVO-2026-12-19.md`.
+>
 > **✅ Hecho por Claude (17‑dic‑2026, versión 2.6.0):**
 > - el punto 1 (cola de avisos);
 > - el punto 4 (aviso a Motor City: anclas intactas e importador probado);

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zfNk7sE8jgdJSjwLyj1Mz7cnJVGyhcM84YxYMI/8nlA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cckIwR4qUMOXK2g6vMTgFc0Fk74OJLcd5RrqsPxEhek='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0e6378"><meta name="color-scheme" content="light">
 <title>Run Scooter</title>
@@ -534,7 +534,7 @@ html.orbe .cband{background:linear-gradient(90deg,#3b2377,#d4157f)}
     <div class="film" style="margin:10px 0" id="oStats"></div>
     <div id="oExtra"></div>
     <div class="cbtns" style="margin:12px auto 0"><button class="btn pri big" data-act="play">↻ Otra vez</button>
-      <div class="cgrid"><button class="btn" data-act="quit">Portada</button><button class="btn" data-act="go" data-arg="sGarage">Garaje</button><button class="btn red w2" data-act="share">📲 Compartir por WhatsApp</button></div></div>
+      <div class="cgrid"><button class="btn" data-act="quit">Portada</button><button class="btn" data-act="go" data-arg="sGarage">Garaje</button><button class="btn red" data-act="share">📲 Compartir</button><button class="btn" data-act="postal">🖼️ Postal</button></div></div>
   </div></div></div>
 
   <div id="oDaily" class="ov"><div class="panel"><div class="pband"><span>EMSAY</span><span>REGALO DIARIO</span></div><div class="pin" style="text-align:center">
@@ -742,7 +742,7 @@ void main(){vec4 t=texture2D(uTex,vT);if(t.a<uCut)discard;vec3 base=vC*t.rgb;
 vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;float d=max(dot(n,uL),0.0);d=mix(d,floor(d*3.0+0.5)/3.0,0.3);
 vec3 V=normalize(uCam-vW);float sp=pow(max(dot(reflect(-uL,n),V),0.0),18.0)*0.24*uSun*(1.0-0.75*vPF);float rim=pow(1.0-max(dot(n,V),0.0),3.0)*0.2;
 float ao=mix(mix(0.68,1.0,clamp(vH*1.3+0.2,0.0,1.0)),1.0,step(0.8,n.y));
-vec3 c=base*(uAmb*(0.72+0.28*n.y)+uSun*d)*ao+vec3(sp)+base*rim*uAmb;c=mix(c,base*1.3,vE*uEmit);
+vec3 c=base*(uAmb*(0.72+0.28*n.y)+uSun*d)*ao+vec3(sp)+base*rim*uAmb;c=mix(c,base*1.3,vE*uEmit);c=mix(vec3(dot(c,vec3(0.299,0.587,0.114))),c,mix(0.9,1.0,vE*uEmit));
 float f=clamp((vD-uFogR.x)/(uFogR.y-uFogR.x),0.0,1.0);c=mix(c,uFog,f*f);gl_FragColor=vec4(c,t.a*uAlpha);}`;
 const SVS = `attribute vec2 aP;varying vec2 vU;void main(){vU=aP*0.5+0.5;gl_Position=vec4(aP,0.9999,1.0);}`;
 const SFS = `precision mediump float;varying vec2 vU;uniform vec3 uTop,uHor,uSunC,uSun;uniform float uStars,uAsp,uHy,uTime;
@@ -1313,6 +1313,8 @@ const TUT = [
   { need: 'deliver', msg: 'TOCA EL BOTÓN ✉ PARA ENTREGAR', pc: 'Tecla E (derecha) · Q (izquierda)' }
 ];
 
+/* (2.7 · Edición Orbe) cada vehículo tiene su ancho: a pie y en monociclo eres angosto; el triciclo, el auto y el camión ocupan más */
+const HBW = { foot: 0.27, quad: 0.3, inline: 0.29, skate: 0.3, long: 0.31, scooter: 0.31, uni: 0.27, bike: 0.34, trike: 0.44, ebike: 0.34, escooter: 0.31, euc: 0.27, moped: 0.37, moto: 0.37, auto: 0.56, camion: 0.62, jetpack: 0.3 };
 const vEst = (g, s) => (14 + 21 * (1 - Math.exp(-(g.free ? Math.min(s, 1400) : s) / 2600))) * (g.vs || g.veh.spd);
 /* ¿se puede pasar de un carril a otro? (las bifurcaciones y los tramos angostos lo impiden) */
 const forkAt = (g, s) => g.forks.find(f => s > f.a - 2 && s < f.b);
@@ -1360,7 +1362,7 @@ function newGame(o) {
     bmax: v.boost * (1 + 0.06 * ((o.vup || {}).b || 0)) * (1 + 0.07 * (up.rue || 0)) * (hum ? (0.6 + 0.4 * fit / 100) * (1 - 0.05 * inj) : 1),
     brakeDec: 16 * (1 + 0.08 * (up.fre || 0)) * (K.freno ? 1.4 : 1), delK: 1 + 0.06 * (up.mor || 0),
     dur: { magnet: (8 + 2 * (up.magnet || 0)) * bat, turbo: (4.5 + (up.turbo || 0)) * bat, x2: (10 + 3 * (up.x2 || 0)) * bat, glide: 6 * bat }, letters: o.letters || '', nextLetter: 260, glides: 0,
-    luck: up.gift || 0, nextGift: 380, nextClue: 320, cluesLeft: o.cluesLeft || 0, tut: o.tut ? 0 : -1, tutWait: null
+    luck: up.gift || 0, nextGift: 380, nextClue: 320, cluesLeft: o.cluesLeft || 0, tut: o.tut ? 0 : -1, tutWait: null, phw: o.hb ? HBW[v.id] || PHW : PHW
   };
   g.p.en = g.enMax; genAhead(g);
   return g;
@@ -1626,7 +1628,7 @@ function groundAt(g, x, s, y) {
   let gnd = 0, hit = null;
   for (const o of g.obs) {
     if (!o.alive || o.fly || !(o.T.land || o.T.ramp)) continue;
-    if (Math.abs(x - o.x) >= o.hw + PHW) continue;
+    if (Math.abs(x - o.x) >= o.hw + g.phw) continue;
     if (s + PHD < o.s - o.hd || s - PHD > o.s + o.hd) continue;
     const top = o.T.ramp ? clamp((s - (o.s - o.hd)) / (2 * o.hd), 0, 1) * o.y1 : o.y1;
     if (y >= top - STEP && top > gnd) { gnd = top; hit = o; }
@@ -1868,7 +1870,7 @@ function step(g, dt, inp) {
     if (o.tut !== undefined && !o.tdone && os0 > P.s && (os0 - P.s - PHD) / Math.max(1, P.v - (o.u || 0)) * P.v <= (TUT[o.tut].need === 'lane' ? P.v * 0.6 : P.v * 0.21 + 0.4)) { o.tdone = 1; g.tutWait = { need: TUT[o.tut].need, o }; ev(g, 'tut', o.tut); }
     if (zB < os0 || zA > os1) continue;
     if (P.glide > 0 && P.y > 2.9) continue;
-    if (Math.abs(P.x - o.x) >= o.hw + PHW) continue;
+    if (Math.abs(P.x - o.x) >= o.hw + g.phw) continue;
     if (g.t - o.hitT < 0.6) continue;
     const top = o.T.ramp ? clamp((P.s - os0) / (os1 - os0), 0, 1) * o.y1 : o.y1;
     const pb = P.y, pt = P.y + h;
@@ -1902,7 +1904,7 @@ function step(g, dt, inp) {
       if (dC < 5.5) { X.pass = 1; g.crossN++; const st = lightAt(X, g.t); if (st === 2) { g.redRuns++; ev(g, 'redrun'); if (!g.pol && P.turbo <= 0) chase(g, 'pol', 10); } else if (X.wait) { g.civic++; g.score += 60 * g.mult; ev(g, 'civic'); } }
     }
     if (P.turbo > 0 || P.inv > 0 || P.y > 1.3) continue;
-    for (const c of crossCars(X, g.t, g._cars)) if (Math.abs(P.s - c.s) < 1.0 + PHD && Math.abs(P.x - c.x) < (c.moto ? 1.0 : 2.15) + PHW) { die(g, CARX); if (!P.alive) return; P.inv = Math.max(P.inv, 1.2); break; }
+    for (const c of crossCars(X, g.t, g._cars)) if (Math.abs(P.s - c.s) < 1.0 + PHD && Math.abs(P.x - c.x) < (c.moto ? 1.0 : 2.15) + g.phw) { die(g, CARX); if (!P.alive) return; P.inv = Math.max(P.inv, 1.2); break; }
   }
   // animalitos que cruzan: frena o pasa antes
   for (const c of g.crs) {
@@ -1910,7 +1912,7 @@ function step(g, dt, inp) {
     if (c.t0 < 0) { if (ahead < c.trig) { c.t0 = g.t; ev(g, 'crit', c); } continue; }
     c.x = c.x0 + c.dir * c.v * (g.t - c.t0);
     if (c.x * c.dir > 5.2 || ahead < -3) { c.done = 1; if (!c.hit) g.critOk++; continue; }
-    if (!c.hit && P.s + PHD > c.s - 0.45 && s0 - PHD < c.s + 0.45 && Math.abs(P.x - c.x) < c.hw + PHW && P.y < 0.55 && P.turbo <= 0 && P.inv <= 0) { c.hit = 1; ev(g, 'critHit', c); die(g, { T: { name: c.name, hard: 1 }, pat: 'animal' }); if (!P.alive) return; }
+    if (!c.hit && P.s + PHD > c.s - 0.45 && s0 - PHD < c.s + 0.45 && Math.abs(P.x - c.x) < c.hw + g.phw && P.y < 0.55 && P.turbo <= 0 && P.inv <= 0) { c.hit = 1; ev(g, 'critHit', c); die(g, { T: { name: c.name, hard: 1 }, pat: 'animal' }); if (!P.alive) return; }
   }
   // exceso de velocidad con motor → policía; perros y rivales
   P.padT = Math.max(0, (P.padT || 0) - dt);
@@ -2024,7 +2026,7 @@ function aiThink(g, skill = 1) {
   const cn = g.corners.find(c => !c.done && c.s - P.s < 75 && c.s - P.s > -1);
   const cost = info.map((f, l) => {
     let c = Math.abs(l - P.lane) * 0.7 + (l < 2 ? 0.5 : 0) + (stopAhead && l < 2 ? 4 : 0);
-    if (cn) { if (cn.ai == null) cn.ai = [-1, 0, 1, -1, 1][Math.floor(g.xr() * 5)]; if ((cn.ai < 0 && l === 0) || (cn.ai > 0 && l === 3)) c -= 6; }
+    if (cn) { if (cn.ai == null) cn.ai = g.ped && g.dest >= 0 && cn.L.z === g.dest ? -1 : g.ped && g.dest >= 0 && cn.R.z === g.dest ? 1 : [-1, 0, 1, -1, 1][Math.floor(g.xr() * 5)];   /* (2.7) con pedido, el bot dobla hacia el barrio del destino */ if ((cn.ai < 0 && l === 0) || (cn.ai > 0 && l === 3)) c -= 6; }
     const fa = g.forks.find(f => P.s > f.a - 70 && P.s < f.b); if (fa) { if (P.s > fa.a - 8 && (l < 2) !== (P.lane < 2)) c += 300; else if ((l < 2) === !(fa.dl ^ (g.aiPad ? 1 : 0))) c -= 2.5; }
     if (f) {
       if (f.need === 'block') c += f.front < 0.5 ? 200 : f.front < P.v * 0.75 + 3 ? 60 + Math.max(0, 40 - f.front) : 5;
@@ -2061,7 +2063,7 @@ function aiThink(g, skill = 1) {
 
 /* Simulación rápida sin render (bot de pruebas) */
 function simulate(o) {
-  const g = newGame({ ruta: o.ruta, ped: o.ped, seed: o.seed, veh: o.veh || 'foot', ai: true, up: o.up, mult: 1, cluesLeft: 12, pet: o.pet, letters: 'EMSAY', fit: o.fit == null ? 50 : o.fit, inj: o.inj, perks: o.perks, skill: o.skill2 || 0, tut: o.tut, evt: o.evt, vup: o.vup, free: o.free });
+  const g = newGame({ ruta: o.ruta, ped: o.ped, seed: o.seed, veh: o.veh || 'foot', ai: true, up: o.up, mult: 1, cluesLeft: 12, pet: o.pet, letters: 'EMSAY', fit: o.fit == null ? 50 : o.fit, inj: o.inj, perks: o.perks, skill: o.skill2 || 0, tut: o.tut, evt: o.evt, vup: o.vup, free: o.free, hb: o.hb });
   const maxT = o.maxT || 240; let n = 0, inp = null, errs = [], stuck = 0; g.aiPad = !!o.padRoute;
   while (g.p.alive && g.t < maxT) {
     if (n % 3 === 0) inp = aiThink(g, o.skill == null ? 1 : o.skill); else inp = null;
@@ -2162,8 +2164,10 @@ const MOD = {
   road() {
     const m = new MB(), S = 4;
     for (let k = -11; k < 60; k++) {
-      const z0 = -k * S, z1 = z0 - S, alt = k & 1, q = (x0, x1, y, col, e = 0, uv) => m.quad([x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], col, e, uv);
+      const z0 = -k * S, z1 = z0 - S, alt = k & 1, q = (x0, x1, y, col, e = 0, uv, za = z0, L = S) => m.quad([x0, y, za], [x1, y, za], [x1, y, za - L], [x0, y, za - L], col, e, uv);
       q(-3.2, 3.2, 0, PC(0, alt ? 1 : 0.955));
+      /* (2.7) realismo familiar: parches y desgaste del asfalto, y juntas de las baldosas del andén */
+      const wr = ((k * 2654435761) >>> 0) % 7; if (wr < 3) { const px = -2.6 + wr * 1.7, pl = 0.9 + wr * 0.5; q(px, px + 0.7 + wr * 0.35, 0.006, PC(0, wr === 1 ? 1.07 : 0.88), 0, null, z0 - 0.6, pl); }
       for (const lx of [-1.6, 1.6]) { m.quad([lx - 0.05, 0.012, z0], [lx + 0.05, 0.012, z0], [lx + 0.05, 0.012, z0 - 2], [lx - 0.05, 0.012, z0 - 2], PC(3), 1); }
       for (const lx of [-0.1, 0.1]) q(lx - 0.035, lx + 0.035, 0.012, PC(4, 1.1), 1);
       for (const sd of [-1, 1]) {
@@ -2172,6 +2176,7 @@ const MOD = {
         m.quad([c0, 0, z0], [c0, 0.16, z0], [c0, 0.16, z1], [c0, 0, z1], PC(4, 0.8), 1);
         const w0 = sd * 3.5, w1 = sd * 5.3; q(Math.min(w0, w1), Math.max(w0, w1), 0.16, PC(1, alt ? 1 : 0.92));
         m.quad([w1, 0.16, z0], [w1, 0, z0], [w1, 0, z1], [w1, 0.16, z1], PC(1, 0.75));
+        for (const j of [0, 2]) q(Math.min(w0, w1), Math.max(w0, w1), 0.163, PC(1, 0.8), 0, null, z0 - j, 0.05);
         const g0 = sd * 5.3, g1 = sd * 80; q(Math.min(g0, g1), Math.max(g0, g1), 0, PC(2, (k >> 1) & 1 ? 1 : 0.9));
       }
       if (k % 10 === 0) {
@@ -3112,6 +3117,8 @@ const RN = {
     }
     // rival de turno
     if (g.riv) { const Rv = g.riv, z = zs(Rv.s); if (z > FAR && z < 14) { const ph = time * 5 + Rv.i, c = Rv.i % 4; M4.trs(M, Rv.x, Rv.y, z); R.draw(mo.skB[c], M); for (const sx of [-1, 1]) { const a = Math.sin(ph) * sx; M4.trs(this.A, sx * 0.1, 0.95, 0, 0, 0.2 + 0.15 * a, sx * (0.12 + 0.18 * Math.max(0, a))); M4.mul(this.B, M, this.A); R.draw(mo.skL, this.B); } M4.trs(M, Rv.x, Rv.y + 2.35, z, time * 2, 0.6, 0, 0.24); R.draw(mo.cube, M, ONE, (this.rc || (this.rc = RIV.map(r => hex(r[1]))))[Rv.i], 1); } }
+    // (2.7) fantasma de la carrera del día: tu mejor recorrido de hoy, transparente
+    const gq = g.ghostQ; if (gq && mode === 'play') { const z = zs(gq.s); if (z > FAR && z < 9 && Math.abs(z) > 0.6) { R.blend(true, 0.5); const ph = time * 5; M4.trs(M, gq.x, gq.y, z); R.draw(mo.skB[0], M, this.ghT || (this.ghT = [1.3, 2.1, 2.6]), this.ghT, 1); for (const sx of [-1, 1]) { const a = Math.sin(ph) * sx; M4.trs(this.A, sx * 0.1, 0.95, 0, 0, 0.2 + 0.15 * a, sx * (0.12 + 0.18 * Math.max(0, a))); M4.mul(this.B, M, this.A); R.draw(mo.skL, this.B, this.ghT, this.ghT, 1); } R.blend(false); } }
     // policía o perro que te persigue
     if (g.pol && mode === 'play') {
       const c = g.pol, zc = Math.min(c.d, 30); this.polX = lerp(this.polX == null ? P.x : this.polX, P.x, Math.min(1, dt * 2.5));
@@ -3294,7 +3301,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = n => Math.round(n).toLocaleString('es-CO');
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const VERSION = '2.6.0', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
+const VERSION = '2.7.0', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
 const MREW = [100, 200, 350, 550, 800], MXP = [150, 300, 500, 800, 1200], DAILY = [100, 150, 200, 's1', 300, 400, 's3'];
 
 const SV = {
@@ -3303,7 +3310,7 @@ const SV = {
     return { v: 1, coins: 0, stars: 0, xp: 0, best: 0, bestDist: 0, veh: 'foot', owned: { foot: 1 }, cos: { casco: 'h0', ropa: 'r0', pintura: 'p0', estela: 't0', mascota: 'm0', piel: 's0', pelo: 'k0' }, ownedCos: { h0: 1, r0: 1, p0: 1, t0: 1, m0: 1 }, ach: {},
       fit: 25, skill: 0, inj: 0, ment: {}, vup: {}, cnt: { footM: 0, near: 0, perf: 0, boosts: 0, civic: 0, grind: 0, duels: 0, esc: 0 }, riv: { w: 0, l: 0 },
       up: { magnet: 0, turbo: 0, x2: 0, gift: 0, en: 0, rue: 0, fre: 0, mor: 0 }, clues: 0, readClues: 0, mis: [], misLvl: {}, misDone: 0, daily: { last: '', streak: 0 }, ch: { day: '', best: 0, rew: '' }, word: { day: '', got: '', done: 0, doneDay: '' }, boostTip: 0, rank: 0,
-      set: { sfx: 1, music: 1, vib: 1, q: 'auto', fps: 0, lh: 0, mus: 'mix' }, orbe: { zv: {}, ped: 0, imp: 0 }, tut: 1, runs: [], tot: { runs: 0, dist: 0, coins: 0, time: 0, deliv: 0 }, created: Date.now() };
+      set: { sfx: 1, music: 1, vib: 1, q: 'auto', fps: 0, lh: 0, mus: 'mix' }, orbe: { zv: {}, ped: 0, imp: 0 }, ghost: { day: '', d: 0, p: '' }, tut: 1, runs: [], tot: { runs: 0, dist: 0, coins: 0, time: 0, deliv: 0 }, created: Date.now() };
   },
   merge(a, b) {
     if (!b || typeof b !== 'object' || Array.isArray(b)) return a;
@@ -3619,6 +3626,17 @@ function newDemo() { DEMO = newGame({ seed: (Math.random() * 1e9) | 0, veh: SV.S
 function newGarage() { GAR = newGame({ seed: 7, veh: SV.S.veh, demo: true }); GAR.obs = []; GAR.coins = []; GAR.items = []; GAR.scen = GAR.scen.filter(s => Math.abs(s.x) > 9); }
 function refreshPlayer(vid) { RN.setPlayer(cosCfg(SV.S), vid || SV.S.veh); }
 
+/* (2.7) Fantasma de la carrera del día: tu mejor recorrido de hoy corre a tu lado como una silueta transparente.
+   Se guarda comprimido (distancia, carril y altura cada 0,2 s) y se valida al leerlo: un guardado importado no puede romper nada. */
+const GH = { dt: 0.2, max: 1500 };
+function ghostLoad() {
+  const gh = SV.S.ghost; if (!gh || gh.day !== dayKey() || typeof gh.p !== 'string' || gh.p.length > 40000) return null;
+  const a = gh.p.split(',').map(Number); if (a.length < 6 || a.length % 3 || a.length > GH.max * 3 || !a.every(Number.isFinite)) return null;
+  const p = new Float32Array(a.length); for (let i = 0; i < a.length; i += 3) { p[i] = Math.max(0, a[i] / 10); p[i + 1] = clamp(a[i + 1] / 100, -3, 3); p[i + 2] = clamp(a[i + 2] / 100, 0, 12); }
+  return { p, n: a.length / 3, d: Math.max(0, gh.d | 0), ah: 0 };
+}
+function ghostRec(g) { const R = g.rec; if (!R) return; while (R.n * GH.dt <= g.t && R.n < GH.max) { R.a.push(Math.round(g.p.s * 10), Math.round(g.p.x * 100), Math.round(g.p.y * 100)); R.n++; } }
+function ghostAt(gh, t) { const f = t / GH.dt, i = Math.floor(f); if (i < 0 || i >= gh.n - 1) return null; const k = f - i, j = i * 3, P = gh.p; return { s: lerp(P[j], P[j + 3], k), x: lerp(P[j + 1], P[j + 4], k), y: lerp(P[j + 2], P[j + 5], k) }; }
 const daySeed = () => { let h = 2166136261; for (const c of 'RS' + dayKey()) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 function startRun(ch, free, ruta) {
   const S = SV.S; AU.init(); AU.music(true); if (ch === undefined) { ch = lastCh; free = lastFree; ruta = lastRuta; } lastCh = !!ch; lastFree = !!free && !ch; lastRuta = !!ruta && !ch && !lastFree;
@@ -3629,10 +3647,11 @@ function startRun(ch, free, ruta) {
   const NO = ({ seed: ch ? daySeed() : (Math.random() * 4294967295) >>> 0, veh: S.veh, up: S.up, mult: 1 + 0.25 * rankOf(S.xp), cluesLeft: STORY.length - S.clues, letters: (S.word.day !== dayKey() ? (S.word = { day: dayKey(), got: '', done: S.word.done || 0, doneDay: S.word.doneDay || '' }, 'EMSAY') : S.word.doneDay === dayKey() ? '' : 'EMSAY'.slice(S.word.got.length)), tut: S.tut === 1, pet: S.cos.mascota && S.cos.mascota !== 'm0', fit: S.fit, inj: S.inj, perks: perksOf(S), skill: S.skill, rivLv: rankOf(S.xp), evt: evToday().id, vup: S.vup[S.veh] });
   if (lastFree) Object.assign(NO, { free: 1, tut: false, letters: '', cluesLeft: 0 });
   if (lastRuta) NO.ruta = 1;
+  if (EDICION === 'orbe') NO.hb = 1;   /* (2.7) Edición Orbe: cada vehículo con su ancho */
   if (EDICION === 'orbe' && !lastCh && !lastFree) NO.ped = 1;   /* Edición Orbe: pedidos con destino */   /* C‑R40: la carretera de la nada (costa, desierto, nevado y bosque de lagos) */
   G = newGame(NO); if (EDICION === 'orbe' && !lastFree) mapVisit(G.zt[0].z); $('pEnd').hidden = !lastFree; $('hDrill').hidden = true; $('hCorner').hidden = true;
   setTimeout(() => { if (mode === 'play') { const E = evToday(); UI.toast('📅 HOY: ' + E.name + ' · ' + E.desc, 'g'); } }, 900);
-  if (ch) { G.race = 1; G.nextRiv = 260; }
+  if (ch) { G.race = 1; G.nextRiv = 260; G.rec = { a: [], n: 0 }; G.ghost = ghostLoad(); if (G.ghost) setTimeout(() => { if (mode === 'play') UI.toast('👻 Tu fantasma de hoy llegó a ' + fmt(G.ghost.d) + ' m · ¡pásalo!', 'g'); }, 4200); }
   $('enL').textContent = ENL[G.veh.kind]; $('bBrake').classList.remove('hit');
   Q.length = 0; acc = 0; overShown = false; reviveT = 0; RN.parts.length = 0; UI.hud = { s: -1, c: -1, d: -1, m: '', pk: '', b: -1, sl: 99, dl: '', en: -1, top: '' };
   $('hud').hidden = false; $('hBanner').innerHTML = ''; UI.tut(-1); $('hCnt').hidden = true;
@@ -3775,6 +3794,7 @@ function endRun() {
     const nb = g.p.s > S.ch.best; S.ch.best = Math.max(S.ch.best, Math.floor(g.p.s));
     if (g.p.s >= 1500 && S.ch.rew !== d) { S.ch.rew = d; S.stars += 2; extra += '<div class="badge">★ CARRERA SUPERADA: +✦ 2</div>'; }
     extra += `<p><b>Carrera del día:</b> ${g.duels} duelo(s) ganado(s) · ${nb ? '¡nuevo mejor! ' : ''}${fmt(S.ch.best)} m · meta 1.500 m</p>`;
+    if (g.rec && g.rec.n > 2 && g.p.s > (S.ghost.day === d ? S.ghost.d : 0)) { ghostRec(g); S.ghost = { day: d, d: Math.floor(g.p.s), p: g.rec.a.join(',') }; extra += '<p>👻 Tu fantasma de hoy ya es este recorrido: vuelve a correr la carrera del día para ganarle.</p>'; }
   }
   if (rk1 > rk0) { S.coins += 250 * rk1; S.stars += 1 + Math.floor(rk1 / 3); extra += `<div class="badge">¡NUEVO RANGO: ${esc(RANKS[rk1])}!</div><p>Premio: ◉ ${250 * rk1} · ✦ ${1 + Math.floor(rk1 / 3)} · puntos ×${(1 + 0.25 * rk1).toFixed(2)}</p>`; AU.sfx('rank'); }
   S.runs.push({ d: new Date().toISOString(), seed: g.seed, veh: g.veh.id, dist: Math.floor(g.p.s), score: Math.floor(g.score), coins: g.coinsRun, stars: g.starsRun, clues: g.clues, gifts: g.gifts, jumps: g.jumps, ducks: g.ducks, tricks: g.tricks, powers: g.powers, trucks: g.trucks, deliv: g.deliv, ch: g.ch ? 1 : 0, ed: g.edition + 1, rev: g.revives, time: Math.round(g.t), cause: g.cause });
@@ -3883,6 +3903,7 @@ function act(a, arg, el) {
       else if (S.coins >= m.price) confirmBox(`¿Pagar ◉ ${fmt(m.price)} a ${m.name} por «${m.hab}»?`, () => { S.coins -= m.price; learn(); }); else UI.toast('Te faltan ◉ ' + fmt(m.price - S.coins));
       break;
     }
+    case 'postal': if (G) postal(G).then(ok => { if (ok) UI.toast('🖼️ Postal lista para compartir', 'g'); }).catch(() => UI.toast('No se pudo crear la postal')); break;
     case 'share': {
       const g = G, url = (document.querySelector('meta[property="og:url"]') || {}).content || location.href;
       const txt = g ? `¡Hice ${fmt(g.score)} puntos, ${fmt(g.p.s)} m y ${g.deliv} entregas en Run Scooter! 🛴 ¿Me ganas?` : '¡Juega Run Scooter, la ciclovía sin fin! 🛴';
@@ -3894,6 +3915,43 @@ function act(a, arg, el) {
       break;
     }
   }
+}
+
+/* (2.7) Postal de la partida: una imagen de 1080 × 1350 para compartir en redes (sin datos personales, sin internet) */
+function postalCanvas(g) {
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'), orbe = EDICION === 'orbe';
+  const bg = orbe ? '#2a1a5e' : '#0e6378', ac = orbe ? '#ff2fb3' : '#ffc23a', paper = '#f3efe0', ink = '#151515', T = '"Titulos", "Arial Black", sans-serif', B = '"Cuerpo", Georgia, serif';
+  x.fillStyle = bg; x.fillRect(0, 0, 1080, 1350);
+  for (let i = 0; i < 26; i++) { x.fillStyle = i % 2 ? 'rgba(255,255,255,.04)' : 'rgba(0,0,0,.05)'; x.fillRect(0, i * 52, 1080, 26); }
+  x.fillStyle = '#2b2d33'; x.beginPath(); x.moveTo(110, 1350); x.lineTo(470, 610); x.lineTo(610, 610); x.lineTo(970, 1350); x.fill();
+  x.strokeStyle = '#f3efe0'; x.lineWidth = 8; x.setLineDash([46, 38]);
+  for (const k of [-1, 0, 1]) { x.beginPath(); x.moveTo(540 + k * 35, 620); x.lineTo(540 + k * 215, 1350); x.stroke(); }
+  x.setLineDash([]); x.fillStyle = ac; x.fillRect(0, 0, 1080, 18); x.fillRect(0, 1332, 1080, 18);
+  x.textAlign = 'center'; x.fillStyle = paper; x.font = '700 120px ' + T; x.fillText('RUN SCOOTER', 540, 170);
+  x.fillStyle = ac; x.font = '700 44px ' + T; x.fillText(orbe ? 'EDICIÓN ORBE' : 'LA CICLOVÍA SIN FIN', 540, 236);
+  x.fillStyle = paper; x.fillRect(150, 290, 780, 470); x.strokeStyle = ink; x.lineWidth = 6; x.strokeRect(150, 290, 780, 470);
+  x.fillStyle = ink; x.font = '700 40px ' + T; x.fillText(g.ch ? '★ CARRERA DEL DÍA' : 'FIN DE LA EDICIÓN Nº ' + (g.edition + 1), 540, 360);
+  x.font = '700 132px ' + T; x.fillText(fmt(g.score), 540, 500); x.font = '400 38px ' + B; x.fillText('puntos', 540, 548);
+  const row = (k, v, y) => { x.textAlign = 'left'; x.font = '400 36px ' + B; x.fillText(k, 200, y); x.textAlign = 'right'; x.font = '700 40px ' + T; x.fillText(v, 880, y); };
+  row('Distancia', fmt(g.p.s) + ' m', 620); row('Entregas · perfectas', g.deliv + ' · ' + g.perf, 672); row(g.ped ? 'Pedidos a barrios' : 'Trucos', String(g.ped ? g.pedN : g.tricks), 724);
+  x.fillStyle = bg; x.fillRect(0, 1080, 1080, 252); x.fillStyle = ac; x.fillRect(0, 1080, 1080, 6);
+  x.textAlign = 'center'; x.fillStyle = paper; x.font = '700 46px ' + T; x.fillText((VEHI[g.veh.id] || g.veh).name.toUpperCase(), 540, 1150);
+  x.font = '400 34px ' + B; x.fillText('¿Me ganas? ' + new Date().toLocaleDateString('es-CO'), 540, 1210);
+  x.fillStyle = ac; x.font = '700 30px ' + T; x.fillText(((document.querySelector('meta[property="og:url"]') || {}).content || '').replace(/^https?:\/\//, ''), 540, 1290);
+  return c;
+}
+async function postal(g) {
+  const c = postalCanvas(g), blob = await new Promise(r => c.toBlob(r, 'image/png')); if (!blob) return false;
+  const name = 'run-scooter-' + dayKey() + '.png', P = window.Capacitor && window.Capacitor.Plugins;
+  if (P && P.Filesystem && P.Share) {
+    try {
+      const data = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.onerror = no; fr.readAsDataURL(blob); });
+      await P.Filesystem.writeFile({ path: name, data, directory: 'CACHE' }); const u = await P.Filesystem.getUri({ path: name, directory: 'CACHE' });
+      await P.Share.share({ title: 'Run Scooter', url: u.uri, dialogTitle: 'Compartir postal' }); return true;
+    } catch (e) { /* cae al método web */ }
+  }
+  try { const f = new File([blob], name, { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia('(pointer:coarse)').matches) { await navigator.share({ files: [f], title: 'Run Scooter' }); return true; } } catch (e) { if (e && e.name === 'AbortError') return false; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); return true;
 }
 
 /* ---- entrada: deslizar / teclado ---- */
@@ -3944,6 +4002,8 @@ function tick(dt) {
     events(g);
     if (mode === 'menu' && !g.p.alive && g.p.deadT > 1.5) { newDemo(); }
     if (mode === 'play') {
+      if (g.rec) ghostRec(g);
+      if (g.ghost) { const q = g.ghostQ = ghostAt(g.ghost, g.t); if (q && !g.ghost.ah && g.t > 3 && g.p.s > q.s + 2) { g.ghost.ah = 1; UI.toast('👻 ¡Pasaste a tu fantasma de hoy!', 'g'); AU.sfx('combo'); } }
       UI.updHud(g);
       if ((misT += dt) > 0.3) { misT = 0; checkMissions(g, false); }
       if (!g.p.alive && g.p.deadT > 1.1 && !overShown) onDeath();

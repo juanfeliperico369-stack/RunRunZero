@@ -1,6 +1,6 @@
 # Run Scooter: mercado, futuro y lanzamiento
 
-*Investigación, simulación y plan · juego en versión 2.6.0 · diciembre de 2026*
+*Investigación, simulación y plan · juego en versión 2.6.0, actualizado a la 2.7.0 (§ 10) · diciembre de 2026*
 
 > **Cómo leer este documento.** Las cifras de mercado vienen de fuentes públicas, enlazadas al final de cada sección y consultadas el 17 de diciembre de 2026. Las proyecciones de ingresos (sección 4) son **estimaciones propias**, no promesas. Lo que no se pudo confirmar dice **«por confirmar»**.
 
@@ -252,3 +252,57 @@ Semana 1 = lunes 4 de enero de 2027.
 7. Hacer el evento «Carrera del día» el domingo 7 de marzo de 2027.
 8. Con los datos de 90 días, decidir monetización y armar el paquete de patrocinio.
 9. Seguir Crea Digital 2027, Gente Convergente, BAM 18 y Steam Next Fest de junio.
+
+---
+
+## 10. Actualización 19‑dic‑2026 (versión 2.7.0): simulación Monte Carlo
+
+Las tablas de la § 4 son tres escenarios fijos. Para ver **qué tan probable** es cada resultado, `tools/mercado-sim.mjs`
+corre 20 000 futuros posibles con los mismos rangos de la § 4, muestreados al azar con una semilla fija, así que da siempre lo
+mismo. Para repetirlo: `node tools/mercado-sim.mjs`.
+
+**Qué varía en cada futuro** (supuestos propios, apoyados en las fuentes de la § 4):
+- **Instalaciones en 24 meses:** lognormal con mediana de 15 000 sin plan y de 60 000 con el plan de 90 días de la § 6.
+- **Retención a 30 días:** entre 0,5 % y 4 %. Los días de juego salen de la misma curva de la § 4, y el fantasma diario puede
+  sumar hasta un 25 %.
+- **Anuncios con recompensa:** ARPDAU entre 0,0014 y 0,0054 USD.
+- **Compras:** conversión entre 0,3 % y 1,5 %, con un gasto de 2,5 a 5 USD.
+- **Premium** en itch.io y Steam: entre 0,1 % y 0,6 % de los jugadores, a 3–5 USD.
+- **Viralidad de la postal:** cada jugador trae entre 0 y 0,15 jugadores más.
+
+**Resultado:** USD netos acumulados a 24 meses, sin impuestos, costos, patrocinios ni convocatorias.
+
+| | P10 (malo) | P50 (lo típico) | P90 (bueno) | Probabilidad de pasar 5 000 USD | Instalaciones (mediana) |
+|---|---|---|---|---|---|
+| Sin plan de lanzamiento | 172 | 790 | 3 570 | 5,9 % | 16 509 |
+| **Con el plan de 90 días** | **685** | **3 121** | **13 795** | **34,7 %** | **64 925** |
+| Todos los futuros | 268 | 1 580 | 9 055 | 20,3 % | 32 940 |
+
+**Qué pesa más** (correlación de rangos con el ingreso neto, de 0 a 1):
+
+| Supuesto | Peso |
+|---|---|
+| Número de instalaciones | **0,97** |
+| Conversión a compras | 0,15 |
+| Retención a 30 días | 0,08 |
+| ARPDAU de anuncios | 0,07 |
+| Viralidad de la postal | 0,04 |
+
+En la mediana, el dinero sale así: 451 USD de anuncios, 683 USD de compras y 310 USD de premium.
+
+**Lectura para decidir:**
+1. **El plan de lanzamiento casi cuadruplica la mediana** (de 790 a 3 121 USD) y multiplica por seis la probabilidad de pasar
+   5 000 USD. Lo que más rinde es conseguir jugadores: comunidad, prensa local, colegios, ciclovías y creadores, como en la § 6.
+2. **La postal y el fantasma no hacen rico a nadie por sí solos**: su peso directo es pequeño (0,04). Su valor está en que cada
+   partida produce una imagen para compartir, el combustible barato del plan de 90 días, y en que el fantasma da un motivo para
+   volver cada día.
+3. **Ninguna cifra reemplaza una convocatoria.** Crea Digital, con hasta 100 millones de COP en 2026, supera el P90 de todos
+   los futuros. Postular sigue siendo la primera tarea de negocio (§ 7).
+4. **Qué medir primero**, en una prueba cerrada con 20 personas, antes de gastar en anuncios: que 15 de 20 completen una
+   entrega, que 6 vuelvan en 7 días y cuántas comparten una postal. Así cambian los rangos de arriba por números propios.
+
+**Cambios al juego que esta simulación recomienda**, en orden:
+1. Un **código de la carrera del día** para retar a un amigo sin servidor (la distancia y la fecha en 6 letras).
+2. **Inglés y portugués**, para que las instalaciones no dependan solo de Colombia.
+3. **Una ficha de tienda** con las postales reales como capturas y un video de 20 s del fantasma.
+
