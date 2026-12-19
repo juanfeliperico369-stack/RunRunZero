@@ -1,6 +1,7 @@
 # Run Scooter · Derechos de autor
 
-> Guía práctica para registrar y defender la obra. Preparada el 17‑dic‑2026 con la información del proyecto.
+> Guía práctica para registrar y defender la obra. Preparada el 17‑dic‑2026 con la información del proyecto y puesta al día el
+> 19‑dic‑2026 con la versión 2.7.0.
 >
 > **No es asesoría legal.** Antes de firmar contratos, vender licencias o demandar, confirma cada paso con un abogado de
 > propiedad intelectual en Colombia. Las tarifas y los formularios cambian: verifica siempre en la página oficial.
@@ -20,6 +21,10 @@
   | Música y efectos generados por código | Obra musical (la composición está en el código) | `src/audio.js` |
   | Documentos del proyecto: biblia, informes | Obra literaria | `docs/` |
 
+- **Lo nuevo de la 2.7.0 que también es obra tuya:** el diseño de la postal (composición, colores y textos), la silueta del
+  fantasma, el asfalto con parches y las juntas del andén, y la tabla de anchos por vehículo de la Edición Orbe. Si ya
+  registraste la 2.6.0, registra la 2.7.0 como **obra derivada** (versión nueva) y adjunta `docs/legal/HUELLAS.txt`, que ya trae
+  las huellas de la 2.7.0.
 - **Primera publicación comprobable:** 5‑nov‑2026, el primer commit público y la web en GitHub Pages. Sirve para probar la
   fecha.
 

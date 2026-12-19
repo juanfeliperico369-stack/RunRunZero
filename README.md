@@ -4,16 +4,29 @@ Corredor sin fin en 3D (estilo arcade) por una ciclovía con 9 vehículos: scoot
 Estética de la revista **EMSAY** (portada teal y crema, páginas amarilla, gris, roja, marino con naranja y mostaza) y la edición neón de **Doc Element**.
 Funciona **sin internet**, en un solo `index.html`, sin librerías externas (motor WebGL propio y audio sintetizado).
 
-## Descargas (versión 2.6.0)
+## Descargas (versión 2.7.0)
 
 | Edición | Web | APK Android |
 |---|---|---|
 | **Original** (la idea del autor) | https://juanfeliperico369-stack.github.io/RunRunZero/ | https://juanfeliperico369-stack.github.io/RunRunZero/RunScooter.apk |
 | **Orbe** (pedidos con destino y mapa) | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/ | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/RunScooter-Orbe.apk |
-| **Anteriores** (2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
+| **Anteriores** (2.6.0 y 2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
 
 Las dos ediciones son el mismo videojuego con firmas distintas, así que se instalan juntas en el teléfono. Detalles en
 `docs/proyecto/BIBLIA.md`. Derechos: `AVISO-LEGAL.md` y `docs/legal/`. Seguridad: `SECURITY.md`.
+
+## Novedades 2.7.0 «El fantasma» (19‑dic‑2026)
+- **Fantasma de la carrera del día**, en las dos ediciones: tu mejor recorrido de hoy corre a tu lado, transparente, y te
+  avisa cuando lo pasas.
+- **Postal para compartir**: al terminar, 🖼️ **Postal** crea una imagen con tus puntos, distancia, entregas y vehículo.
+- **Edición Orbe**:
+  - cada vehículo choca según su tamaño (a pie eres angosto; el triciclo, el auto y el camión, anchos);
+  - el bot de la portada dobla hacia el barrio del pedido (41 % más pedidos entregados).
+- **Realismo familiar**: parches en el asfalto, juntas de baldosa en el andén y un 10 % menos de saturación.
+- **Seguridad**:
+  - acciones de GitHub al día y comprobadas;
+  - una APK con firma temporal ya no reemplaza nunca la descarga principal;
+  - el fantasma se valida al leerlo.
 
 ## Novedades 2.6.0 (17‑dic‑2026)
 - **Edición Orbe**, la segunda versión:

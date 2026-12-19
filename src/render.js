@@ -352,6 +352,8 @@ const RN = {
     }
     // rival de turno
     if (g.riv) { const Rv = g.riv, z = zs(Rv.s); if (z > FAR && z < 14) { const ph = time * 5 + Rv.i, c = Rv.i % 4; M4.trs(M, Rv.x, Rv.y, z); R.draw(mo.skB[c], M); for (const sx of [-1, 1]) { const a = Math.sin(ph) * sx; M4.trs(this.A, sx * 0.1, 0.95, 0, 0, 0.2 + 0.15 * a, sx * (0.12 + 0.18 * Math.max(0, a))); M4.mul(this.B, M, this.A); R.draw(mo.skL, this.B); } M4.trs(M, Rv.x, Rv.y + 2.35, z, time * 2, 0.6, 0, 0.24); R.draw(mo.cube, M, ONE, (this.rc || (this.rc = RIV.map(r => hex(r[1]))))[Rv.i], 1); } }
+    // (2.7) fantasma de la carrera del día: tu mejor recorrido de hoy, transparente
+    const gq = g.ghostQ; if (gq && mode === 'play') { const z = zs(gq.s); if (z > FAR && z < 9 && Math.abs(z) > 0.6) { R.blend(true, 0.5); const ph = time * 5; M4.trs(M, gq.x, gq.y, z); R.draw(mo.skB[0], M, this.ghT || (this.ghT = [1.3, 2.1, 2.6]), this.ghT, 1); for (const sx of [-1, 1]) { const a = Math.sin(ph) * sx; M4.trs(this.A, sx * 0.1, 0.95, 0, 0, 0.2 + 0.15 * a, sx * (0.12 + 0.18 * Math.max(0, a))); M4.mul(this.B, M, this.A); R.draw(mo.skL, this.B, this.ghT, this.ghT, 1); } R.blend(false); } }
     // policía o perro que te persigue
     if (g.pol && mode === 'play') {
       const c = g.pol, zc = Math.min(c.d, 30); this.polX = lerp(this.polX == null ? P.x : this.polX, P.x, Math.min(1, dt * 2.5));

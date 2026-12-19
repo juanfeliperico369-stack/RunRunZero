@@ -1,6 +1,6 @@
 # Run Scooter · Biblia del proyecto
 
-> Documento maestro del videojuego, versión **2.6.0** (17‑dic‑2026). Reúne la visión, el mundo, las reglas, el arte, la técnica,
+> Documento maestro del videojuego, versión **2.7.0** (19‑dic‑2026). Reúne la visión, el mundo, las reglas, el arte, la técnica,
 > la publicación y la historia del proyecto, para el autor, para quien se sume y para la IA que tome el relevo.
 > © 2026 el autor (cuenta de GitHub `juanfeliperico369-stack`). Todos los derechos reservados: ver `AVISO-LEGAL.md`.
 
@@ -32,7 +32,8 @@ juntas.
 | Firma | Llave «Edición Original» | Llave «Edición Orbe» |
 | Guardado | `runscooter.v1` | `runscooter.orbe.v1`; la primera vez copia el de la Original |
 | Color | Teal y crema de EMSAY | Índigo y magenta neón |
-| Exclusivo | — | **Pedidos con destino** y **Mapa de Orbe** |
+| Exclusivo | — | **Pedidos con destino**, **Mapa de Orbe** y **ancho por vehículo** (2.7) |
+| En las dos (2.7) | **Fantasma** de la carrera del día y **postal** para compartir | Lo mismo |
 
 - **Pedidos con destino**, solo en la Edición Orbe:
   - al empezar, EMSAY te da un paquete 📦 para un barrio;
@@ -41,6 +42,17 @@ juntas.
     nuevo.
 - **Mapa de Orbe**, solo en la Edición Orbe: una cuadrícula con los 15 barrios. Muestra cuáles descubriste y cuántas veces los
   visitaste, y da ◉ 50 por cada barrio nuevo.
+- **Ancho por vehículo** (2.7), solo en la Edición Orbe: cada vehículo choca según su tamaño. A pie, en monociclo y en
+  monociclo eléctrico eres angosto (0,27 m de medio ancho); el triciclo de carga (0,44), el auto (0,56) y el camión (0,62)
+  ocupan más. La Original conserva el ancho único de 0,32 m. La tabla es `HBW`, en `src/game.js`.
+- **El bot busca el destino** (2.7): en la portada y en las pruebas, con un pedido activo, el bot dobla en la esquina que lleva
+  al barrio del pedido. Entrega un 41 % más de pedidos por partida (de 1,02 a 1,44 en 80 partidas de 240 s).
+- **Fantasma de la carrera del día** (2.7), en las dos ediciones: tu mejor recorrido de hoy corre a tu lado como una silueta
+  celeste transparente, y te avisa cuando lo pasas. Se guarda comprimido en el perfil (`ghost`: distancia, carril y altura cada
+  0,2 s, hasta 300 s) y se valida al leerlo, así que un guardado importado no puede dañar nada. Cambia cada día.
+- **Postal para compartir** (2.7), en las dos ediciones: al terminar, el botón 🖼️ **Postal** crea una imagen de 1080 × 1350
+  con tus puntos, distancia, entregas, vehículo y el enlace de tu edición. No lleva datos personales. En Android se comparte
+  con el menú del sistema; en la web se comparte o se descarga.
 - En el código todo depende de la constante `EDICION`, en `src/ui.js`, que `tools/build.mjs` cambia a `'orbe'` al compilar
   la segunda edición.
 
@@ -207,18 +219,20 @@ El recorrido normal pasa por 11 «ediciones» (barrios). En cada esquina puedes 
 | 11‑nov | 2.1–2.4 | Bifurcaciones, evento del día, parques, portada con botones, obstáculos por zona, perfiles de mentores, iluminación 3D |
 | 11‑nov | 2.5.0 | Esquinas con desvíos a otros barrios (calles de 2 carriles o callejón de 1), Zona libre, botones minimalistas |
 | 19‑nov – 15‑dic | 2.5.1 | Otras IA: Motor City en `motor-city/`, Carretera de la nada, vallas y montañas, sonido al salir, `AVISO-LEGAL.md` y `SECURITY.md` |
-| 17‑dic‑2026 | **2.6.0** | **Edición Orbe** (pedidos con destino y mapa), arreglos de juego, seguridad completa, firmas por edición, versiones archivadas, biblia y documentos legales |
+| 17‑dic‑2026 | 2.6.0 | **Edición Orbe** (pedidos con destino y mapa), arreglos de juego, seguridad completa, firmas por edición, versiones archivadas, biblia y documentos legales |
+| 19‑dic‑2026 | **2.7.0** | «El fantasma»: fantasma de la carrera del día, postal para compartir, el bot busca el destino, ancho por vehículo (Orbe), asfalto con parches, juntas en el andén y un 10 % menos de saturación; acciones de GitHub al día y descarga protegida contra firmas temporales |
 
 ## 9. Lo que sigue
-El plan de mercado y lanzamiento está en `MERCADO-FUTURO-Y-LANZAMIENTO.md`. El orden sugerido para el juego:
-1. **Fantasma de la mejor carrera** y **postal para compartir** con tu récord.
-2. **Clases de mentores en la Zona libre**, con habilidades que se aprenden jugando.
-3. **Hora del día y clima por barrio**, con el amanecer en la Portada y la noche en Neón.
-4. **Idiomas:** inglés y portugués.
-5. **Realismo** pendiente de `TAREAS-IA.md`: asfalto con parches, andenes con baldosa, árboles con más volumen y un poco menos
-   de saturación.
-6. **Tutoriales opcionales** desde un botón, nunca como ventana que salta sola.
-7. **Hitbox por vehículo:** el triciclo más ancho, a pie más angosto.
+El plan de mercado y lanzamiento está en `MERCADO-FUTURO-Y-LANZAMIENTO.md`. Hecho en la 2.7: el fantasma, la postal, el
+realismo pedido (parches, baldosa y menos saturación), el ancho por vehículo y el bot que busca el destino. Los tutoriales ya
+eran opcionales desde el motor 3.0 (⚙️ Ajustes → Tutorial). El orden sugerido ahora:
+1. **Clases de mentores en la Zona libre**, con habilidades que se aprenden jugando.
+2. **Hora del día y clima por barrio**, con el amanecer en la Portada y la noche en Neón.
+3. **Idiomas:** inglés y portugués (los textos están en `data.js`, `story.js`, `ui.js` e `index.html`).
+4. **Árboles con más volumen**: lo único del realismo de `TAREAS-IA.md` que falta.
+5. **Probar en dos celulares reales** la instalación, la actualización encima y el salto con el pulgar.
+6. **Tabla de la carrera del día entre amigos** sin servidor: un código corto con la distancia y la fecha, que se pega en el
+   juego del otro.
 
 ## 10. Glosario
 - **Edición:** cada barrio de Orbe, numerado como una revista.
@@ -227,4 +241,6 @@ El plan de mercado y lanzamiento está en `MERCADO-FUTURO-Y-LANZAMIENTO.md`. El 
 - **Rozada:** pasar muy cerca de un obstáculo; da puntos.
 - **Zona libre:** parque de trucos sin caídas fatales.
 - **C‑R40:** la Carretera de la nada.
+- **Fantasma:** la silueta transparente de tu mejor carrera del día.
+- **Postal:** la imagen de tu partida para compartir.
 - **Anclas:** textos del código que Motor City busca para importar el juego; no se renombran.

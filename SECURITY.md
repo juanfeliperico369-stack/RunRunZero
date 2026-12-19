@@ -1,12 +1,16 @@
 # Seguridad · Run Scooter
 
 > Revisado el 15‑dic‑2026 por el Claude central y reforzado el **17‑dic‑2026 (versión 2.6.0)** a pedido del autor
-> («crea una buena seguridad y no lo dejes con fugas de seguridad a nada»).
+> («crea una buena seguridad y no lo dejes con fugas de seguridad a nada»). Revisado otra vez el **19‑dic‑2026 (versión 2.7.0)**.
 
 ## Lo propio de este repositorio
 - **Solo `main` publica**, y el token de `publicar.yml` es de solo lectura, salvo en el trabajo que sube a `gh-pages`.
 - **Todas las acciones de GitHub están fijadas a un commit** (SHA de 40 caracteres). Dependabot (`.github/dependabot.yml`)
   avisa cuando hay versión nueva.
+  - En la 2.7 se subieron a las versiones que propuso Dependabot (PR #11 a #15): `checkout` v7.0.1, `setup-node` v7.2.0,
+    `setup-java` v6.3.0, `upload-artifact` v7.0.2 y `download-artifact` v8.0.2. Cada SHA se comprobó contra la etiqueta del
+    repositorio oficial con `git ls-remote`. Las de antes corrían sobre Node 20, que GitHub retiró. Esos PR quedan sobrando y
+    se pueden cerrar.
 - **Las ramas y los PR pasan pruebas sin secretos** (`pruebas.yml`, token de solo lectura, nunca `pull_request_target`):
   - la web publicada sale exactamente de `src/`;
   - el bot de lógica da 0 errores;
@@ -20,8 +24,12 @@
 
   - Las llaves son RSA 4096 y están **cifradas** con AES‑256 (PBKDF2, 600 000 iteraciones).
   - La frase de cada una vive solo en los Secrets `FIRMA_ORIGINAL` y `FIRMA_ORBE`, y en la copia privada del autor.
-  - Si falta el Secret, el flujo firma con una llave temporal y lo avisa. La web publica entonces la APK que el autor dejó
-    firmada con la llave estable en `versiones/<versión>/`.
+  - Si falta el Secret, el flujo firma con una llave temporal y lo avisa. **Desde la 2.7 una APK con firma temporal nunca
+    reemplaza la descarga principal**, porque no actualizaría la app ya instalada: la descarga principal es la APK de
+    `versiones/<versión>/` firmada por el autor o, si no la hay, la última firmada con la llave estable; la nueva queda en
+    `/prueba/` y `firma.txt` del sitio dice cuál es cuál.
+  - **Hoy (19‑dic‑2026) los dos Secrets no existen**: lo confirman los avisos de la última publicación. Créalos (paso 1 de
+    abajo) y vuelve a correr «Publicar Run Scooter» para que la 2.7.0 salga firmada con la llave de siempre.
 - **Huellas de los certificados** (para comprobar una APK con `apksigner verify --print-certs`):
   - Original: `09:3B:36:E3:E5:96:81:4C:81:BE:EC:52:38:B6:1C:6B:0D:79:9A:9D:A3:B7:71:B9:83:86:85:8F:73:84:76:44`
   - Orbe: `C8:47:FE:0B:BD:08:F0:DA:52:92:D7:10:36:16:FB:55:2D:C7:0B:8A:AF:C9:AC:6B:A8:DA:72:7D:D9:9C:08:6A`
@@ -35,6 +43,9 @@
   - no puede enviar formularios ni cambiar su `base`.
 - **Importar partida** valida el tamaño (2 MB), descarta las claves `__proto__`, `constructor` y `prototype` y solo acepta
   campos conocidos.
+  - El **fantasma** (2.7) se guarda como texto de números y se vuelve a validar al leerlo: tamaño máximo, solo números finitos
+    y valores acotados. Un fantasma dañado o malicioso simplemente no aparece (probado en Chromium).
+  - La **postal** (2.7) se dibuja en un lienzo local, sin internet y sin datos personales.
 - **Cada edición tiene su caché sin conexión.** Ninguna borra ni pisa la de la otra, ni guarda páginas de `/orbe/` o de
   `/versiones/`.
 

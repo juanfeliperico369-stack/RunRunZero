@@ -1,14 +1,46 @@
 {
-  "schema_version": 1,
-  "agente": "claude",
-  "rama": "ccr-cbc7f0af-0306uo",
-  "rama_base": "main",
-  "actualizado_utc": "2026-12-17T12:00:00Z",
-  "fase": "RUN_SCOOTER_2_6_0",
-  "estado": "entregado",
-  "version": "2.6.0",
-  "ediciones": { "original": { "web": "/", "appId": "com.juanfeliperico.runscooter" }, "orbe": { "web": "/orbe/", "appId": "com.juanfeliperico.runscooter.orbe" } },
-  "anclas_motor_city": "intactas (12/12)",
-  "pruebas": { "build": "ok", "sim_100_240": { "errores": 0, "filasImposibles": 0 }, "chromium_412x860": "0 errores en las dos ediciones" },
-  "relevo": "docs/RELEVO-2026-12-17.md"
+ "schema_version": 1,
+ "agente": "claude",
+ "rama": "claude/gracious-babbage-fmfuqd",
+ "rama_base": "main",
+ "actualizado_utc": "2026-12-19T18:00:00Z",
+ "fase": "RUN_SCOOTER_2_7_0",
+ "estado": "entregado",
+ "version": "2.7.0",
+ "ediciones": {
+  "original": {
+   "web": "/",
+   "appId": "com.juanfeliperico.runscooter"
+  },
+  "orbe": {
+   "web": "/orbe/",
+   "appId": "com.juanfeliperico.runscooter.orbe"
+  }
+ },
+ "anclas_motor_city": "intactas (12/12)",
+ "pruebas": {
+  "build": "ok",
+  "sim_100_240": {
+   "errores": 0,
+   "filasImposibles": 0
+  },
+  "chromium_412x860": "0 errores en las dos ediciones",
+  "bot_navegador": "0 errores"
+ },
+ "relevo": "docs/RELEVO-2026-12-19.md",
+ "novedades": [
+  "fantasma de la carrera del día",
+  "postal para compartir",
+  "Orbe: ancho por vehículo",
+  "Orbe: el bot busca el destino",
+  "asfalto con parches, baldosa y menos saturación",
+  "acciones de GitHub al día",
+  "descarga protegida contra firmas temporales",
+  "simulación Monte Carlo del mercado"
+ ],
+ "pendiente_del_autor": [
+  "Secrets FIRMA_ORIGINAL y FIRMA_ORBE",
+  "ajustes de GitHub de SECURITY.md",
+  "registro DNDA y marca SIC"
+ ]
 }

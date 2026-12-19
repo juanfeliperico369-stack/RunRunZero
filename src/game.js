@@ -93,6 +93,8 @@ const TUT = [
   { need: 'deliver', msg: 'TOCA EL BOTÓN ✉ PARA ENTREGAR', pc: 'Tecla E (derecha) · Q (izquierda)' }
 ];
 
+/* (2.7 · Edición Orbe) cada vehículo tiene su ancho: a pie y en monociclo eres angosto; el triciclo, el auto y el camión ocupan más */
+const HBW = { foot: 0.27, quad: 0.3, inline: 0.29, skate: 0.3, long: 0.31, scooter: 0.31, uni: 0.27, bike: 0.34, trike: 0.44, ebike: 0.34, escooter: 0.31, euc: 0.27, moped: 0.37, moto: 0.37, auto: 0.56, camion: 0.62, jetpack: 0.3 };
 const vEst = (g, s) => (14 + 21 * (1 - Math.exp(-(g.free ? Math.min(s, 1400) : s) / 2600))) * (g.vs || g.veh.spd);
 /* ¿se puede pasar de un carril a otro? (las bifurcaciones y los tramos angostos lo impiden) */
 const forkAt = (g, s) => g.forks.find(f => s > f.a - 2 && s < f.b);
@@ -140,7 +142,7 @@ function newGame(o) {
     bmax: v.boost * (1 + 0.06 * ((o.vup || {}).b || 0)) * (1 + 0.07 * (up.rue || 0)) * (hum ? (0.6 + 0.4 * fit / 100) * (1 - 0.05 * inj) : 1),
     brakeDec: 16 * (1 + 0.08 * (up.fre || 0)) * (K.freno ? 1.4 : 1), delK: 1 + 0.06 * (up.mor || 0),
     dur: { magnet: (8 + 2 * (up.magnet || 0)) * bat, turbo: (4.5 + (up.turbo || 0)) * bat, x2: (10 + 3 * (up.x2 || 0)) * bat, glide: 6 * bat }, letters: o.letters || '', nextLetter: 260, glides: 0,
-    luck: up.gift || 0, nextGift: 380, nextClue: 320, cluesLeft: o.cluesLeft || 0, tut: o.tut ? 0 : -1, tutWait: null
+    luck: up.gift || 0, nextGift: 380, nextClue: 320, cluesLeft: o.cluesLeft || 0, tut: o.tut ? 0 : -1, tutWait: null, phw: o.hb ? HBW[v.id] || PHW : PHW
   };
   g.p.en = g.enMax; genAhead(g);
   return g;
@@ -406,7 +408,7 @@ function groundAt(g, x, s, y) {
   let gnd = 0, hit = null;
   for (const o of g.obs) {
     if (!o.alive || o.fly || !(o.T.land || o.T.ramp)) continue;
-    if (Math.abs(x - o.x) >= o.hw + PHW) continue;
+    if (Math.abs(x - o.x) >= o.hw + g.phw) continue;
     if (s + PHD < o.s - o.hd || s - PHD > o.s + o.hd) continue;
     const top = o.T.ramp ? clamp((s - (o.s - o.hd)) / (2 * o.hd), 0, 1) * o.y1 : o.y1;
     if (y >= top - STEP && top > gnd) { gnd = top; hit = o; }
@@ -648,7 +650,7 @@ function step(g, dt, inp) {
     if (o.tut !== undefined && !o.tdone && os0 > P.s && (os0 - P.s - PHD) / Math.max(1, P.v - (o.u || 0)) * P.v <= (TUT[o.tut].need === 'lane' ? P.v * 0.6 : P.v * 0.21 + 0.4)) { o.tdone = 1; g.tutWait = { need: TUT[o.tut].need, o }; ev(g, 'tut', o.tut); }
     if (zB < os0 || zA > os1) continue;
     if (P.glide > 0 && P.y > 2.9) continue;
-    if (Math.abs(P.x - o.x) >= o.hw + PHW) continue;
+    if (Math.abs(P.x - o.x) >= o.hw + g.phw) continue;
     if (g.t - o.hitT < 0.6) continue;
     const top = o.T.ramp ? clamp((P.s - os0) / (os1 - os0), 0, 1) * o.y1 : o.y1;
     const pb = P.y, pt = P.y + h;
@@ -682,7 +684,7 @@ function step(g, dt, inp) {
       if (dC < 5.5) { X.pass = 1; g.crossN++; const st = lightAt(X, g.t); if (st === 2) { g.redRuns++; ev(g, 'redrun'); if (!g.pol && P.turbo <= 0) chase(g, 'pol', 10); } else if (X.wait) { g.civic++; g.score += 60 * g.mult; ev(g, 'civic'); } }
     }
     if (P.turbo > 0 || P.inv > 0 || P.y > 1.3) continue;
-    for (const c of crossCars(X, g.t, g._cars)) if (Math.abs(P.s - c.s) < 1.0 + PHD && Math.abs(P.x - c.x) < (c.moto ? 1.0 : 2.15) + PHW) { die(g, CARX); if (!P.alive) return; P.inv = Math.max(P.inv, 1.2); break; }
+    for (const c of crossCars(X, g.t, g._cars)) if (Math.abs(P.s - c.s) < 1.0 + PHD && Math.abs(P.x - c.x) < (c.moto ? 1.0 : 2.15) + g.phw) { die(g, CARX); if (!P.alive) return; P.inv = Math.max(P.inv, 1.2); break; }
   }
   // animalitos que cruzan: frena o pasa antes
   for (const c of g.crs) {
@@ -690,7 +692,7 @@ function step(g, dt, inp) {
     if (c.t0 < 0) { if (ahead < c.trig) { c.t0 = g.t; ev(g, 'crit', c); } continue; }
     c.x = c.x0 + c.dir * c.v * (g.t - c.t0);
     if (c.x * c.dir > 5.2 || ahead < -3) { c.done = 1; if (!c.hit) g.critOk++; continue; }
-    if (!c.hit && P.s + PHD > c.s - 0.45 && s0 - PHD < c.s + 0.45 && Math.abs(P.x - c.x) < c.hw + PHW && P.y < 0.55 && P.turbo <= 0 && P.inv <= 0) { c.hit = 1; ev(g, 'critHit', c); die(g, { T: { name: c.name, hard: 1 }, pat: 'animal' }); if (!P.alive) return; }
+    if (!c.hit && P.s + PHD > c.s - 0.45 && s0 - PHD < c.s + 0.45 && Math.abs(P.x - c.x) < c.hw + g.phw && P.y < 0.55 && P.turbo <= 0 && P.inv <= 0) { c.hit = 1; ev(g, 'critHit', c); die(g, { T: { name: c.name, hard: 1 }, pat: 'animal' }); if (!P.alive) return; }
   }
   // exceso de velocidad con motor → policía; perros y rivales
   P.padT = Math.max(0, (P.padT || 0) - dt);
@@ -804,7 +806,7 @@ function aiThink(g, skill = 1) {
   const cn = g.corners.find(c => !c.done && c.s - P.s < 75 && c.s - P.s > -1);
   const cost = info.map((f, l) => {
     let c = Math.abs(l - P.lane) * 0.7 + (l < 2 ? 0.5 : 0) + (stopAhead && l < 2 ? 4 : 0);
-    if (cn) { if (cn.ai == null) cn.ai = [-1, 0, 1, -1, 1][Math.floor(g.xr() * 5)]; if ((cn.ai < 0 && l === 0) || (cn.ai > 0 && l === 3)) c -= 6; }
+    if (cn) { if (cn.ai == null) cn.ai = g.ped && g.dest >= 0 && cn.L.z === g.dest ? -1 : g.ped && g.dest >= 0 && cn.R.z === g.dest ? 1 : [-1, 0, 1, -1, 1][Math.floor(g.xr() * 5)];   /* (2.7) con pedido, el bot dobla hacia el barrio del destino */ if ((cn.ai < 0 && l === 0) || (cn.ai > 0 && l === 3)) c -= 6; }
     const fa = g.forks.find(f => P.s > f.a - 70 && P.s < f.b); if (fa) { if (P.s > fa.a - 8 && (l < 2) !== (P.lane < 2)) c += 300; else if ((l < 2) === !(fa.dl ^ (g.aiPad ? 1 : 0))) c -= 2.5; }
     if (f) {
       if (f.need === 'block') c += f.front < 0.5 ? 200 : f.front < P.v * 0.75 + 3 ? 60 + Math.max(0, 40 - f.front) : 5;
@@ -841,7 +843,7 @@ function aiThink(g, skill = 1) {
 
 /* Simulación rápida sin render (bot de pruebas) */
 function simulate(o) {
-  const g = newGame({ ruta: o.ruta, ped: o.ped, seed: o.seed, veh: o.veh || 'foot', ai: true, up: o.up, mult: 1, cluesLeft: 12, pet: o.pet, letters: 'EMSAY', fit: o.fit == null ? 50 : o.fit, inj: o.inj, perks: o.perks, skill: o.skill2 || 0, tut: o.tut, evt: o.evt, vup: o.vup, free: o.free });
+  const g = newGame({ ruta: o.ruta, ped: o.ped, seed: o.seed, veh: o.veh || 'foot', ai: true, up: o.up, mult: 1, cluesLeft: 12, pet: o.pet, letters: 'EMSAY', fit: o.fit == null ? 50 : o.fit, inj: o.inj, perks: o.perks, skill: o.skill2 || 0, tut: o.tut, evt: o.evt, vup: o.vup, free: o.free, hb: o.hb });
   const maxT = o.maxT || 240; let n = 0, inp = null, errs = [], stuck = 0; g.aiPad = !!o.padRoute;
   while (g.p.alive && g.t < maxT) {
     if (n % 3 === 0) inp = aiThink(g, o.skill == null ? 1 : o.skill); else inp = null;
