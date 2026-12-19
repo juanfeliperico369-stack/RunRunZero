@@ -1,0 +1,2 @@
+original 2.7.0 estable-anterior:versiones/2.6.0/RunScooter-original-2.6.0.apk
+orbe 2.7.0 estable-anterior:versiones/2.6.0/RunScooter-orbe-2.6.0.apk
