@@ -52,7 +52,10 @@ jobs:
           grep -E 'versionCode|versionName' android/app/build.gradle
           grep -q 'usesCleartextTraffic' "$M" || sed -i '0,/<application/s//<application android:usesCleartextTraffic="false"/' "$M"
       - name: Compilar APK de publicación (no depurable)
-        run: cd cap/android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon -q
+        # (2.8) Maven Central a veces responde 429: se reintenta dos veces con espera antes de fallar
+        run: |
+          cd cap/android && chmod +x gradlew
+          for n in 1 2 3; do ./gradlew assembleRelease --no-daemon -q && exit 0; echo "::warning::intento $n de compilar falló; se espera y se reintenta"; sleep $((n * 60)); done; exit 1
       - name: Alinear y firmar
         env:
           ED: ${{ matrix.ed }}
