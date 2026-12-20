@@ -27,6 +27,30 @@ function ghostLoad() {
 }
 function ghostRec(g) { const R = g.rec; if (!R) return; while (R.n * GH.dt <= g.t && R.n < GH.max) { R.a.push(Math.round(g.p.s * 10), Math.round(g.p.x * 100), Math.round(g.p.y * 100)); R.n++; } }
 function ghostAt(gh, t) { const f = t / GH.dt, i = Math.floor(f); if (i < 0 || i >= gh.n - 1) return null; const k = f - i, j = i * 3, P = gh.p; return { s: lerp(P[j], P[j + 3], k), x: lerp(P[j + 1], P[j + 4], k), y: lerp(P[j + 2], P[j + 5], k) }; }
+/* (2.8) Código de reto de la carrera del día: 6 letras que llevan el día, la distancia y la edición, con su comprobación.
+   Retar a un amigo sin servidor ni datos personales: la carrera del día es la misma ruta para todos, así que basta la meta.
+   23 bits (día mod 512 · decenas de metro hasta 81.910 m · edición) + 7 de comprobación = 30 bits = 6 letras sin 0, 1, I ni O. */
+const RETO_A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+const dayNum = (k = dayKey()) => { const [y, m, d] = k.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
+const retoChk = v => { let h = 2166136261; for (let i = 0; i < 3; i++) h = Math.imul(h ^ ((v >>> (i * 8)) & 255), 16777619); return (h ^ (h >>> 13)) & 127; };
+function retoCode(dist, ed) {
+  const v = ((dayNum() & 511) << 14) | (clamp(Math.floor(dist / 10), 0, 8191) << 1) | (ed ? 1 : 0); let n = v * 128 + retoChk(v), s = '';
+  for (let i = 0; i < 6; i++) { s = RETO_A[n & 31] + s; n = Math.floor(n / 32); } return s;
+}
+function retoRead(txt) {   /* devuelve { d, ed } si el código es de hoy, o { err } con el motivo */
+  const c = String(txt || '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 12);
+  if (!/^[2-9A-HJ-NP-Z]{6}$/.test(c)) return { err: 'El código tiene 6 letras y números (sin 0, 1, I ni O)' };
+  let n = 0; for (const ch of c) n = n * 32 + RETO_A.indexOf(ch);
+  const v = Math.floor(n / 128); if (retoChk(v) !== n % 128) return { err: 'Ese código no es válido: revisa las letras' };
+  if ((v >>> 14) !== (dayNum() & 511)) return { err: 'Ese reto era de otro día: la carrera del día cambia cada día' };
+  const d = ((v >>> 1) & 8191) * 10; if (d < 10) return { err: 'Ese reto no tiene distancia: pide otro código' };
+  return { d, ed: v & 1 };
+}
+function retoAccept(txt) {
+  const r = retoRead(txt); if (r.err) { UI.toast(r.err, 'm'); return false; }
+  SV.S.reto = { day: dayKey(), d: r.d, ed: r.ed }; SV.save();
+  UI.toast('🎯 Reto aceptado: ' + fmt(r.d) + ' m' + (r.ed !== (EDICION === 'orbe' ? 1 : 0) ? ' (de la ' + (r.ed ? 'Edición Orbe' : 'Edición Original') + ')' : '') + ' · juega ★ Carrera del día', 'g'); return true;
+}
 const daySeed = () => { let h = 2166136261; for (const c of 'RS' + dayKey()) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 function startRun(ch, free, ruta) {
   const S = SV.S; AU.init(); AU.music(true); if (ch === undefined) { ch = lastCh; free = lastFree; ruta = lastRuta; } lastCh = !!ch; lastFree = !!free && !ch; lastRuta = !!ruta && !ch && !lastFree;
@@ -41,7 +65,7 @@ function startRun(ch, free, ruta) {
   if (EDICION === 'orbe' && !lastCh && !lastFree) NO.ped = 1;   /* Edición Orbe: pedidos con destino */   /* C‑R40: la carretera de la nada (costa, desierto, nevado y bosque de lagos) */
   G = newGame(NO); if (EDICION === 'orbe' && !lastFree) mapVisit(G.zt[0].z); $('pEnd').hidden = !lastFree; $('hDrill').hidden = true; $('hCorner').hidden = true;
   setTimeout(() => { if (mode === 'play') { const E = evToday(); UI.toast('📅 HOY: ' + E.name + ' · ' + E.desc, 'g'); } }, 900);
-  if (ch) { G.race = 1; G.nextRiv = 260; G.rec = { a: [], n: 0 }; G.ghost = ghostLoad(); if (G.ghost) setTimeout(() => { if (mode === 'play') UI.toast('👻 Tu fantasma de hoy llegó a ' + fmt(G.ghost.d) + ' m · ¡pásalo!', 'g'); }, 4200); }
+  if (ch) { G.race = 1; G.nextRiv = 260; G.rec = { a: [], n: 0 }; G.ghost = ghostLoad(); const RT = S.reto; if (RT && RT.day === dayKey() && RT.d > 0) { G.reto = { d: clamp(+RT.d || 0, 0, 81910), ok: 0 }; setTimeout(() => { if (mode === 'play' && G && G.reto) UI.toast('🎯 Reto de un amigo: llega a ' + fmt(G.reto.d) + ' m', 'g'); }, 6200); } if (G.ghost) setTimeout(() => { if (mode === 'play') UI.toast('👻 Tu fantasma de hoy llegó a ' + fmt(G.ghost.d) + ' m · ¡pásalo!', 'g'); }, 4200); }
   $('enL').textContent = ENL[G.veh.kind]; $('bBrake').classList.remove('hit');
   Q.length = 0; acc = 0; overShown = false; reviveT = 0; RN.parts.length = 0; UI.hud = { s: -1, c: -1, d: -1, m: '', pk: '', b: -1, sl: 99, dl: '', en: -1, top: '' };
   $('hud').hidden = false; $('hBanner').innerHTML = ''; UI.tut(-1); $('hCnt').hidden = true;
@@ -183,6 +207,9 @@ function endRun() {
     const d = dayKey(); if (S.ch.day !== d) { S.ch.day = d; S.ch.best = 0; }
     const nb = g.p.s > S.ch.best; S.ch.best = Math.max(S.ch.best, Math.floor(g.p.s));
     if (g.p.s >= 1500 && S.ch.rew !== d) { S.ch.rew = d; S.stars += 2; extra += '<div class="badge">★ CARRERA SUPERADA: +✦ 2</div>'; }
+    const code = g.p.s >= 10 ? retoCode(g.p.s, EDICION === 'orbe') : ''; g.retoCode = code;
+    if (g.reto) extra += g.reto.ok ? `<div class="badge">🎯 ¡RETO SUPERADO! ${fmt(g.reto.d)} m</div>` : `<p>🎯 El reto era ${fmt(g.reto.d)} m: te faltaron ${fmt(g.reto.d - g.p.s)} m.</p>`;
+    if (code) extra += `<p class="reto">🎯 Tu código de reto de hoy: <b>${code}</b> · compártelo y tus amigos corren contra tus ${fmt(Math.floor(g.p.s / 10) * 10)} m</p>`;
     extra += `<p><b>Carrera del día:</b> ${g.duels} duelo(s) ganado(s) · ${nb ? '¡nuevo mejor! ' : ''}${fmt(S.ch.best)} m · meta 1.500 m</p>`;
     if (g.rec && g.rec.n > 2 && g.p.s > (S.ghost.day === d ? S.ghost.d : 0)) { ghostRec(g); S.ghost = { day: d, d: Math.floor(g.p.s), p: g.rec.a.join(',') }; extra += '<p>👻 Tu fantasma de hoy ya es este recorrido: vuelve a correr la carrera del día para ganarle.</p>'; }
   }
@@ -293,10 +320,11 @@ function act(a, arg, el) {
       else if (S.coins >= m.price) confirmBox(`¿Pagar ◉ ${fmt(m.price)} a ${m.name} por «${m.hab}»?`, () => { S.coins -= m.price; learn(); }); else UI.toast('Te faltan ◉ ' + fmt(m.price - S.coins));
       break;
     }
+    case 'reto': { const i = $('retoIn'); if (i && retoAccept(i.value)) { i.value = ''; UI.settings(); } break; }
     case 'postal': if (G) postal(G).then(ok => { if (ok) UI.toast('🖼️ Postal lista para compartir', 'g'); }).catch(() => UI.toast('No se pudo crear la postal')); break;
     case 'share': {
-      const g = G, url = (document.querySelector('meta[property="og:url"]') || {}).content || location.href;
-      const txt = g ? `¡Hice ${fmt(g.score)} puntos, ${fmt(g.p.s)} m y ${g.deliv} entregas en Run Scooter! 🛴 ¿Me ganas?` : '¡Juega Run Scooter, la ciclovía sin fin! 🛴';
+      const g = G, base = (document.querySelector('meta[property="og:url"]') || {}).content || location.href.split('#')[0], url = g && g.retoCode ? base + '#reto=' + g.retoCode : base;
+      const txt = g && g.retoCode ? `¡Llegué a ${fmt(g.p.s)} m en la carrera del día de Run Scooter! 🛴 Mi código de reto: ${g.retoCode} · ¿Me ganas hoy?` : g ? `¡Hice ${fmt(g.score)} puntos, ${fmt(g.p.s)} m y ${g.deliv} entregas en Run Scooter! 🛴 ¿Me ganas?` : '¡Juega Run Scooter, la ciclovía sin fin! 🛴';
       const P = window.Capacitor && window.Capacitor.Plugins;
       const wa = () => { window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url), '_blank'); };
       if (P && P.Share) P.Share.share({ title: 'Run Scooter', text: txt, url }).catch(wa);
@@ -393,6 +421,7 @@ function tick(dt) {
     if (mode === 'menu' && !g.p.alive && g.p.deadT > 1.5) { newDemo(); }
     if (mode === 'play') {
       if (g.rec) ghostRec(g);
+      if (g.reto && !g.reto.ok && g.p.s > g.reto.d) { g.reto.ok = 1; UI.toast('🎯 ¡Superaste el reto de tu amigo!', 'g'); AU.sfx('rank'); }
       if (g.ghost) { const q = g.ghostQ = ghostAt(g.ghost, g.t); if (q && !g.ghost.ah && g.t > 3 && g.p.s > q.s + 2) { g.ghost.ah = 1; UI.toast('👻 ¡Pasaste a tu fantasma de hoy!', 'g'); AU.sfx('combo'); } }
       UI.updHud(g);
       if ((misT += dt) > 0.3) { misT = 0; checkMissions(g, false); }
@@ -438,6 +467,8 @@ function boot() {
   const bb = $('bBoost'); bb.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (mode !== 'play') return; key('B'); bb.classList.add('hit'); clearTimeout(bb._t); bb._t = setTimeout(() => bb.classList.remove('hit'), 70); });
   /* mundo abierto primero (regla del autor): el regalo diario ya no abre una ventana que tapa el juego; se entrega solo y se avisa */
   setTimeout(() => { const S = SV.S; if (S.daily.last !== dayKey()) claimDaily(); }, 600);
+  /* (2.8) un enlace con #reto=XXXXXX acepta el reto de un amigo; el código se valida y se borra de la barra */
+  const hm = /[#&]reto=([0-9A-Za-z-]{6,12})/.exec(location.hash || ''); if (hm) { setTimeout(() => retoAccept(hm[1]), 1400); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sin historial */ } }
   requestAnimationFrame(loop);
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !window.Capacitor && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(e => ERR.push('sw: ' + e.message));
 }

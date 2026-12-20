@@ -1,4 +1,4 @@
-// Simulación Monte Carlo del mercado de Run Scooter a 24 meses (2.7.0, 19-dic-2026).
+// Simulación Monte Carlo del mercado de Run Scooter a 24 meses (2.7.0, 19-dic-2026; sigue vigente en la 2.8.0).
 // Son ESTIMACIONES con supuestos propios, no promesas. Los rangos salen de las fuentes de
 // docs/proyecto/MERCADO-FUTURO-Y-LANZAMIENTO.md § 4 (retención, eCPM, conversión) y se muestrean al azar con semilla fija,
 // así que el resultado es siempre el mismo y cualquiera puede repetirlo:  node tools/mercado-sim.mjs [muestras]

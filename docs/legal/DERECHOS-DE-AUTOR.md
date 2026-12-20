@@ -137,3 +137,5 @@ dirección creativa**. Esto importa:
 - [ ] Confirmar el permiso de uso de «EMSAY» y «Doc Element».
 - [ ] Guardar en dos lugares privados: certificados, llaves de firma, `CLAVES-SECRETAS.txt` y tus mensajes de dirección.
 - [ ] Ejecutar `node tools/huellas.mjs` en cada versión y conservar `HUELLAS.txt`.
+
+> **2.8.0 (20‑dic‑2026):** se suma como obra derivada de la 2.7 (el código de reto y los árboles con volumen). Las huellas están en `HUELLAS.txt` y en `versiones/2.8.0/SHA256SUMS.txt`.

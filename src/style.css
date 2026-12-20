@@ -378,3 +378,8 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 html.orbe{--teal:#3b2377;--navy:#2a1a5e;--red:#d4157f;--mar:#24144d;--cream:#efe3f7;--paper:#f7f1fb}
 html.orbe,html.orbe body{background:#2a1a5e}
 html.orbe .cband{background:linear-gradient(90deg,#3b2377,#d4157f)}
+/* (2.8) código de reto */
+.rin{display:flex;gap:6px;align-items:center}
+.rin input{width:7.5em;min-height:44px;font:700 18px/1 var(--fs,monospace);letter-spacing:.12em;text-transform:uppercase;border:3px solid #151515;background:#fffdf3;color:#151515;padding:0 8px;border-radius:4px}
+.reto b{font-size:1.3em;letter-spacing:.14em;background:#151515;color:#f3efe0;padding:2px 8px}
+.rin .tg{min-height:44px}

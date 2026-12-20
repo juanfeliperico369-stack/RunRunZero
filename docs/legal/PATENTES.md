@@ -96,3 +96,5 @@ Cada candidato describe el problema técnico, lo que hace Run Scooter y su posib
   Estados Unidos, *design patent* de interfaz gráfica). En Colombia, confirma con la SIC si aplica a interfaces.
 - **Secreto empresarial:** las llaves de firma, las frases de `CLAVES-SECRETAS.txt` y los planes de negocio no se publican.
   Se protegen guardándolos en secreto, no registrándolos.
+
+> **2.8.0:** el código de reto (la meta del día comprimida en 6 letras con su comprobación) es una técnica conocida de codificación. Por sí sola no es patentable; se protege como parte del software, con el derecho de autor.
