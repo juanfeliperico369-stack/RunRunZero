@@ -13,7 +13,7 @@
 | Seguridad | Sin llaves en el repositorio, acciones fijadas por SHA, código de reto y enlace validados, botones de 44 px | Completado |
 | Skill del proyecto para toda IA | `run-scooter-desarrollo`, en `.claude/skills` y `.agents/skills`, y compartida en motorcity | Completado |
 | Documentos | Biblia, derechos, patentes, mercado, relevo y este plan | Completado |
-| Publicar la 2.8.0 (web y APK) | Unir a `main`: la CI construye las APK y publica en Pages | En proceso |
+| Publicar la 2.8.0 (web y APK) | Unida a `main` (#22 y #23) y la web en línea ya es la 2.8.0. Las APK 2.8.0 están en `/prueba/` con firma temporal; la descarga principal sigue siendo la 2.6.0 con firma estable. La compilación reintenta si Maven responde 429 | Completado |
 | Firma estable de las APK | Crear los Secrets `FIRMA_ORIGINAL` y `FIRMA_ORBE` (`SECURITY.md`, paso 1). Sin ellos, la APK nueva sale en `/prueba/` | Del autor |
 
 ## Fase B · Terminar el juego (siguiente)
