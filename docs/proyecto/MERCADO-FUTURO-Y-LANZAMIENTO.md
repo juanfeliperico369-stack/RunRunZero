@@ -306,3 +306,13 @@ En la mediana, el dinero sale así: 451 USD de anuncios, 683 USD de compras y 31
 2. **Inglés y portugués**, para que las instalaciones no dependan solo de Colombia.
 3. **Una ficha de tienda** con las postales reales como capturas y un video de 20 s del fantasma.
 
+## 11. Actualización 20‑dic‑2026 (versión 2.8.0): el reto entre amigos
+- **Por qué importa:** retar a otro y compartir un resultado es lo que hace que un juego diario se riegue de boca en boca.
+  Los rompecabezas diarios lo lograron con un texto corto. El código de reto hace eso mismo sin servidor ni datos
+  personales: cada código compartido es un enlace que trae a otro jugador.
+- **Cómo medirlo sin espiar:** el reto no envía nada. Para estimar el efecto sin rastrear a nadie, se cuentan las visitas a
+  la web con `#reto=` en un contador agregado de la tienda o de Pages, si algún día se activa, siempre con el aviso al
+  jugador.
+- **En el lanzamiento:** hacer del «reto del día» el centro de las redes. Cada día se publica un código del autor para
+  que la comunidad intente superarlo, y la postal es la pieza visual.
+

@@ -132,7 +132,8 @@ jobs:
   verificar:
     needs: pages
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    permissions: { contents: read, pages: write }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -140,10 +141,16 @@ jobs:
         with: { node-version: 22 }
       - run: npm i --no-save --no-audit --no-fund playwright@1.49.1 && npx playwright install --with-deps chromium
       - name: Esperar a que el enlace publique esta versión
-        env: { OWNER: "${{ github.repository_owner }}", NAME: "${{ github.event.repository.name }}", SHA: "${{ github.sha }}" }
+        # (2.8) el 19-dic GitHub no reconstruyó Pages tras el push a gh-pages y la web se quedó en la versión anterior:
+        # cada 2 minutos sin la versión nueva se vuelve a pedir la construcción.
+        env: { OWNER: "${{ github.repository_owner }}", NAME: "${{ github.event.repository.name }}", SHA: "${{ github.sha }}", GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", REPO: "${{ github.repository }}" }
         run: |
           URL="https://$OWNER.github.io/$NAME/"
-          for i in $(seq 1 60); do v=$(curl -fsSL "${URL}version.txt?t=$i" 2>/dev/null || true); [ "$v" = "$SHA" ] && echo "publicado ($i)" && exit 0; sleep 10; done; echo "no publicó a tiempo"; exit 1
+          for i in $(seq 1 90); do
+            v=$(curl -fsSL "${URL}version.txt?t=$i" 2>/dev/null || true); [ "$v" = "$SHA" ] && echo "publicado ($i)" && exit 0
+            if [ $((i % 12)) -eq 0 ]; then echo "sin publicar aún: se pide otra construcción de Pages"; gh api -X POST "repos/$REPO/pages/builds" >/dev/null || true; fi
+            sleep 10
+          done; echo "no publicó a tiempo"; exit 1
       - name: Verificar las dos ediciones (carga, service worker, sin conexión e instalable)
         env: { OWNER: "${{ github.repository_owner }}", NAME: "${{ github.event.repository.name }}" }
         run: |

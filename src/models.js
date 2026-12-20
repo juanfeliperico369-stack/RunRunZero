@@ -103,7 +103,12 @@ const MOD = {
     }
     return m;
   },
-  tree() { const m = new MB(), r = rngOf(5); m.cyl(0, 0, 0, 0.16, 1.7, 6, PC(1)); m.ico(0, 2.45, 0, 1.15, PC(0), 0, 1, r, 0.25); m.ico(0.45, 3.1, 0.2, 0.75, PC(0, 0.88), 0, 1, r, 0.2); return m; },
+  /* (2.8) árbol con volumen: tronco que se adelgaza, dos ramas y una copa de cinco racimos, más oscura abajo y más clara arriba */
+  tree() {
+    const m = new MB(), r = rngOf(5); m.cyl(0, 0, 0, 0.19, 1.8, 7, PC(1), 0, 0.12); m.box(0.28, 1.55, 0, 0.5, 0.1, 0.1, PC(1, 0.9)); m.box(-0.22, 1.7, 0.12, 0.42, 0.09, 0.09, PC(1, 0.9));
+    for (const [x, y, z, k, sh] of [[0, 2.2, 0, 1.05, 0.8], [0.62, 2.45, 0.18, 0.72, 0.88], [-0.55, 2.5, -0.2, 0.7, 0.9], [0.1, 2.95, -0.35, 0.78, 1], [-0.05, 3.35, 0.15, 0.62, 1.12]]) m.ico(x, y, z, k, PC(0, sh), 0, 0.92, r, 0.28);
+    return m;
+  },
   pine() { const m = new MB(); m.cyl(0, 0, 0, 0.14, 1.1, 6, PC(1)); m.cyl(0, 0.9, 0, 1.05, 1.5, 7, PC(0, 0.9), 0, 0, false); m.cyl(0, 1.8, 0, 0.82, 1.3, 7, PC(0), 0, 0, false); m.cyl(0, 2.6, 0, 0.55, 1.2, 7, PC(0, 1.08), 0, 0, false); return m; },
   bush() { const m = new MB(), r = rngOf(9); m.ico(0, 0.45, 0, 0.72, PC(0, 0.9), 0, 0.7, r, 0.3); m.ico(0.5, 0.35, 0.2, 0.5, PC(0, 1.05), 0, 0.75, r, 0.3); return m; },
   lamp() { const m = new MB(); m.cyl(0, 0, 0, 0.08, 4.3, 6, PC(1, 0.8)); m.box(-0.7, 4.25, 0, 1.4, 0.09, 0.09, PC(1, 0.8)); m.box(-1.35, 4.12, 0, 0.5, 0.16, 0.3, PC(1, 0.7)); m.box(-1.35, 4.02, 0, 0.42, 0.05, 0.24, PC(4), 1); m.box(0, 0.15, 0, 0.3, 0.3, 0.3, PC(1, 0.7)); return m; },

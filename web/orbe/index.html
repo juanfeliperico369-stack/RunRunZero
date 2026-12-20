@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" class="orbe"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/N/hmwGzaDOzwwfe3u+OItRym9p80E5go6uINFjnqWQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6g3QjHwLf/1oEu5dAuUvuH61rzN2dwCWhhIqObCfP+E='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#2a1a5e"><meta name="color-scheme" content="light">
 <title>Run Scooter · Orbe</title>
@@ -402,6 +402,11 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 html.orbe{--teal:#3b2377;--navy:#2a1a5e;--red:#d4157f;--mar:#24144d;--cream:#efe3f7;--paper:#f7f1fb}
 html.orbe,html.orbe body{background:#2a1a5e}
 html.orbe .cband{background:linear-gradient(90deg,#3b2377,#d4157f)}
+/* (2.8) código de reto */
+.rin{display:flex;gap:6px;align-items:center}
+.rin input{width:7.5em;min-height:44px;font:700 18px/1 var(--fs,monospace);letter-spacing:.12em;text-transform:uppercase;border:3px solid #151515;background:#fffdf3;color:#151515;padding:0 8px;border-radius:4px}
+.reto b{font-size:1.3em;letter-spacing:.14em;background:#151515;color:#f3efe0;padding:2px 8px}
+.rin .tg{min-height:44px}
 
 </style></head>
 <body><noscript>Run Scooter necesita JavaScript activado.</noscript>
@@ -2189,7 +2194,12 @@ const MOD = {
     }
     return m;
   },
-  tree() { const m = new MB(), r = rngOf(5); m.cyl(0, 0, 0, 0.16, 1.7, 6, PC(1)); m.ico(0, 2.45, 0, 1.15, PC(0), 0, 1, r, 0.25); m.ico(0.45, 3.1, 0.2, 0.75, PC(0, 0.88), 0, 1, r, 0.2); return m; },
+  /* (2.8) árbol con volumen: tronco que se adelgaza, dos ramas y una copa de cinco racimos, más oscura abajo y más clara arriba */
+  tree() {
+    const m = new MB(), r = rngOf(5); m.cyl(0, 0, 0, 0.19, 1.8, 7, PC(1), 0, 0.12); m.box(0.28, 1.55, 0, 0.5, 0.1, 0.1, PC(1, 0.9)); m.box(-0.22, 1.7, 0.12, 0.42, 0.09, 0.09, PC(1, 0.9));
+    for (const [x, y, z, k, sh] of [[0, 2.2, 0, 1.05, 0.8], [0.62, 2.45, 0.18, 0.72, 0.88], [-0.55, 2.5, -0.2, 0.7, 0.9], [0.1, 2.95, -0.35, 0.78, 1], [-0.05, 3.35, 0.15, 0.62, 1.12]]) m.ico(x, y, z, k, PC(0, sh), 0, 0.92, r, 0.28);
+    return m;
+  },
   pine() { const m = new MB(); m.cyl(0, 0, 0, 0.14, 1.1, 6, PC(1)); m.cyl(0, 0.9, 0, 1.05, 1.5, 7, PC(0, 0.9), 0, 0, false); m.cyl(0, 1.8, 0, 0.82, 1.3, 7, PC(0), 0, 0, false); m.cyl(0, 2.6, 0, 0.55, 1.2, 7, PC(0, 1.08), 0, 0, false); return m; },
   bush() { const m = new MB(), r = rngOf(9); m.ico(0, 0.45, 0, 0.72, PC(0, 0.9), 0, 0.7, r, 0.3); m.ico(0.5, 0.35, 0.2, 0.5, PC(0, 1.05), 0, 0.75, r, 0.3); return m; },
   lamp() { const m = new MB(); m.cyl(0, 0, 0, 0.08, 4.3, 6, PC(1, 0.8)); m.box(-0.7, 4.25, 0, 1.4, 0.09, 0.09, PC(1, 0.8)); m.box(-1.35, 4.12, 0, 0.5, 0.16, 0.3, PC(1, 0.7)); m.box(-1.35, 4.02, 0, 0.42, 0.05, 0.24, PC(4), 1); m.box(0, 0.15, 0, 0.3, 0.3, 0.3, PC(1, 0.7)); return m; },
@@ -3302,7 +3312,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = n => Math.round(n).toLocaleString('es-CO');
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const VERSION = '2.7.0', EDICION = 'orbe', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
+const VERSION = '2.8.0', EDICION = 'orbe', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
 const MREW = [100, 200, 350, 550, 800], MXP = [150, 300, 500, 800, 1200], DAILY = [100, 150, 200, 's1', 300, 400, 's3'];
 
 const SV = {
@@ -3311,7 +3321,7 @@ const SV = {
     return { v: 1, coins: 0, stars: 0, xp: 0, best: 0, bestDist: 0, veh: 'foot', owned: { foot: 1 }, cos: { casco: 'h0', ropa: 'r0', pintura: 'p0', estela: 't0', mascota: 'm0', piel: 's0', pelo: 'k0' }, ownedCos: { h0: 1, r0: 1, p0: 1, t0: 1, m0: 1 }, ach: {},
       fit: 25, skill: 0, inj: 0, ment: {}, vup: {}, cnt: { footM: 0, near: 0, perf: 0, boosts: 0, civic: 0, grind: 0, duels: 0, esc: 0 }, riv: { w: 0, l: 0 },
       up: { magnet: 0, turbo: 0, x2: 0, gift: 0, en: 0, rue: 0, fre: 0, mor: 0 }, clues: 0, readClues: 0, mis: [], misLvl: {}, misDone: 0, daily: { last: '', streak: 0 }, ch: { day: '', best: 0, rew: '' }, word: { day: '', got: '', done: 0, doneDay: '' }, boostTip: 0, rank: 0,
-      set: { sfx: 1, music: 1, vib: 1, q: 'auto', fps: 0, lh: 0, mus: 'mix' }, orbe: { zv: {}, ped: 0, imp: 0 }, ghost: { day: '', d: 0, p: '' }, tut: 1, runs: [], tot: { runs: 0, dist: 0, coins: 0, time: 0, deliv: 0 }, created: Date.now() };
+      set: { sfx: 1, music: 1, vib: 1, q: 'auto', fps: 0, lh: 0, mus: 'mix' }, orbe: { zv: {}, ped: 0, imp: 0 }, ghost: { day: '', d: 0, p: '' }, reto: { day: '', d: 0, ed: 0 }, tut: 1, runs: [], tot: { runs: 0, dist: 0, coins: 0, time: 0, deliv: 0 }, created: Date.now() };
   },
   merge(a, b) {
     if (!b || typeof b !== 'object' || Array.isArray(b)) return a;
@@ -3513,6 +3523,7 @@ const UI = {
       `<div class="opt"><span>Calidad gráfica<small>Auto ajusta según tu celular</small></span><div class="seg">${q}</div></div>
       <div class="opt"><span>Banda sonora<small>Rock, electrónica o mezcla según la edición</small></span><div class="seg">${[['mix', 'Mezcla'], ['rock', 'Rock'], ['electro', 'Electro']].map(x => `<button class="${S.set.mus === x[0] ? 'on' : ''}" data-act="mus" data-arg="${x[0]}">${x[1]}</button>`).join('')}</div></div>
       <div class="opt"><span>Controles<small>Desliza ← → ↑ ↓ · Botones: ⚡ impulso, ■ freno, ✉ entregas · Teclado: flechas/WASD, espacio salta, F o Shift impulso, X freno, Q y E entregan, P pausa</small></span></div>
+      <div class="opt"><span>Reto de un amigo<small>${S.reto.day === dayKey() && S.reto.d ? 'Hoy: llegar a ' + fmt(S.reto.d) + ' m en ★ Carrera del día' : 'Escribe su código de 6 letras (vale solo el mismo día)'}</small></span><span class="rin"><input id="retoIn" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de reto" placeholder="ABC234"><button class="tg" data-act="reto">OK</button></span></div>
       <div class="opt"><span>Tutorial<small>Volver a ver los gestos básicos</small></span><button class="tg" data-act="tut">VER</button></div>
       <div class="cat" style="color:#2b2112">Mis partidas (${S.runs.length})</div>
       <div class="row"><button class="btn" data-act="exp">Exportar .json</button><button class="btn" data-act="csv">Exportar .csv</button><button class="btn gh" data-act="imp">Importar</button></div>
@@ -3638,6 +3649,30 @@ function ghostLoad() {
 }
 function ghostRec(g) { const R = g.rec; if (!R) return; while (R.n * GH.dt <= g.t && R.n < GH.max) { R.a.push(Math.round(g.p.s * 10), Math.round(g.p.x * 100), Math.round(g.p.y * 100)); R.n++; } }
 function ghostAt(gh, t) { const f = t / GH.dt, i = Math.floor(f); if (i < 0 || i >= gh.n - 1) return null; const k = f - i, j = i * 3, P = gh.p; return { s: lerp(P[j], P[j + 3], k), x: lerp(P[j + 1], P[j + 4], k), y: lerp(P[j + 2], P[j + 5], k) }; }
+/* (2.8) Código de reto de la carrera del día: 6 letras que llevan el día, la distancia y la edición, con su comprobación.
+   Retar a un amigo sin servidor ni datos personales: la carrera del día es la misma ruta para todos, así que basta la meta.
+   23 bits (día mod 512 · decenas de metro hasta 81.910 m · edición) + 7 de comprobación = 30 bits = 6 letras sin 0, 1, I ni O. */
+const RETO_A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+const dayNum = (k = dayKey()) => { const [y, m, d] = k.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
+const retoChk = v => { let h = 2166136261; for (let i = 0; i < 3; i++) h = Math.imul(h ^ ((v >>> (i * 8)) & 255), 16777619); return (h ^ (h >>> 13)) & 127; };
+function retoCode(dist, ed) {
+  const v = ((dayNum() & 511) << 14) | (clamp(Math.floor(dist / 10), 0, 8191) << 1) | (ed ? 1 : 0); let n = v * 128 + retoChk(v), s = '';
+  for (let i = 0; i < 6; i++) { s = RETO_A[n & 31] + s; n = Math.floor(n / 32); } return s;
+}
+function retoRead(txt) {   /* devuelve { d, ed } si el código es de hoy, o { err } con el motivo */
+  const c = String(txt || '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 12);
+  if (!/^[2-9A-HJ-NP-Z]{6}$/.test(c)) return { err: 'El código tiene 6 letras y números (sin 0, 1, I ni O)' };
+  let n = 0; for (const ch of c) n = n * 32 + RETO_A.indexOf(ch);
+  const v = Math.floor(n / 128); if (retoChk(v) !== n % 128) return { err: 'Ese código no es válido: revisa las letras' };
+  if ((v >>> 14) !== (dayNum() & 511)) return { err: 'Ese reto era de otro día: la carrera del día cambia cada día' };
+  const d = ((v >>> 1) & 8191) * 10; if (d < 10) return { err: 'Ese reto no tiene distancia: pide otro código' };
+  return { d, ed: v & 1 };
+}
+function retoAccept(txt) {
+  const r = retoRead(txt); if (r.err) { UI.toast(r.err, 'm'); return false; }
+  SV.S.reto = { day: dayKey(), d: r.d, ed: r.ed }; SV.save();
+  UI.toast('🎯 Reto aceptado: ' + fmt(r.d) + ' m' + (r.ed !== (EDICION === 'orbe' ? 1 : 0) ? ' (de la ' + (r.ed ? 'Edición Orbe' : 'Edición Original') + ')' : '') + ' · juega ★ Carrera del día', 'g'); return true;
+}
 const daySeed = () => { let h = 2166136261; for (const c of 'RS' + dayKey()) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 function startRun(ch, free, ruta) {
   const S = SV.S; AU.init(); AU.music(true); if (ch === undefined) { ch = lastCh; free = lastFree; ruta = lastRuta; } lastCh = !!ch; lastFree = !!free && !ch; lastRuta = !!ruta && !ch && !lastFree;
@@ -3652,7 +3687,7 @@ function startRun(ch, free, ruta) {
   if (EDICION === 'orbe' && !lastCh && !lastFree) NO.ped = 1;   /* Edición Orbe: pedidos con destino */   /* C‑R40: la carretera de la nada (costa, desierto, nevado y bosque de lagos) */
   G = newGame(NO); if (EDICION === 'orbe' && !lastFree) mapVisit(G.zt[0].z); $('pEnd').hidden = !lastFree; $('hDrill').hidden = true; $('hCorner').hidden = true;
   setTimeout(() => { if (mode === 'play') { const E = evToday(); UI.toast('📅 HOY: ' + E.name + ' · ' + E.desc, 'g'); } }, 900);
-  if (ch) { G.race = 1; G.nextRiv = 260; G.rec = { a: [], n: 0 }; G.ghost = ghostLoad(); if (G.ghost) setTimeout(() => { if (mode === 'play') UI.toast('👻 Tu fantasma de hoy llegó a ' + fmt(G.ghost.d) + ' m · ¡pásalo!', 'g'); }, 4200); }
+  if (ch) { G.race = 1; G.nextRiv = 260; G.rec = { a: [], n: 0 }; G.ghost = ghostLoad(); const RT = S.reto; if (RT && RT.day === dayKey() && RT.d > 0) { G.reto = { d: clamp(+RT.d || 0, 0, 81910), ok: 0 }; setTimeout(() => { if (mode === 'play' && G && G.reto) UI.toast('🎯 Reto de un amigo: llega a ' + fmt(G.reto.d) + ' m', 'g'); }, 6200); } if (G.ghost) setTimeout(() => { if (mode === 'play') UI.toast('👻 Tu fantasma de hoy llegó a ' + fmt(G.ghost.d) + ' m · ¡pásalo!', 'g'); }, 4200); }
   $('enL').textContent = ENL[G.veh.kind]; $('bBrake').classList.remove('hit');
   Q.length = 0; acc = 0; overShown = false; reviveT = 0; RN.parts.length = 0; UI.hud = { s: -1, c: -1, d: -1, m: '', pk: '', b: -1, sl: 99, dl: '', en: -1, top: '' };
   $('hud').hidden = false; $('hBanner').innerHTML = ''; UI.tut(-1); $('hCnt').hidden = true;
@@ -3794,6 +3829,9 @@ function endRun() {
     const d = dayKey(); if (S.ch.day !== d) { S.ch.day = d; S.ch.best = 0; }
     const nb = g.p.s > S.ch.best; S.ch.best = Math.max(S.ch.best, Math.floor(g.p.s));
     if (g.p.s >= 1500 && S.ch.rew !== d) { S.ch.rew = d; S.stars += 2; extra += '<div class="badge">★ CARRERA SUPERADA: +✦ 2</div>'; }
+    const code = g.p.s >= 10 ? retoCode(g.p.s, EDICION === 'orbe') : ''; g.retoCode = code;
+    if (g.reto) extra += g.reto.ok ? `<div class="badge">🎯 ¡RETO SUPERADO! ${fmt(g.reto.d)} m</div>` : `<p>🎯 El reto era ${fmt(g.reto.d)} m: te faltaron ${fmt(g.reto.d - g.p.s)} m.</p>`;
+    if (code) extra += `<p class="reto">🎯 Tu código de reto de hoy: <b>${code}</b> · compártelo y tus amigos corren contra tus ${fmt(Math.floor(g.p.s / 10) * 10)} m</p>`;
     extra += `<p><b>Carrera del día:</b> ${g.duels} duelo(s) ganado(s) · ${nb ? '¡nuevo mejor! ' : ''}${fmt(S.ch.best)} m · meta 1.500 m</p>`;
     if (g.rec && g.rec.n > 2 && g.p.s > (S.ghost.day === d ? S.ghost.d : 0)) { ghostRec(g); S.ghost = { day: d, d: Math.floor(g.p.s), p: g.rec.a.join(',') }; extra += '<p>👻 Tu fantasma de hoy ya es este recorrido: vuelve a correr la carrera del día para ganarle.</p>'; }
   }
@@ -3904,10 +3942,11 @@ function act(a, arg, el) {
       else if (S.coins >= m.price) confirmBox(`¿Pagar ◉ ${fmt(m.price)} a ${m.name} por «${m.hab}»?`, () => { S.coins -= m.price; learn(); }); else UI.toast('Te faltan ◉ ' + fmt(m.price - S.coins));
       break;
     }
+    case 'reto': { const i = $('retoIn'); if (i && retoAccept(i.value)) { i.value = ''; UI.settings(); } break; }
     case 'postal': if (G) postal(G).then(ok => { if (ok) UI.toast('🖼️ Postal lista para compartir', 'g'); }).catch(() => UI.toast('No se pudo crear la postal')); break;
     case 'share': {
-      const g = G, url = (document.querySelector('meta[property="og:url"]') || {}).content || location.href;
-      const txt = g ? `¡Hice ${fmt(g.score)} puntos, ${fmt(g.p.s)} m y ${g.deliv} entregas en Run Scooter! 🛴 ¿Me ganas?` : '¡Juega Run Scooter, la ciclovía sin fin! 🛴';
+      const g = G, base = (document.querySelector('meta[property="og:url"]') || {}).content || location.href.split('#')[0], url = g && g.retoCode ? base + '#reto=' + g.retoCode : base;
+      const txt = g && g.retoCode ? `¡Llegué a ${fmt(g.p.s)} m en la carrera del día de Run Scooter! 🛴 Mi código de reto: ${g.retoCode} · ¿Me ganas hoy?` : g ? `¡Hice ${fmt(g.score)} puntos, ${fmt(g.p.s)} m y ${g.deliv} entregas en Run Scooter! 🛴 ¿Me ganas?` : '¡Juega Run Scooter, la ciclovía sin fin! 🛴';
       const P = window.Capacitor && window.Capacitor.Plugins;
       const wa = () => { window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url), '_blank'); };
       if (P && P.Share) P.Share.share({ title: 'Run Scooter', text: txt, url }).catch(wa);
@@ -4004,6 +4043,7 @@ function tick(dt) {
     if (mode === 'menu' && !g.p.alive && g.p.deadT > 1.5) { newDemo(); }
     if (mode === 'play') {
       if (g.rec) ghostRec(g);
+      if (g.reto && !g.reto.ok && g.p.s > g.reto.d) { g.reto.ok = 1; UI.toast('🎯 ¡Superaste el reto de tu amigo!', 'g'); AU.sfx('rank'); }
       if (g.ghost) { const q = g.ghostQ = ghostAt(g.ghost, g.t); if (q && !g.ghost.ah && g.t > 3 && g.p.s > q.s + 2) { g.ghost.ah = 1; UI.toast('👻 ¡Pasaste a tu fantasma de hoy!', 'g'); AU.sfx('combo'); } }
       UI.updHud(g);
       if ((misT += dt) > 0.3) { misT = 0; checkMissions(g, false); }
@@ -4049,6 +4089,8 @@ function boot() {
   const bb = $('bBoost'); bb.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (mode !== 'play') return; key('B'); bb.classList.add('hit'); clearTimeout(bb._t); bb._t = setTimeout(() => bb.classList.remove('hit'), 70); });
   /* mundo abierto primero (regla del autor): el regalo diario ya no abre una ventana que tapa el juego; se entrega solo y se avisa */
   setTimeout(() => { const S = SV.S; if (S.daily.last !== dayKey()) claimDaily(); }, 600);
+  /* (2.8) un enlace con #reto=XXXXXX acepta el reto de un amigo; el código se valida y se borra de la barra */
+  const hm = /[#&]reto=([0-9A-Za-z-]{6,12})/.exec(location.hash || ''); if (hm) { setTimeout(() => retoAccept(hm[1]), 1400); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sin historial */ } }
   requestAnimationFrame(loop);
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !window.Capacitor && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(e => ERR.push('sw: ' + e.message));
 }

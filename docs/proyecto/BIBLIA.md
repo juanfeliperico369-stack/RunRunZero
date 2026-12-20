@@ -221,6 +221,7 @@ El recorrido normal pasa por 11 «ediciones» (barrios). En cada esquina puedes 
 | 19‑nov – 15‑dic | 2.5.1 | Otras IA: Motor City en `motor-city/`, Carretera de la nada, vallas y montañas, sonido al salir, `AVISO-LEGAL.md` y `SECURITY.md` |
 | 17‑dic‑2026 | 2.6.0 | **Edición Orbe** (pedidos con destino y mapa), arreglos de juego, seguridad completa, firmas por edición, versiones archivadas, biblia y documentos legales |
 | 19‑dic‑2026 | **2.7.0** | «El fantasma»: fantasma de la carrera del día, postal para compartir, el bot busca el destino, ancho por vehículo (Orbe), asfalto con parches, juntas en el andén y un 10 % menos de saturación; acciones de GitHub al día y descarga protegida contra firmas temporales |
+- **2.8.0 «El reto» (20‑dic‑2026):** el código de reto de la carrera del día (6 letras, sin servidor, por enlace o en Ajustes), árboles con volumen, la publicación que vuelve a pedir la construcción de Pages y el plan vivo (`docs/PLAN-VIVO.md`).
 
 ## 9. Lo que sigue
 El plan de mercado y lanzamiento está en `MERCADO-FUTURO-Y-LANZAMIENTO.md`. Hecho en la 2.7: el fantasma, la postal, el
@@ -233,6 +234,7 @@ eran opcionales desde el motor 3.0 (⚙️ Ajustes → Tutorial). El orden suger
 5. **Probar en dos celulares reales** la instalación, la actualización encima y el salto con el pulgar.
 6. **Tabla de la carrera del día entre amigos** sin servidor: un código corto con la distancia y la fecha, que se pega en el
    juego del otro.
+- Desde la 2.8 lo que sigue vive en **`docs/PLAN-VIVO.md`**, por fases y con su estado.
 
 ## 10. Glosario
 - **Edición:** cada barrio de Orbe, numerado como una revista.

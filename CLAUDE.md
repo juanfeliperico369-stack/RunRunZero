@@ -1,5 +1,7 @@
 # Instrucciones para agentes (Codex, Gemini, Claude, Cursor…) · Run Scooter
 
+> **Lo vigente (20‑dic‑2026): `docs/PLAN-VIVO.md`** (cada pedido con su estado), el relevo `docs/RELEVO-2026-12-20.md` y la skill `run-scooter-desarrollo` (`.claude/skills/` y `.agents/skills/`). Se verifica leyendo la sintaxis y la conexión entre archivos; las pruebas largas solo cuando el autor las pide.
+
 - **¿Te dijeron «mira el repositorio y haz tu parte»?** Abre **`TAREAS-IA.md`**.
 - Run Scooter es su propio juego. El motor Motor City lo importa como «Run en la ciclovía»: lee `docs/CONTEXTO-MOTOR-CITY.md` antes de cambiar sus archivos.
 - **Skills y plugins de los videos del autor (2.10; desde la 5.3.1 se integran con un comando):** Hallmark, Modern Web Guidance, find-skills y HyperFrames.
