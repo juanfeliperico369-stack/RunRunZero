@@ -4,7 +4,7 @@ Corredor sin fin en 3D (estilo arcade) por una ciclovía con 9 vehículos: scoot
 Estética de la revista **EMSAY** (portada teal y crema, páginas amarilla, gris, roja, marino con naranja y mostaza) y la edición neón de **Doc Element**.
 Funciona **sin internet**, en un solo `index.html`, sin librerías externas (motor WebGL propio y audio sintetizado).
 
-## Descargas (versión 2.8.0)
+## Descargas (versión 2.9.0)
 
 | Edición | Web | APK Android |
 |---|---|---|
@@ -14,6 +14,10 @@ Funciona **sin internet**, en un solo `index.html`, sin librerías externas (mot
 
 Las dos ediciones son el mismo videojuego con firmas distintas, así que se instalan juntas en el teléfono. Detalles en
 `docs/proyecto/BIBLIA.md`. Derechos: `AVISO-LEGAL.md` y `docs/legal/`. Seguridad: `SECURITY.md`.
+
+## Novedades 2.9.0 «La hora» (22‑dic‑2026)
+- **Hora real:** el cielo sigue el reloj del celular. Al amanecer y al atardecer se pone cálido; de noche oscurece, salen estrellas y luciérnagas y se encienden las ventanas. Se apaga en Ajustes y no cambia la partida.
+- **Entregas en el tramo angosto:** se sigue repartiendo; si la orilla de ese lado está cerrada, no sale el pedido «pos» (que pide ir pegado a ella).
 
 ## Novedades 2.8.0 «El reto» (20‑dic‑2026)
 - **Código de reto:** al terminar la carrera del día recibes 6 letras. Compártelas, o el enlace, y tus amigos corren ese

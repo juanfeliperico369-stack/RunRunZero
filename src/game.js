@@ -365,8 +365,10 @@ function genRow(g) {
   const dz = zinfo(g, mid).z;
   if (!g.free && mid >= g.nextDel && DELK[dz] >= 0 && !park && !nearX) {
     const fk = forkAt(g, mid), side = fk ? (fk.dl ? 1 : -1) : r() < 0.5 ? -1 : 1, sb = side < 0 ? 0 : 1, wl = side < 0 ? 0 : 3;
-    if (g.sideBusy[sb] < mid - 7 && !(nar && !nar.open.includes(wl) && false)) {
-      let k = mid >= g.nextKio ? 'kio' : pickW(r, [['per', 3], ['rev', 3], ['cor', 2.5], ['pos', 1.8]]);
+    if (g.sideBusy[sb] < mid - 7) {
+      /* (2.9) en el tramo angosto se reparte igual, pero si la orilla de ese lado está cerrada no sale «pos» (pide ir pegado a la orilla para ser perfecta) */
+      const shut = nar && !nar.open.includes(wl);
+      let k = mid >= g.nextKio ? 'kio' : pickW(r, [['per', 3], ['rev', 3], ['cor', 2.5], ['pos', shut ? 0 : 1.8]]);
       if (k === 'kio') g.nextKio = mid + 600 + r() * 300;
       const obj = k === 'kio' ? 'kiosko' : k === 'pos' ? 'muro' : k === 'cor' ? 'buzon' : k === 'per' ? 'casita' : (r() < DELK[dz] ? 'casita' : 'buzon');
       g.dels.push({ s: mid, side, k, obj, v: Math.floor(r() * 3), done: 0, miss: 0, dog: obj === 'casita' && r() < 0.14 ? 1 : 0 });

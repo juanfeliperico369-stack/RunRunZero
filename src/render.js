@@ -1,6 +1,10 @@
 /* ===== ESCENA · cámara, ediciones, jugador animado, partículas ===== */
 const v3 = () => [0, 0, 0];
+/* (2.9) hora real → n (noche 0..1) y d (amanecer o atardecer 0..1); suave, sin saltos de una hora a otra */
+const horaK = D => { const h = D.getHours() + D.getMinutes() / 60, sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const n = h >= 12 ? sm(18.6, 19.6, h) : 1 - sm(5.2, 6.2, h), d = h >= 12 ? sm(16.8, 18.1, h) * (1 - sm(18.9, 19.6, h)) : sm(5, 5.8, h) * (1 - sm(6.4, 7.3, h)); return { n, d }; };
 const RN = {
+  hora: 1,
   env: { top: v3(), hor: v3(), sunC: v3(), sun: v3(), stars: 0, amb: 1, sunI: 0.4, emit: 0.2, fogR: [60, 180], L: [-0.42, 0.78, 0.46], bend: [0, -0.00032], hill: [0, 0, 0, 0], h0: 0, hy: 0.5, road: [v3(), v3(), v3(), v3(), v3()], scen: [v3(), v3(), v3(), v3(), v3()] },
   cam: { ex: 0, ey: 3, ez: 6, cx: 0, cy: 1, cz: -10, fov: 1 }, camY: 0, shake: 0, cr: 0,
   M: new Float32Array(16), A: new Float32Array(16), B: new Float32Array(16), C: new Float32Array(16), D: new Float32Array(16), E: new Float32Array(16),
@@ -158,7 +162,7 @@ const RN = {
   wild(g, mode, time, dt) {
     if (mode === 'garage') return;
     const P = g.p, M = this.M, A = this.A, B = this.B, mo = this.mo, L = this.crit || (this.crit = []);
-    const zi = zinfo(g, P.s).z, night = ZONES[zi].stars > 0.5, urban = zi === 2;
+    const zi = zinfo(g, P.s).z, night = ZONES[zi].stars > 0.5 || this.env.stars > 0.5, urban = zi === 2;
     if (L.length < (this.quality < 0.7 ? 6 : 13) && Math.random() < dt * 3.2) {
       const r = Math.random(), sd = Math.random() < 0.5 ? -1 : 1, s = P.s + 35 + Math.random() * 85;
       const k = night ? (r < 0.8 ? 'fly' : 'bird') : r < (urban ? 0.3 : 0.55) ? 'bfly' : r < 0.75 ? 'bird' : 'seed';
@@ -208,6 +212,10 @@ const RN = {
     const Zr = zinfo(g, P.s), ed = Zr.ed, u = P.s - Zr.s0, rt = mode === 'garage' ? 0 : RAINY(ed) ? clamp(Math.min(u, Zr.s1 - P.s) / 60, 0, 1) : 0;
     this.rk = lerp(this.rk || 0, rt, Math.min(1, dt * 2)); const rk = this.rk;
     if (rk > 0.01) { const gr = [0.42, 0.45, 0.5]; lerp3(E.top, E.top, gr, 0.55 * rk); lerp3(E.hor, E.hor, [0.55, 0.58, 0.62], 0.45 * rk); E.amb *= 1 - 0.2 * rk; E.sunI *= 1 - 0.5 * rk; E.fogR[1] *= 1 - 0.25 * rk; E.fogR[0] *= 1 - 0.4 * rk; E.sun[2] *= 1 - rk; E.emit = Math.max(E.emit, 0.45 * rk); }
+    // (2.9) hora real: amanecer, atardecer y noche según el reloj del celular (solo se ve; la partida no cambia)
+    const hk = mode === 'garage' || !this.hora || E.stars > 0.5 ? null : horaK(new Date());
+    if (hk) { const { n, d } = hk; if (d > 0.01) { lerp3(E.top, E.top, [0.98, 0.55, 0.36], 0.5 * d); lerp3(E.hor, E.hor, [1, 0.72, 0.45], 0.55 * d); lerp3(E.sunC, E.sunC, [1, 0.7, 0.45], 0.6 * d); E.sun[1] *= 1 - 0.45 * d; E.sunI *= 1 - 0.15 * d; E.emit = Math.max(E.emit, 0.4 * d); }
+      if (n > 0.01) { lerp3(E.top, E.top, [0.03, 0.06, 0.14], 0.85 * n); lerp3(E.hor, E.hor, [0.12, 0.16, 0.28], 0.75 * n); lerp3(E.sunC, E.sunC, [0.75, 0.82, 1], 0.7 * n); E.stars = Math.max(E.stars, 0.85 * n * (1 - rk)); E.amb *= 1 - 0.32 * n; E.sunI *= 1 - 0.55 * n; E.emit = Math.max(E.emit, 0.85 * n); E.fogR[1] *= 1 - 0.12 * n; } }
     const inT = mode !== 'garage' && g.tuns && g.tuns.some(t => P.s > t[0] - 3 && P.s < t[1] + 2); this.tk = lerp(this.tk || 0, inT ? 1 : 0, Math.min(1, dt * 3)); const tk = this.tk;
     if (tk > 0.01) { E.amb *= 1 - 0.5 * tk; E.sunI *= 1 - 0.85 * tk; E.emit = Math.max(E.emit, 0.9 * tk); lerp3(E.hor, E.hor, [0.08, 0.08, 0.1], 0.5 * tk); E.fogR[1] *= 1 - 0.3 * tk; }
     E.bend[0] = mode === 'garage' ? 0 : 0.0017 * Math.sin(P.s / 520) * Math.sin(P.s / 190 + 0.7) * (1 - Math.min(1, Math.abs(this.turnA || 0)));

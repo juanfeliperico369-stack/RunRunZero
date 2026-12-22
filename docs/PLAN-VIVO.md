@@ -16,13 +16,19 @@
 | Publicar la 2.8.0 (web y APK) | Unida a `main` (#22 y #23) y la web en línea ya es la 2.8.0. Las APK 2.8.0 están en `/prueba/` con firma temporal; la descarga principal sigue siendo la 2.6.0 con firma estable. La compilación reintenta si Maven responde 429 | Completado |
 | Firma estable de las APK | Crear los Secrets `FIRMA_ORIGINAL` y `FIRMA_ORBE` (`SECURITY.md`, paso 1). Sin ellos, la APK nueva sale en `/prueba/` | Del autor |
 
-## Fase B · Terminar el juego (siguiente)
+## Fase 0 · Ecosistema (22‑dic‑2026)
+| Pedido | Qué se hizo | Estado |
+|---|---|---|
+| Protocolo del autor para toda IA | `PROTOCOLO-AUTOR.md` en los 11 repositorios, enlazado desde `CLAUDE.md`, `AGENTS.md` y `GEMINI.md` | Completado (PR en cada repositorio) |
+| Skills compartidas con instrucciones por IA | 26 skills en `.claude/skills` y `.agents/skills`, más `docs/SKILLS-ECOSISTEMA.md` y la regla de Cursor; se reparten con `motorcity/herramientas/kit-ecosistema.mjs` | Completado (PR en cada repositorio) |
+
+## Fase B · Terminar el juego (en proceso, 2.9.0)
 | Pedido | Qué se hará | Estado |
 |---|---|---|
 | Inglés y portugués | Textos en una tabla y el idioma en Ajustes | Pendiente |
 | Mentores en la Zona libre | Clases cortas con un reto cada una | Pendiente |
-| Hora y clima por barrio | Cielo y lluvia según el barrio y la hora real | Pendiente |
-| Entregas en tramo angosto | El `&& false` de `game.js`: activarlo y volver a medir el reparto | Pendiente |
+| Hora y clima por barrio | La lluvia por edición ya existía. La 2.9.0 suma la hora real: amanecer, atardecer y noche con estrellas y luciérnagas, que se apaga en Ajustes | Completado |
+| Entregas en tramo angosto | Se reparte también ahí; sin «pos» si la orilla de ese lado está cerrada (2.9.0). Simulación: 0 errores | Completado |
 | Lo que el autor vea mal al jugar | Se corrige apenas lo diga | Pendiente |
 
 ## Fase C · Prueba completa y lanzamiento (cuando el autor diga que está casi terminado)

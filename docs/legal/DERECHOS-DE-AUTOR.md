@@ -139,3 +139,5 @@ dirección creativa**. Esto importa:
 - [ ] Ejecutar `node tools/huellas.mjs` en cada versión y conservar `HUELLAS.txt`.
 
 > **2.8.0 (20‑dic‑2026):** se suma como obra derivada de la 2.7 (el código de reto y los árboles con volumen). Las huellas están en `HUELLAS.txt` y en `versiones/2.8.0/SHA256SUMS.txt`.
+
+> **2.9.0 (22‑dic‑2026):** se suma como obra derivada de la 2.8 (la hora real del cielo y las entregas en el tramo angosto). Las huellas están en `HUELLAS.txt` y en `versiones/2.9.0/SHA256SUMS.txt`.

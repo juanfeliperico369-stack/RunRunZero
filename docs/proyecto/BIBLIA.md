@@ -221,6 +221,7 @@ El recorrido normal pasa por 11 «ediciones» (barrios). En cada esquina puedes 
 | 19‑nov – 15‑dic | 2.5.1 | Otras IA: Motor City en `motor-city/`, Carretera de la nada, vallas y montañas, sonido al salir, `AVISO-LEGAL.md` y `SECURITY.md` |
 | 17‑dic‑2026 | 2.6.0 | **Edición Orbe** (pedidos con destino y mapa), arreglos de juego, seguridad completa, firmas por edición, versiones archivadas, biblia y documentos legales |
 | 19‑dic‑2026 | **2.7.0** | «El fantasma»: fantasma de la carrera del día, postal para compartir, el bot busca el destino, ancho por vehículo (Orbe), asfalto con parches, juntas en el andén y un 10 % menos de saturación; acciones de GitHub al día y descarga protegida contra firmas temporales |
+- **2.9.0 «La hora» (22‑dic‑2026):** el cielo a la hora real (amanecer, atardecer y noche, `horaK` en `render.js`, ajuste `set.hora`) y las entregas en el tramo angosto sin «pos» si la orilla está cerrada.
 - **2.8.0 «El reto» (20‑dic‑2026):** el código de reto de la carrera del día (6 letras, sin servidor, por enlace o en Ajustes), árboles con volumen, la publicación que vuelve a pedir la construcción de Pages y el plan vivo (`docs/PLAN-VIVO.md`).
 
 ## 9. Lo que sigue
