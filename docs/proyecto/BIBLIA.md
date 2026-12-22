@@ -234,6 +234,7 @@ eran opcionales desde el motor 3.0 (⚙️ Ajustes → Tutorial). El orden suger
 5. **Probar en dos celulares reales** la instalación, la actualización encima y el salto con el pulgar.
 6. **Tabla de la carrera del día entre amigos** sin servidor: un código corto con la distancia y la fecha, que se pega en el
    juego del otro.
+- **2.9.0 «La hora de Orbe» (22‑dic‑2026):** cielo con la hora real, lluvia por temporada, clases de mentores en la Zona libre y el tramo angosto aclarado.
 - Desde la 2.8 lo que sigue vive en **`docs/PLAN-VIVO.md`**, por fases y con su estado.
 
 ## 10. Glosario

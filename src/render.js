@@ -198,6 +198,14 @@ const RN = {
       }
     }
   },
+  /* (2.9) la hora real del celular: atardecer cálido, noche con estrellas y faroles encendidos, y amanecer. Se recalcula cada 20 s */
+  hora() {
+    const H = this.hr || (this.hr = { t: -1, n: 0, w: 0 }), now = Date.now(); if (now - H.t < 20000) return H; H.t = now;
+    const d = new Date(), h = d.getHours() + d.getMinutes() / 60, sm = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+    H.n = typeof SV !== 'undefined' && SV.S && SV.S.set && SV.S.set.hora === 0 ? 0 : h >= 12 ? sm((h - 18.4) / 1.1) : sm((6 - h) / 1);
+    H.w = H.n > 0.98 || (typeof SV !== 'undefined' && SV.S && SV.S.set && SV.S.set.hora === 0) ? 0 : h >= 12 ? sm(1 - Math.abs(h - 18) / 1.3) : sm(1 - Math.abs(h - 5.9) / 1);
+    return H;
+  },
   frame(g, mode, time, dt, cos) {
     const P = g.p; if (!R.gl) return;
     this.zoneEnv(g, P.s);
@@ -208,6 +216,9 @@ const RN = {
     const Zr = zinfo(g, P.s), ed = Zr.ed, u = P.s - Zr.s0, rt = mode === 'garage' ? 0 : RAINY(ed) ? clamp(Math.min(u, Zr.s1 - P.s) / 60, 0, 1) : 0;
     this.rk = lerp(this.rk || 0, rt, Math.min(1, dt * 2)); const rk = this.rk;
     if (rk > 0.01) { const gr = [0.42, 0.45, 0.5]; lerp3(E.top, E.top, gr, 0.55 * rk); lerp3(E.hor, E.hor, [0.55, 0.58, 0.62], 0.45 * rk); E.amb *= 1 - 0.2 * rk; E.sunI *= 1 - 0.5 * rk; E.fogR[1] *= 1 - 0.25 * rk; E.fogR[0] *= 1 - 0.4 * rk; E.sun[2] *= 1 - rk; E.emit = Math.max(E.emit, 0.45 * rk); }
+    { const H = this.hora(), Zh = ZONES[Zr.z], n = Zh.stars > 0.5 ? 0 : H.n, w = Zh.stars > 0.5 ? 0 : H.w;   /* las zonas que ya son de noche quedan como son */
+      if (w > 0.01) { lerp3(E.top, E.top, [0.98, 0.56, 0.4], 0.38 * w); lerp3(E.hor, E.hor, [1, 0.72, 0.45], 0.45 * w); lerp3(E.sunC, E.sunC, [1, 0.7, 0.45], 0.6 * w); E.sun[1] *= 1 - 0.45 * w; }
+      if (n > 0.01) { lerp3(E.top, E.top, [0.04, 0.07, 0.17], 0.85 * n); lerp3(E.hor, E.hor, [0.13, 0.15, 0.27], 0.75 * n); E.amb *= 1 - 0.32 * n; E.sunI *= 1 - 0.65 * n; E.stars = Math.max(E.stars, n); E.emit = Math.max(E.emit, 0.6 * n); E.fogR[1] *= 1 - 0.12 * n; } }
     const inT = mode !== 'garage' && g.tuns && g.tuns.some(t => P.s > t[0] - 3 && P.s < t[1] + 2); this.tk = lerp(this.tk || 0, inT ? 1 : 0, Math.min(1, dt * 3)); const tk = this.tk;
     if (tk > 0.01) { E.amb *= 1 - 0.5 * tk; E.sunI *= 1 - 0.85 * tk; E.emit = Math.max(E.emit, 0.9 * tk); lerp3(E.hor, E.hor, [0.08, 0.08, 0.1], 0.5 * tk); E.fogR[1] *= 1 - 0.3 * tk; }
     E.bend[0] = mode === 'garage' ? 0 : 0.0017 * Math.sin(P.s / 520) * Math.sin(P.s / 190 + 0.7) * (1 - Math.min(1, Math.abs(this.turnA || 0)));

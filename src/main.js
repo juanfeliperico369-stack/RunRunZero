@@ -59,7 +59,7 @@ function startRun(ch, free, ruta) {
   /* motor 3.0: el tutorial es opcional (un botón, nunca sale solo). La primera vez solo se avisa; se pide en ⚙️ → Tutorial */
   if (S.tut === 1 && !S.tutPedido) { S.tut = 0; if (!S.tutAvisado) { S.tutAvisado = 1; setTimeout(() => UI.toast('¿Primera vez? En ⚙️ Ajustes → Tutorial lo activas (opcional)'), 1200); } SV.save(); }
   const NO = ({ seed: ch ? daySeed() : (Math.random() * 4294967295) >>> 0, veh: S.veh, up: S.up, mult: 1 + 0.25 * rankOf(S.xp), cluesLeft: STORY.length - S.clues, letters: (S.word.day !== dayKey() ? (S.word = { day: dayKey(), got: '', done: S.word.done || 0, doneDay: S.word.doneDay || '' }, 'EMSAY') : S.word.doneDay === dayKey() ? '' : 'EMSAY'.slice(S.word.got.length)), tut: S.tut === 1, pet: S.cos.mascota && S.cos.mascota !== 'm0', fit: S.fit, inj: S.inj, perks: perksOf(S), skill: S.skill, rivLv: rankOf(S.xp), evt: evToday().id, vup: S.vup[S.veh] });
-  if (lastFree) Object.assign(NO, { free: 1, tut: false, letters: '', cluesLeft: 0 });
+  if (lastFree) { const nx = MENT.find(m => CLASE[m.id] && !S.clases[m.id]), cl = nx ? nx.id : MENT[dayNum() % MENT.length].id; Object.assign(NO, { free: 1, tut: false, letters: '', cluesLeft: 0, clase: cl }); }   /* (2.9) clase del mentor */
   if (lastRuta) NO.ruta = 1;
   if (EDICION === 'orbe') NO.hb = 1;   /* (2.7) Edición Orbe: cada vehículo con su ancho */
   if (EDICION === 'orbe' && !lastCh && !lastFree) NO.ped = 1;   /* Edición Orbe: pedidos con destino */   /* C‑R40: la carretera de la nada (costa, desierto, nevado y bosque de lagos) */
@@ -111,7 +111,8 @@ function events(g) {
       case 'pedido': AU.sfx('rank'); vib(30); S.orbe.ped++; UI.pop('📦 ¡Pedido entregado en ' + zShort(ZONES[e.a.z]) + '! +' + fmt(e.a.pts) + ' · ◉ +30'); break;
       case 'turn': AU.sfx('near'); vib(25); UI.bsub = (e.a.dir < 0 ? '↰ ' : '↱ ') + (e.a.n === 1 ? 'callejón de 1 carril' : 'calle de 2 carriles'); break;
       case 'rivShake': AU.sfx('rank'); UI.toast('🏁 Despistaste a ' + e.a.name + ' en la esquina', 'g'); break;
-      case 'drill': AU.sfx('rank'); vib(30); UI.toast('🎯 Reto ' + e.a.i + ' cumplido: ' + e.a.t + ' · +◉ 25', 'g'); break;
+      case 'drill': AU.sfx('rank'); vib(30); UI.toast((e.a.cl ? '🎓 ' : '🎯 Reto ' + e.a.i + ' cumplido: ') + e.a.t + ' · +◉ 25', 'g'); break;
+      case 'clase': { const S = SV.S, m = MENT.find(x => x.id === e.a), first = !S.clases[e.a]; S.clases[e.a] = (S.clases[e.a] || 0) + 1; if (first) { g.coinsRun += 300; g.starsRun += 1; } SV.save(); AU.sfx('combo'); UI.toast('🎓 ¡Clase de ' + (m ? m.name : 'tu mentor') + ' completa!' + (first ? ' +◉ 300 · +✦ 1' : ''), 'g'); break; }
       case 'fall': AU.sfx('stumble'); vib(40); UI.pop('¡Al piso! El estilo vuelve a ×1'); break;
       case 'clue': {
         AU.sfx('clue'); if (S.clues < STORY.length) { S.clues++; UI.toast('📰 PÁGINA ' + S.clues + ' RECUPERADA: ' + STORY[S.clues - 1][0], 'c'); }
@@ -295,7 +296,7 @@ function act(a, arg, el) {
     }
     case 'read': UI.read(+arg); break;
     case 'closeRead': if (el && el.id === 'oRead' || el.tagName === 'BUTTON') { UI.ov('oRead', 0); UI.story(); } break;
-    case 'set': S.set[arg] = S.set[arg] ? 0 : 1; SV.save(); document.body.classList.toggle('lh', !!S.set.lh); AU.set(S.set.sfx, S.set.music); $('hFps').hidden = !S.set.fps; UI.settings(); break;
+    case 'set': S.set[arg] = S.set[arg] ? 0 : 1; SV.save(); if (arg === 'hora') RN.hr = null; document.body.classList.toggle('lh', !!S.set.lh); AU.set(S.set.sfx, S.set.music); $('hFps').hidden = !S.set.fps; UI.settings(); break;
     case 'qual': S.set.q = arg; SV.save(); applyQuality(); UI.settings(); break;
     case 'tut': S.tut = 1; S.tutPedido = 1; SV.save(); UI.toast('El tutorial saldrá en tu próxima partida'); break;
     case 'exp': saveFile('runscooter-partidas-' + dayKey() + '.json', exportJSON(), 'application/json').then(ok => ok && UI.toast('Partidas exportadas ✔')); break;

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" class="orbe"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6g3QjHwLf/1oEu5dAuUvuH61rzN2dwCWhhIqObCfP+E='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2DVeOmpMsWK8UCIjvYson1x7kmv7pJJn6jYhkUJnvw4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#2a1a5e"><meta name="color-scheme" content="light">
 <title>Run Scooter · Orbe</title>
@@ -1017,6 +1017,18 @@ const DRILL = [
   { k: 'grindM', n: 70, t: 'Desliza {n} m en barandas' }
 ];
 
+/* (2.9) clases de mentores en la zona libre: tres retos con el estilo de cada mentor. La primera vez dan premio */
+const CLASE = {
+  kiko: [{ k: 'jumps', n: 8, t: 'Salta {n} veces: si hay muro, hay camino' }, { k: 'parkTr', n: 6, t: 'Haz {n} trucos en el parque' }, { k: 'cleanS', n: 300, abs: 1, t: 'Rueda {n} m sin caerte' }],
+  pati: [{ k: 'combo', n: 1.6, abs: 1, t: 'Lleva el estilo a ×{n}, como una conversación' }, { k: 'grindM', n: 20, t: 'Desliza {n} m en barandas' }, { k: 'tricks', n: 4, t: 'Haz {n} trucos en el aire' }],
+  correo: [{ k: 'cleanS', n: 400, abs: 1, t: 'Rueda {n} m sin caerte: la carta llega entera' }, { k: 'pads', n: 3, t: 'Pisa {n} impulsores' }, { k: 'jumps', n: 6, t: 'Salta {n} veces' }],
+  tito: [{ k: 'cleanS', n: 600, abs: 1, t: 'Aguanta {n} m sin caerte' }, { k: 'pads', n: 5, t: 'Pisa {n} impulsores' }, { k: 'jumps', n: 12, t: 'Salta {n} veces sin parar' }],
+  freno: [{ k: 'cleanS', n: 350, abs: 1, t: 'Rueda {n} m con control' }, { k: 'grindM', n: 15, t: 'Desliza {n} m sin perder el equilibrio' }, { k: 'parkTr', n: 5, t: 'Haz {n} trucos en el parque' }],
+  ollie: [{ k: 'tricks', n: 6, t: 'Haz {n} trucos de calle' }, { k: 'grindM', n: 30, t: 'Desliza {n} m en barandas' }, { k: 'combo', n: 1.9, abs: 1, t: 'Sube el estilo a ×{n}' }],
+  gus: [{ k: 'pads', n: 4, t: 'Pisa {n} impulsores y lee la vía' }, { k: 'jumps', n: 10, t: 'Salta {n} veces' }, { k: 'cleanS', n: 500, abs: 1, t: 'Rueda {n} m sin caerte' }],
+  cometa: [{ k: 'jumps', n: 15, t: 'Salta {n} veces: el cielo es el límite' }, { k: 'tricks', n: 5, t: 'Haz {n} trucos en el aire' }, { k: 'pads', n: 4, t: 'Pisa {n} impulsores' }]
+};
+
 /* Misiones (3 activas) — run:1 = dentro de una sola partida */
 const MIS = [
   { k: 'coins', t: 'Recoge {n} monedas en una partida', n: [50, 120, 250, 400, 650], run: 1 },
@@ -1291,7 +1303,9 @@ const NPCN = ['un ciclista', 'un corredor', 'una patinadora', 'un peatón', '', 
 /* talanquera: barra que sube y baja (de pie si está alta, agachado a media altura, saltando si está baja) */
 const gateY = (o, t) => o.fix || 0.95 + 1.45 * (0.5 + 0.5 * Math.sin(t * 1.7 + (o.ph || 0)));
 /* clima: algunas ediciones llueven (mismo resultado en lógica y render) */
-const RAINY = ed => ed > 0 && (Math.imul(ed + 7, 2654435761) >>> 0) % 4 === 1;
+/* (2.9) llueve más en las temporadas de lluvia de Colombia (abril-mayo y octubre-noviembre): una de cada 3 ediciones, y no una de cada 4 */
+const RAINM = (() => { const m = new Date().getMonth(); return m === 3 || m === 4 || m === 9 || m === 10 ? 3 : 4; })();
+const RAINY = ed => ed > 0 && (Math.imul(ed + 7, 2654435761) >>> 0) % RAINM === 1;
 const SOFT = [['pothole', 2], ['cone', 1.5], ['barrier', 1.5], ['bollard', 1.2], ['bump', 1.2], ['crack', 1], ['puddle', 0.8]];
 const THRAW = [
   { near: [['tree', 3.5], ['pine', 1], ['bush', 2], ['lamp', 1.5], ['bench', 1], ['bill', 1]], far: [['bld', 3], ['tree', 4], ['hill', 3]] },
@@ -1357,7 +1371,7 @@ function newGame(o) {
     p: { s: 0, x: LX(2), lane: 2, from: 2, laneT: -9, y: 0, vy: 0, gv: 0, gy: 0, v: 0, air: false, airT: 0, crouch: 0, fastFall: 0, jumps: 0, stumble: 0, slow: 1, inv: 0, alive: true, deadT: 0,
       magnet: 0, turbo: 0, x2: 0, glide: 0, shield: v.id === 'auto' ? 1 : 0, boost: 0, sl: 0, trickHit: 0, phase: 0, brake: 0, en: 0, tapT: 9, over: 0, trN: 0, trT: 9, grind: 0, grT: 0, inPark: 0 },
     obs: [], coins: [], items: [], scen: [], ev: [], lf: [0, 0, 0, 0], resv: [0, 0, 0, 0], sideBusy: [0, 0],
-    zt: [{ s: 0, z: o.ruta ? ZRUTA[0] : 0, ed: 0 }], zseq: o.ruta ? ZRUTA : null, ruta: o.ruta ? 1 : 0, ped: o.ped ? 1 : 0, dest: -1, pedN: 0, pedT: 0, corners: [], turns: 0, free: o.free ? 1 : 0, drI: 0, drB: 0, drills: 0, drP: 0, drCur: 0, drNeed: 1, falls: 0,
+    zt: [{ s: 0, z: o.ruta ? ZRUTA[0] : 0, ed: 0 }], zseq: o.ruta ? ZRUTA : null, ruta: o.ruta ? 1 : 0, ped: o.ped ? 1 : 0, dest: -1, pedN: 0, pedT: 0, corners: [], turns: 0, free: o.free ? 1 : 0, clase: o.free && o.clase && CLASE[o.clase] ? o.clase : '', drI: 0, drB: 0, drills: 0, drP: 0, drCur: 0, drNeed: 1, falls: 0,
     xs: [], crs: [], nars: [], parks: [], shops: [], forks: [], fork: null, evt: o.evt || '', vs: v.spd * (1 + 0.02 * ((o.vup || {}).v || 0)), hk: v.hnd * (1 + 0.05 * ((o.vup || {}).h || 0)), pads: 0, forksN: 0, nar: null, park: null, pol: null, riv: null, _cars: [],
     genS: 42, scenS: -30, nextGate: 1000, nextSeg: o.free ? 30 : 520, segI: 0, nextCrit: 640, nextRiv: o.free ? 1e12 : 850, nextKio: 420,
     dels: [], deliv: 0, perf: 0, dStreak: 0, dBest: 0, nextDel: 105, stolen: 0, tuns: [], pet: !!o.pet, petSide: 1, edition: 0, score: 0, coinsRun: 0, starsRun: 0, clues: 0, gifts: 0, jumps: 0, ducks: 0, tricks: 0, powers: 0, trucks: 0,
@@ -1590,8 +1604,9 @@ function genRow(g) {
   }
   const dz = zinfo(g, mid).z;
   if (!g.free && mid >= g.nextDel && DELK[dz] >= 0 && !park && !nearX) {
-    const fk = forkAt(g, mid), side = fk ? (fk.dl ? 1 : -1) : r() < 0.5 ? -1 : 1, sb = side < 0 ? 0 : 1, wl = side < 0 ? 0 : 3;
-    if (g.sideBusy[sb] < mid - 7 && !(nar && !nar.open.includes(wl) && false)) {
+    const fk = forkAt(g, mid), side = fk ? (fk.dl ? 1 : -1) : r() < 0.5 ? -1 : 1, sb = side < 0 ? 0 : 1;
+    /* (2.9) en el tramo angosto también hay entregas: el paquete se lanza con ✉ hacia el lado, desde cualquier carril */
+    if (g.sideBusy[sb] < mid - 7) {
       let k = mid >= g.nextKio ? 'kio' : pickW(r, [['per', 3], ['rev', 3], ['cor', 2.5], ['pos', 1.8]]);
       if (k === 'kio') g.nextKio = mid + 600 + r() * 300;
       const obj = k === 'kio' ? 'kiosko' : k === 'pos' ? 'muro' : k === 'cor' ? 'buzon' : k === 'per' ? 'casita' : (r() < DELK[dz] ? 'casita' : 'buzon');
@@ -1761,11 +1776,13 @@ function turnAt(g, c, dir) {
   g.turns++; g.score += 50 * g.mult; style(g, 0.25); ev(g, 'turn', { dir, z: B.z, n: B.n });
 }
 /* zona libre: retos de habilidad encadenados */
+/* (2.9) primero la clase del mentor (3 retos) y después los retos de siempre */
+const drillAt = (g, i) => { const C = g.clase ? CLASE[g.clase] : null, n = C ? C.length : 0; return i < n ? { D: C[i], lap: 0, cl: 1 } : { D: DRILL[(i - n) % DRILL.length], lap: Math.floor((i - n) / DRILL.length), cl: 0 }; };
 function drillStep(g) {
-  const D = DRILL[g.drI % DRILL.length], lap = Math.floor(g.drI / DRILL.length), v = g[D.k] || 0;
+  const A = drillAt(g, g.drI), D = A.D, lap = A.lap, v = g[D.k] || 0;
   const need = D.k === 'combo' ? Math.min(D.n + 0.2 * lap, g.comboCap - 0.05) : Math.round(D.n * (1 + 0.6 * lap)), cur = D.abs ? v : v - g.drB;
   g.drP = clamp(cur / need, 0, 1); g.drCur = cur; g.drNeed = need;
-  if (cur >= need) { g.drills++; g.drI++; const N = DRILL[g.drI % DRILL.length]; g.drB = g[N.k] || 0; g.score += 200 * g.mult; g.coinsRun += 25; ev(g, 'drill', { t: drillTxt(D, need), i: g.drills }); }
+  if (cur >= need) { g.drills++; g.drI++; const N = drillAt(g, g.drI); g.drB = g[N.D.k] || 0; g.score += 200 * g.mult; g.coinsRun += 25; ev(g, 'drill', { t: drillTxt(D, need), i: g.drills, cl: A.cl }); if (A.cl && !N.cl) { g.claseOk = 1; ev(g, 'clase', g.clase); } }
 }
 const drillTxt = (D, need) => D.t.replace('{n}', D.k === 'combo' ? need.toFixed(1).replace('.', ',') : fmtN(need));
 const fmtN = n => Math.round(n).toLocaleString('es-CO');
@@ -2974,6 +2991,14 @@ const RN = {
       }
     }
   },
+  /* (2.9) la hora real del celular: atardecer cálido, noche con estrellas y faroles encendidos, y amanecer. Se recalcula cada 20 s */
+  hora() {
+    const H = this.hr || (this.hr = { t: -1, n: 0, w: 0 }), now = Date.now(); if (now - H.t < 20000) return H; H.t = now;
+    const d = new Date(), h = d.getHours() + d.getMinutes() / 60, sm = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+    H.n = typeof SV !== 'undefined' && SV.S && SV.S.set && SV.S.set.hora === 0 ? 0 : h >= 12 ? sm((h - 18.4) / 1.1) : sm((6 - h) / 1);
+    H.w = H.n > 0.98 || (typeof SV !== 'undefined' && SV.S && SV.S.set && SV.S.set.hora === 0) ? 0 : h >= 12 ? sm(1 - Math.abs(h - 18) / 1.3) : sm(1 - Math.abs(h - 5.9) / 1);
+    return H;
+  },
   frame(g, mode, time, dt, cos) {
     const P = g.p; if (!R.gl) return;
     this.zoneEnv(g, P.s);
@@ -2984,6 +3009,9 @@ const RN = {
     const Zr = zinfo(g, P.s), ed = Zr.ed, u = P.s - Zr.s0, rt = mode === 'garage' ? 0 : RAINY(ed) ? clamp(Math.min(u, Zr.s1 - P.s) / 60, 0, 1) : 0;
     this.rk = lerp(this.rk || 0, rt, Math.min(1, dt * 2)); const rk = this.rk;
     if (rk > 0.01) { const gr = [0.42, 0.45, 0.5]; lerp3(E.top, E.top, gr, 0.55 * rk); lerp3(E.hor, E.hor, [0.55, 0.58, 0.62], 0.45 * rk); E.amb *= 1 - 0.2 * rk; E.sunI *= 1 - 0.5 * rk; E.fogR[1] *= 1 - 0.25 * rk; E.fogR[0] *= 1 - 0.4 * rk; E.sun[2] *= 1 - rk; E.emit = Math.max(E.emit, 0.45 * rk); }
+    { const H = this.hora(), Zh = ZONES[Zr.z], n = Zh.stars > 0.5 ? 0 : H.n, w = Zh.stars > 0.5 ? 0 : H.w;   /* las zonas que ya son de noche quedan como son */
+      if (w > 0.01) { lerp3(E.top, E.top, [0.98, 0.56, 0.4], 0.38 * w); lerp3(E.hor, E.hor, [1, 0.72, 0.45], 0.45 * w); lerp3(E.sunC, E.sunC, [1, 0.7, 0.45], 0.6 * w); E.sun[1] *= 1 - 0.45 * w; }
+      if (n > 0.01) { lerp3(E.top, E.top, [0.04, 0.07, 0.17], 0.85 * n); lerp3(E.hor, E.hor, [0.13, 0.15, 0.27], 0.75 * n); E.amb *= 1 - 0.32 * n; E.sunI *= 1 - 0.65 * n; E.stars = Math.max(E.stars, n); E.emit = Math.max(E.emit, 0.6 * n); E.fogR[1] *= 1 - 0.12 * n; } }
     const inT = mode !== 'garage' && g.tuns && g.tuns.some(t => P.s > t[0] - 3 && P.s < t[1] + 2); this.tk = lerp(this.tk || 0, inT ? 1 : 0, Math.min(1, dt * 3)); const tk = this.tk;
     if (tk > 0.01) { E.amb *= 1 - 0.5 * tk; E.sunI *= 1 - 0.85 * tk; E.emit = Math.max(E.emit, 0.9 * tk); lerp3(E.hor, E.hor, [0.08, 0.08, 0.1], 0.5 * tk); E.fogR[1] *= 1 - 0.3 * tk; }
     E.bend[0] = mode === 'garage' ? 0 : 0.0017 * Math.sin(P.s / 520) * Math.sin(P.s / 190 + 0.7) * (1 - Math.min(1, Math.abs(this.turnA || 0)));
@@ -3312,7 +3340,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = n => Math.round(n).toLocaleString('es-CO');
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const VERSION = '2.8.0', EDICION = 'orbe', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
+const VERSION = '2.9.0', EDICION = 'orbe', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
 const MREW = [100, 200, 350, 550, 800], MXP = [150, 300, 500, 800, 1200], DAILY = [100, 150, 200, 's1', 300, 400, 's3'];
 
 const SV = {
@@ -3321,7 +3349,7 @@ const SV = {
     return { v: 1, coins: 0, stars: 0, xp: 0, best: 0, bestDist: 0, veh: 'foot', owned: { foot: 1 }, cos: { casco: 'h0', ropa: 'r0', pintura: 'p0', estela: 't0', mascota: 'm0', piel: 's0', pelo: 'k0' }, ownedCos: { h0: 1, r0: 1, p0: 1, t0: 1, m0: 1 }, ach: {},
       fit: 25, skill: 0, inj: 0, ment: {}, vup: {}, cnt: { footM: 0, near: 0, perf: 0, boosts: 0, civic: 0, grind: 0, duels: 0, esc: 0 }, riv: { w: 0, l: 0 },
       up: { magnet: 0, turbo: 0, x2: 0, gift: 0, en: 0, rue: 0, fre: 0, mor: 0 }, clues: 0, readClues: 0, mis: [], misLvl: {}, misDone: 0, daily: { last: '', streak: 0 }, ch: { day: '', best: 0, rew: '' }, word: { day: '', got: '', done: 0, doneDay: '' }, boostTip: 0, rank: 0,
-      set: { sfx: 1, music: 1, vib: 1, q: 'auto', fps: 0, lh: 0, mus: 'mix' }, orbe: { zv: {}, ped: 0, imp: 0 }, ghost: { day: '', d: 0, p: '' }, reto: { day: '', d: 0, ed: 0 }, tut: 1, runs: [], tot: { runs: 0, dist: 0, coins: 0, time: 0, deliv: 0 }, created: Date.now() };
+      set: { sfx: 1, music: 1, vib: 1, q: 'auto', fps: 0, lh: 0, mus: 'mix', hora: 1 }, orbe: { zv: {}, ped: 0, imp: 0 }, ghost: { day: '', d: 0, p: '' }, reto: { day: '', d: 0, ed: 0 }, clases: {}, tut: 1, runs: [], tot: { runs: 0, dist: 0, coins: 0, time: 0, deliv: 0 }, created: Date.now() };
   },
   merge(a, b) {
     if (!b || typeof b !== 'object' || Array.isArray(b)) return a;
@@ -3519,7 +3547,7 @@ const UI = {
   settings() {
     const S = SV.S, t = (k, on, lab, sub) => `<div class="opt"><span>${lab}${sub ? '<small>' + sub + '</small>' : ''}</span><button class="tg${on ? ' on' : ''}" data-act="set" data-arg="${k}">${on ? 'SÍ' : 'NO'}</button></div>`;
     const q = ['auto', 'alta', 'baja'].map(x => `<button class="${S.set.q === x ? 'on' : ''}" data-act="qual" data-arg="${x}">${x}</button>`).join('');
-    $('setBody').innerHTML = t('sfx', S.set.sfx, 'Efectos de sonido') + t('music', S.set.music, 'Música') + t('vib', S.set.vib, 'Vibración', 'En celulares compatibles') + t('fps', S.set.fps, 'Mostrar FPS') + t('lh', S.set.lh, 'Modo zurdo', 'Botón ⚡ IMPULSO a la izquierda') +
+    $('setBody').innerHTML = t('sfx', S.set.sfx, 'Efectos de sonido') + t('music', S.set.music, 'Música') + t('vib', S.set.vib, 'Vibración', 'En celulares compatibles') + t('fps', S.set.fps, 'Mostrar FPS') + t('lh', S.set.lh, 'Modo zurdo', 'Botón ⚡ IMPULSO a la izquierda') + t('hora', S.set.hora, 'Hora real', 'El cielo de Orbe sigue la hora de tu celular: atardecer y noche') +
       `<div class="opt"><span>Calidad gráfica<small>Auto ajusta según tu celular</small></span><div class="seg">${q}</div></div>
       <div class="opt"><span>Banda sonora<small>Rock, electrónica o mezcla según la edición</small></span><div class="seg">${[['mix', 'Mezcla'], ['rock', 'Rock'], ['electro', 'Electro']].map(x => `<button class="${S.set.mus === x[0] ? 'on' : ''}" data-act="mus" data-arg="${x[0]}">${x[1]}</button>`).join('')}</div></div>
       <div class="opt"><span>Controles<small>Desliza ← → ↑ ↓ · Botones: ⚡ impulso, ■ freno, ✉ entregas · Teclado: flechas/WASD, espacio salta, F o Shift impulso, X freno, Q y E entregan, P pausa</small></span></div>
@@ -3543,8 +3571,8 @@ const UI = {
       if (CN) { const nm = b => b.n === 1 ? 'callejón · 1 carril' : 'calle · 2 carriles';
         const pk = b => g.ped && b.z === g.dest ? '📦 ' : '';
         el.innerHTML = `<div class="cb l${sel === 'l' ? ' on' : ''}"><b>${pk(CN.L)}${esc(zShort(ZONES[CN.L.z]))}</b><small>${nm(CN.L)}</small></div><div class="cb s${sel === 's' ? ' on' : ''}"><b>SIGUE</b><small>${esc(zShort(ZONES[CN.z]))}</small></div><div class="cb r${sel === 'r' ? ' on' : ''}"><b>${pk(CN.R)}${esc(zShort(ZONES[CN.R.z]))}</b><small>${nm(CN.R)}</small></div>`; } }
-    if (g.free) { const dk = g.drI + ':' + Math.floor(g.drCur * 10); if (dk !== H.dk) { H.dk = dk; const D = DRILL[g.drI % DRILL.length], el = $('hDrill'); el.hidden = false; el.style.setProperty('--p', (g.drP * 100).toFixed(0) + '%');
-      el.innerHTML = `🎯 RETO ${g.drI + 1} · ${esc(drillTxt(D, g.drNeed))} <small>${D.k === 'combo' ? '×' + g.combo.toFixed(1) : fmtN(Math.min(g.drCur, g.drNeed))}/${D.k === 'combo' ? g.drNeed.toFixed(1) : fmtN(g.drNeed)}</small>`; } }
+    if (g.free) { const dk = g.drI + ':' + Math.floor(g.drCur * 10); if (dk !== H.dk) { H.dk = dk; const A = drillAt(g, g.drI), D = A.D, el = $('hDrill'); el.hidden = false; el.style.setProperty('--p', (g.drP * 100).toFixed(0) + '%');
+      el.innerHTML = `${A.cl ? '🎓 ' + esc(MENT.find(m => m.id === g.clase).name.toUpperCase()) + ' ' + (g.drI + 1) + '/' + CLASE[g.clase].length : '🎯 RETO ' + (g.drI + 1)} · ${esc(drillTxt(D, g.drNeed))} <small>${D.k === 'combo' ? '×' + g.combo.toFixed(1) : fmtN(Math.min(g.drCur, g.drNeed))}/${D.k === 'combo' ? g.drNeed.toFixed(1) : fmtN(g.drNeed)}</small>`; } }
     if (d !== H.d) { H.d = d; $('hDist').textContent = fmt(d) + ' M · ED. ' + (g.edition + 1); }
     const b = Math.round(P.boost * 40); if (b !== H.b) { H.b = b; $('bbF').style.setProperty('--o', (113 * (1 - b / 40)).toFixed(1)); }
     const sl = Math.round(P.sl * 100); if (sl !== H.sl) { H.sl = sl; const el = $('hSlope'); el.hidden = Math.abs(sl) < 3; el.className = 'slope ' + (sl > 0 ? 'up' : 'dn'); el.textContent = (sl > 0 ? '▲ SUBIDA ' : '▼ BAJADA ') + Math.abs(sl) + ' %'; }
@@ -3681,7 +3709,7 @@ function startRun(ch, free, ruta) {
   /* motor 3.0: el tutorial es opcional (un botón, nunca sale solo). La primera vez solo se avisa; se pide en ⚙️ → Tutorial */
   if (S.tut === 1 && !S.tutPedido) { S.tut = 0; if (!S.tutAvisado) { S.tutAvisado = 1; setTimeout(() => UI.toast('¿Primera vez? En ⚙️ Ajustes → Tutorial lo activas (opcional)'), 1200); } SV.save(); }
   const NO = ({ seed: ch ? daySeed() : (Math.random() * 4294967295) >>> 0, veh: S.veh, up: S.up, mult: 1 + 0.25 * rankOf(S.xp), cluesLeft: STORY.length - S.clues, letters: (S.word.day !== dayKey() ? (S.word = { day: dayKey(), got: '', done: S.word.done || 0, doneDay: S.word.doneDay || '' }, 'EMSAY') : S.word.doneDay === dayKey() ? '' : 'EMSAY'.slice(S.word.got.length)), tut: S.tut === 1, pet: S.cos.mascota && S.cos.mascota !== 'm0', fit: S.fit, inj: S.inj, perks: perksOf(S), skill: S.skill, rivLv: rankOf(S.xp), evt: evToday().id, vup: S.vup[S.veh] });
-  if (lastFree) Object.assign(NO, { free: 1, tut: false, letters: '', cluesLeft: 0 });
+  if (lastFree) { const nx = MENT.find(m => CLASE[m.id] && !S.clases[m.id]), cl = nx ? nx.id : MENT[dayNum() % MENT.length].id; Object.assign(NO, { free: 1, tut: false, letters: '', cluesLeft: 0, clase: cl }); }   /* (2.9) clase del mentor */
   if (lastRuta) NO.ruta = 1;
   if (EDICION === 'orbe') NO.hb = 1;   /* (2.7) Edición Orbe: cada vehículo con su ancho */
   if (EDICION === 'orbe' && !lastCh && !lastFree) NO.ped = 1;   /* Edición Orbe: pedidos con destino */   /* C‑R40: la carretera de la nada (costa, desierto, nevado y bosque de lagos) */
@@ -3733,7 +3761,8 @@ function events(g) {
       case 'pedido': AU.sfx('rank'); vib(30); S.orbe.ped++; UI.pop('📦 ¡Pedido entregado en ' + zShort(ZONES[e.a.z]) + '! +' + fmt(e.a.pts) + ' · ◉ +30'); break;
       case 'turn': AU.sfx('near'); vib(25); UI.bsub = (e.a.dir < 0 ? '↰ ' : '↱ ') + (e.a.n === 1 ? 'callejón de 1 carril' : 'calle de 2 carriles'); break;
       case 'rivShake': AU.sfx('rank'); UI.toast('🏁 Despistaste a ' + e.a.name + ' en la esquina', 'g'); break;
-      case 'drill': AU.sfx('rank'); vib(30); UI.toast('🎯 Reto ' + e.a.i + ' cumplido: ' + e.a.t + ' · +◉ 25', 'g'); break;
+      case 'drill': AU.sfx('rank'); vib(30); UI.toast((e.a.cl ? '🎓 ' : '🎯 Reto ' + e.a.i + ' cumplido: ') + e.a.t + ' · +◉ 25', 'g'); break;
+      case 'clase': { const S = SV.S, m = MENT.find(x => x.id === e.a), first = !S.clases[e.a]; S.clases[e.a] = (S.clases[e.a] || 0) + 1; if (first) { g.coinsRun += 300; g.starsRun += 1; } SV.save(); AU.sfx('combo'); UI.toast('🎓 ¡Clase de ' + (m ? m.name : 'tu mentor') + ' completa!' + (first ? ' +◉ 300 · +✦ 1' : ''), 'g'); break; }
       case 'fall': AU.sfx('stumble'); vib(40); UI.pop('¡Al piso! El estilo vuelve a ×1'); break;
       case 'clue': {
         AU.sfx('clue'); if (S.clues < STORY.length) { S.clues++; UI.toast('📰 PÁGINA ' + S.clues + ' RECUPERADA: ' + STORY[S.clues - 1][0], 'c'); }
@@ -3917,7 +3946,7 @@ function act(a, arg, el) {
     }
     case 'read': UI.read(+arg); break;
     case 'closeRead': if (el && el.id === 'oRead' || el.tagName === 'BUTTON') { UI.ov('oRead', 0); UI.story(); } break;
-    case 'set': S.set[arg] = S.set[arg] ? 0 : 1; SV.save(); document.body.classList.toggle('lh', !!S.set.lh); AU.set(S.set.sfx, S.set.music); $('hFps').hidden = !S.set.fps; UI.settings(); break;
+    case 'set': S.set[arg] = S.set[arg] ? 0 : 1; SV.save(); if (arg === 'hora') RN.hr = null; document.body.classList.toggle('lh', !!S.set.lh); AU.set(S.set.sfx, S.set.music); $('hFps').hidden = !S.set.fps; UI.settings(); break;
     case 'qual': S.set.q = arg; SV.save(); applyQuality(); UI.settings(); break;
     case 'tut': S.tut = 1; S.tutPedido = 1; SV.save(); UI.toast('El tutorial saldrá en tu próxima partida'); break;
     case 'exp': saveFile('runscooter-partidas-' + dayKey() + '.json', exportJSON(), 'application/json').then(ok => ok && UI.toast('Partidas exportadas ✔')); break;
