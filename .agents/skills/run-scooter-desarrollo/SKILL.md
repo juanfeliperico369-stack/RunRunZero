@@ -6,7 +6,7 @@ description: Trabajar en Run Scooter (repositorio RunRunZero), el corredor sin f
 # Run Scooter · cómo trabajar
 
 ## Primero
-- Lee `docs/PLAN-VIVO.md` (lo pedido y su estado) y el relevo más reciente, `docs/RELEVO-*.md`.
+- Lee `docs/PLAN-VIVO.md` (lo pedido y su estado) y el relevo más reciente (`docs/RELEVO-2026-12-22.md` o posterior).
 - La biblia es `docs/proyecto/BIBLIA.md` y la seguridad, `SECURITY.md`.
 
 ## Reglas del autor

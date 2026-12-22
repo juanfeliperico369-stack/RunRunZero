@@ -4,16 +4,21 @@ Corredor sin fin en 3D (estilo arcade) por una ciclovía con 9 vehículos: scoot
 Estética de la revista **EMSAY** (portada teal y crema, páginas amarilla, gris, roja, marino con naranja y mostaza) y la edición neón de **Doc Element**.
 Funciona **sin internet**, en un solo `index.html`, sin librerías externas (motor WebGL propio y audio sintetizado).
 
-## Descargas (versión 2.8.0)
+## Descargas (versión 2.9.0)
 
 | Edición | Web | APK Android |
 |---|---|---|
 | **Original** (la idea del autor) | https://juanfeliperico369-stack.github.io/RunRunZero/ | https://juanfeliperico369-stack.github.io/RunRunZero/RunScooter.apk |
 | **Orbe** (pedidos con destino y mapa) | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/ | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/RunScooter-Orbe.apk |
-| **Anteriores** (2.7.0, 2.6.0 y 2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
+| **Anteriores** (2.8.0, 2.7.0, 2.6.0 y 2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
 
 Las dos ediciones son el mismo videojuego con firmas distintas, así que se instalan juntas en el teléfono. Detalles en
 `docs/proyecto/BIBLIA.md`. Derechos: `AVISO-LEGAL.md` y `docs/legal/`. Seguridad: `SECURITY.md`.
+
+## Novedades 2.9.0 «La hora de Orbe» (22‑dic‑2026)
+- **El cielo sigue la hora de tu celular:** atardecer cálido, noche con estrellas y faroles encendidos, y amanecer. Se apaga en ⚙️ Ajustes → Hora real.
+- **Llueve más en temporada de lluvias** (abril‑mayo y octubre‑noviembre).
+- **Clases de los mentores** en la 🛹 Zona libre: cada sesión empieza con 3 retos con el estilo de un mentor. La primera vez da ◉ 300 y ✦ 1.
 
 ## Novedades 2.8.0 «El reto» (20‑dic‑2026)
 - **Código de reto:** al terminar la carrera del día recibes 6 letras. Compártelas, o el enlace, y tus amigos corren ese

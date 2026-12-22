@@ -141,6 +141,18 @@ const DRILL = [
   { k: 'grindM', n: 70, t: 'Desliza {n} m en barandas' }
 ];
 
+/* (2.9) clases de mentores en la zona libre: tres retos con el estilo de cada mentor. La primera vez dan premio */
+const CLASE = {
+  kiko: [{ k: 'jumps', n: 8, t: 'Salta {n} veces: si hay muro, hay camino' }, { k: 'parkTr', n: 6, t: 'Haz {n} trucos en el parque' }, { k: 'cleanS', n: 300, abs: 1, t: 'Rueda {n} m sin caerte' }],
+  pati: [{ k: 'combo', n: 1.6, abs: 1, t: 'Lleva el estilo a ×{n}, como una conversación' }, { k: 'grindM', n: 20, t: 'Desliza {n} m en barandas' }, { k: 'tricks', n: 4, t: 'Haz {n} trucos en el aire' }],
+  correo: [{ k: 'cleanS', n: 400, abs: 1, t: 'Rueda {n} m sin caerte: la carta llega entera' }, { k: 'pads', n: 3, t: 'Pisa {n} impulsores' }, { k: 'jumps', n: 6, t: 'Salta {n} veces' }],
+  tito: [{ k: 'cleanS', n: 600, abs: 1, t: 'Aguanta {n} m sin caerte' }, { k: 'pads', n: 5, t: 'Pisa {n} impulsores' }, { k: 'jumps', n: 12, t: 'Salta {n} veces sin parar' }],
+  freno: [{ k: 'cleanS', n: 350, abs: 1, t: 'Rueda {n} m con control' }, { k: 'grindM', n: 15, t: 'Desliza {n} m sin perder el equilibrio' }, { k: 'parkTr', n: 5, t: 'Haz {n} trucos en el parque' }],
+  ollie: [{ k: 'tricks', n: 6, t: 'Haz {n} trucos de calle' }, { k: 'grindM', n: 30, t: 'Desliza {n} m en barandas' }, { k: 'combo', n: 1.9, abs: 1, t: 'Sube el estilo a ×{n}' }],
+  gus: [{ k: 'pads', n: 4, t: 'Pisa {n} impulsores y lee la vía' }, { k: 'jumps', n: 10, t: 'Salta {n} veces' }, { k: 'cleanS', n: 500, abs: 1, t: 'Rueda {n} m sin caerte' }],
+  cometa: [{ k: 'jumps', n: 15, t: 'Salta {n} veces: el cielo es el límite' }, { k: 'tricks', n: 5, t: 'Haz {n} trucos en el aire' }, { k: 'pads', n: 4, t: 'Pisa {n} impulsores' }]
+};
+
 /* Misiones (3 activas) — run:1 = dentro de una sola partida */
 const MIS = [
   { k: 'coins', t: 'Recoge {n} monedas en una partida', n: [50, 120, 250, 400, 650], run: 1 },

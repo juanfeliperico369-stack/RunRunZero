@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = n => Math.round(n).toLocaleString('es-CO');
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const VERSION = '2.8.0', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
+const VERSION = '2.9.0', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
 const MREW = [100, 200, 350, 550, 800], MXP = [150, 300, 500, 800, 1200], DAILY = [100, 150, 200, 's1', 300, 400, 's3'];
 
 const SV = {
@@ -12,7 +12,7 @@ const SV = {
     return { v: 1, coins: 0, stars: 0, xp: 0, best: 0, bestDist: 0, veh: 'foot', owned: { foot: 1 }, cos: { casco: 'h0', ropa: 'r0', pintura: 'p0', estela: 't0', mascota: 'm0', piel: 's0', pelo: 'k0' }, ownedCos: { h0: 1, r0: 1, p0: 1, t0: 1, m0: 1 }, ach: {},
       fit: 25, skill: 0, inj: 0, ment: {}, vup: {}, cnt: { footM: 0, near: 0, perf: 0, boosts: 0, civic: 0, grind: 0, duels: 0, esc: 0 }, riv: { w: 0, l: 0 },
       up: { magnet: 0, turbo: 0, x2: 0, gift: 0, en: 0, rue: 0, fre: 0, mor: 0 }, clues: 0, readClues: 0, mis: [], misLvl: {}, misDone: 0, daily: { last: '', streak: 0 }, ch: { day: '', best: 0, rew: '' }, word: { day: '', got: '', done: 0, doneDay: '' }, boostTip: 0, rank: 0,
-      set: { sfx: 1, music: 1, vib: 1, q: 'auto', fps: 0, lh: 0, mus: 'mix' }, orbe: { zv: {}, ped: 0, imp: 0 }, ghost: { day: '', d: 0, p: '' }, reto: { day: '', d: 0, ed: 0 }, tut: 1, runs: [], tot: { runs: 0, dist: 0, coins: 0, time: 0, deliv: 0 }, created: Date.now() };
+      set: { sfx: 1, music: 1, vib: 1, q: 'auto', fps: 0, lh: 0, mus: 'mix', hora: 1 }, orbe: { zv: {}, ped: 0, imp: 0 }, ghost: { day: '', d: 0, p: '' }, reto: { day: '', d: 0, ed: 0 }, clases: {}, tut: 1, runs: [], tot: { runs: 0, dist: 0, coins: 0, time: 0, deliv: 0 }, created: Date.now() };
   },
   merge(a, b) {
     if (!b || typeof b !== 'object' || Array.isArray(b)) return a;
@@ -210,7 +210,7 @@ const UI = {
   settings() {
     const S = SV.S, t = (k, on, lab, sub) => `<div class="opt"><span>${lab}${sub ? '<small>' + sub + '</small>' : ''}</span><button class="tg${on ? ' on' : ''}" data-act="set" data-arg="${k}">${on ? 'SÍ' : 'NO'}</button></div>`;
     const q = ['auto', 'alta', 'baja'].map(x => `<button class="${S.set.q === x ? 'on' : ''}" data-act="qual" data-arg="${x}">${x}</button>`).join('');
-    $('setBody').innerHTML = t('sfx', S.set.sfx, 'Efectos de sonido') + t('music', S.set.music, 'Música') + t('vib', S.set.vib, 'Vibración', 'En celulares compatibles') + t('fps', S.set.fps, 'Mostrar FPS') + t('lh', S.set.lh, 'Modo zurdo', 'Botón ⚡ IMPULSO a la izquierda') +
+    $('setBody').innerHTML = t('sfx', S.set.sfx, 'Efectos de sonido') + t('music', S.set.music, 'Música') + t('vib', S.set.vib, 'Vibración', 'En celulares compatibles') + t('fps', S.set.fps, 'Mostrar FPS') + t('lh', S.set.lh, 'Modo zurdo', 'Botón ⚡ IMPULSO a la izquierda') + t('hora', S.set.hora, 'Hora real', 'El cielo de Orbe sigue la hora de tu celular: atardecer y noche') +
       `<div class="opt"><span>Calidad gráfica<small>Auto ajusta según tu celular</small></span><div class="seg">${q}</div></div>
       <div class="opt"><span>Banda sonora<small>Rock, electrónica o mezcla según la edición</small></span><div class="seg">${[['mix', 'Mezcla'], ['rock', 'Rock'], ['electro', 'Electro']].map(x => `<button class="${S.set.mus === x[0] ? 'on' : ''}" data-act="mus" data-arg="${x[0]}">${x[1]}</button>`).join('')}</div></div>
       <div class="opt"><span>Controles<small>Desliza ← → ↑ ↓ · Botones: ⚡ impulso, ■ freno, ✉ entregas · Teclado: flechas/WASD, espacio salta, F o Shift impulso, X freno, Q y E entregan, P pausa</small></span></div>
@@ -234,8 +234,8 @@ const UI = {
       if (CN) { const nm = b => b.n === 1 ? 'callejón · 1 carril' : 'calle · 2 carriles';
         const pk = b => g.ped && b.z === g.dest ? '📦 ' : '';
         el.innerHTML = `<div class="cb l${sel === 'l' ? ' on' : ''}"><b>${pk(CN.L)}${esc(zShort(ZONES[CN.L.z]))}</b><small>${nm(CN.L)}</small></div><div class="cb s${sel === 's' ? ' on' : ''}"><b>SIGUE</b><small>${esc(zShort(ZONES[CN.z]))}</small></div><div class="cb r${sel === 'r' ? ' on' : ''}"><b>${pk(CN.R)}${esc(zShort(ZONES[CN.R.z]))}</b><small>${nm(CN.R)}</small></div>`; } }
-    if (g.free) { const dk = g.drI + ':' + Math.floor(g.drCur * 10); if (dk !== H.dk) { H.dk = dk; const D = DRILL[g.drI % DRILL.length], el = $('hDrill'); el.hidden = false; el.style.setProperty('--p', (g.drP * 100).toFixed(0) + '%');
-      el.innerHTML = `🎯 RETO ${g.drI + 1} · ${esc(drillTxt(D, g.drNeed))} <small>${D.k === 'combo' ? '×' + g.combo.toFixed(1) : fmtN(Math.min(g.drCur, g.drNeed))}/${D.k === 'combo' ? g.drNeed.toFixed(1) : fmtN(g.drNeed)}</small>`; } }
+    if (g.free) { const dk = g.drI + ':' + Math.floor(g.drCur * 10); if (dk !== H.dk) { H.dk = dk; const A = drillAt(g, g.drI), D = A.D, el = $('hDrill'); el.hidden = false; el.style.setProperty('--p', (g.drP * 100).toFixed(0) + '%');
+      el.innerHTML = `${A.cl ? '🎓 ' + esc(MENT.find(m => m.id === g.clase).name.toUpperCase()) + ' ' + (g.drI + 1) + '/' + CLASE[g.clase].length : '🎯 RETO ' + (g.drI + 1)} · ${esc(drillTxt(D, g.drNeed))} <small>${D.k === 'combo' ? '×' + g.combo.toFixed(1) : fmtN(Math.min(g.drCur, g.drNeed))}/${D.k === 'combo' ? g.drNeed.toFixed(1) : fmtN(g.drNeed)}</small>`; } }
     if (d !== H.d) { H.d = d; $('hDist').textContent = fmt(d) + ' M · ED. ' + (g.edition + 1); }
     const b = Math.round(P.boost * 40); if (b !== H.b) { H.b = b; $('bbF').style.setProperty('--o', (113 * (1 - b / 40)).toFixed(1)); }
     const sl = Math.round(P.sl * 100); if (sl !== H.sl) { H.sl = sl; const el = $('hSlope'); el.hidden = Math.abs(sl) < 3; el.className = 'slope ' + (sl > 0 ? 'up' : 'dn'); el.textContent = (sl > 0 ? '▲ SUBIDA ' : '▼ BAJADA ') + Math.abs(sl) + ' %'; }
