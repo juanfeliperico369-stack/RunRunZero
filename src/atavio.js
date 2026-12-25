@@ -61,5 +61,5 @@
     else { this.trailT = 0.03; const z = Math.floor(g.t * 30) % 2 ? 0.28 : -0.28; add({ x: P.x + z, y: P.y + 0.35 + Math.random() * 0.4, life: 0.3, max: 0.3, col: hex(Math.random() < 0.3 ? '#ffffff' : '#ffe600'), sz: 0.1, sx: 4, sz2: 1 }); }
   };
   /* la tinta que se ve ahora: la que el jugador eligió o la de su temporada */
-  RN.setTinta = function (id, still) { const c = COSI[id]; R.ink = c && c.k ? { k: c.k, a: hex(c.a), b: hex(c.b), inv: c.inv, still } : null; this.inkId = c && c.k ? id : ''; };
+  RN.setTinta = function (id, still) { const c = COSI[id]; R.ink = c && c.k ? { k: c.k, a: hex(c.a), b: hex(c.b), inv: c.inv, pix: c.pix || 0, still } : null; this.inkId = c && c.k ? id : ''; };
 }

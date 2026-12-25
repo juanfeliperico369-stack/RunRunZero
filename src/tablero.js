@@ -30,7 +30,7 @@ function nivTick(g, fin) {
 function nivHud(g) {
   const el = $('hNiv'), L = g.niv; if (!L) { if (!el.hidden) el.hidden = true; return; }
   const V = g.nivV || g.nivP, k = L.n + '|' + V.join() + '|' + (g.guia && !g.guia.fin ? Math.round((g.guia.s - g.p.s) / 2) : ''); if (k === g._nk) return; g._nk = k; el.hidden = false;
-  el.innerHTML = L.p.map((p, i) => { const ok = V[i] >= p.n, c = p.k === 'guia' ? (ok ? '' : g.guia ? (g.guia.s > g.p.s ? '+' : '−') + Math.abs(Math.round(g.guia.s - g.p.s)) + ' m' : '') : fmt(V[i]) + '/' + fmt(p.n); return `<div class="${ok ? 'ok' : ''}" style="--p:${Math.round(V[i] / p.n * 100)}%"><i>${ok ? '✔' : MICO[p.k]}</i><span>${ok ? '' : c}</span></div>`; }).join('');
+  el.innerHTML = L.p.map((p, i) => { const ok = V[i] >= p.n, c = p.k === 'guia' ? (ok ? '' : g.guia ? (g.guia.s > g.p.s ? '+' : '−') + Math.abs(Math.round(g.guia.s - g.p.s)) + ' m' : '') : fmt(V[i]) + '/' + fmt(p.n); return `<div class="${ok ? 'ok' : ''}" style="--p:${Math.round(V[i] / p.n * 100)}%"><i data-nt>${ok ? '✔' : ICO.deReto(p.k)}</i><span>${ok ? '' : c}</span></div>`; }).join('');
 }
 function nivGana(g) {
   const S = SV.S, C = S.camp, L = g.niv, n = L.n, prim = !nivHecho(n); g.win = 1; C.p0 = C.p1 = C.p2 = 0; C.pn = 0; C.hist['n' + n] = 1; if (n >= C.n) C.n = n + 1;
@@ -45,7 +45,7 @@ function nivGana(g) {
 }
 const swatch = c => c.cat === 'ropa' ? `linear-gradient(90deg,${c.a} 50%,${c.b} 50%)` : c.cat === 'tinta' && c.k ? `radial-gradient(circle,${c.a} 34%,transparent 36%) 0 0/9px 9px,linear-gradient(90deg,${c.b} 60%,${c.c} 60%)` : c.c || '#111';
 const CATN = { piel: 'Piel', pelo: 'Peinado', casco: 'Casco', cara: 'Cara', ropa: 'Ropa', espalda: 'Espalda', pintura: 'Pintura', estela: 'Estela', mascota: 'Mascota', tinta: 'Tinta', camara: 'Cámara' };
-const premio = (r, own) => { const c = r.c && COSI[r.c]; return `<div class="prem${own ? ' ya' : ''}"><span class="sw" style="background:${c ? swatch(c) : 'var(--amb)'}">${c ? '' : '🛴'}</span><small>${c ? CATN[c.cat] : 'Vehículo'}</small><b>${esc(rewTxt(r))}</b>${own ? '<em>Ya lo tenías · ◉ 200</em>' : ''}</div>`; };
+const premio = (r, own) => { const c = r.c && COSI[r.c]; return `<div class="prem${own ? ' ya' : ''}">${!c ? (r.v ? MINI.vista('v', r.v, 'pm') : `<span class="sw" style="background:var(--amb)">🛴</span>`) : c.k ? MINI.vista('t', c.id, 'pm') : MINI.con(c) && (c.c || c.a) ? MINI.vista('c', c.id, 'pm') : `<span class="sw" style="background:${swatch(c)}"></span>`}<small>${c ? CATN[c.cat] : 'Vehículo'}</small><b>${esc(rewTxt(r))}</b>${own ? '<em>Ya lo tenías · ◉ 200</em>' : ''}</div>`; };
 
 UI.nivel = function (L, dados, prim) {
   const T = TEMP[L.s], g0 = guiaDe(T.guia), sig = L.n < 100 ? NIV[L.n + 1] : null;
@@ -61,7 +61,7 @@ UI.pre = function (n) {
   const S = SV.S, L = NIV[n], T = TEMP[L.s], g0 = guiaDe(T.guia), C = S.camp, q = L.giro; nivSet(n); this.nsel = n; const E = q.ev && EVT.find(e => e.id === q.ev);
   const gi = ['ll', 'no', 'ni'].filter(k => q[k]).map(k => `<span class="chip">${GIROT[k]}</span>`).join('') + (E ? `<span class="chip"><b>${esc(E.name)}</b></span>` : '') + (q.pr ? `<span class="chip">⇄ <b>${esc(VEHI[q.pr].name)}</b></span>` : '');
   $('preN').textContent = 'Nº ' + n; $('preBody').innerHTML = `<p class="pag"><span>${esc(T.t)}</span></p><h2 class="mega tit">${esc(L.t)}</h2>${L.boss ? `<div class="dicho"><div class="av">${avatar(g0)}</div><p class="globo der">${esc(T.reta)}</p></div>` : ''}${gi ? `<div class="row giro">${gi}</div>` : ''}
-    <ul class="probs">${L.p.map((p, i) => { const v = Math.min(p.n, C['p' + i] || 0), ok = v >= p.n; return `<li class="${ok ? 'ok' : ''}"><i>${ok ? '✔' : MICO[p.k]}</i><span>${esc(probTxt(p))}</span>${v && !ok ? `<b>${fmt(v)}</b>` : ''}</li>`; }).join('')}</ul>
+    <ul class="probs">${L.p.map((p, i) => { const v = Math.min(p.n, C['p' + i] || 0), ok = v >= p.n; return `<li class="${ok ? 'ok' : ''}"><i data-nt>${ok ? '✔' : ICO.deReto(p.k)}</i><span>${esc(probTxt(p))}</span>${v && !ok ? `<b>${fmt(v)}</b>` : ''}</li>`; }).join('')}</ul>
     ${nivHecho(n) ? '' : `<div class="prems ch">${REW[n].map(r => premio(r, false)).join('')}</div>`}
     <div class="cbtns" style="margin:8px auto 0"><button class="btn pri big" data-act="nivGo" data-arg="${n}">▶ ¡A rodar!</button><div class="cgrid"><button class="btn gh" data-act="preNo">Volver</button><button class="btn" data-act="preGar">Garaje</button></div></div>`;
   AU.hist = NIV[n].s; UI.ov('oPre', 1);
@@ -81,7 +81,7 @@ UI.tablero = function () {
   $('nvWallet').innerHTML = this.wallet(); $('nvPto').innerHTML = C.fin ? '<b>1</b><small>Número Uno de Orbe</small>' : `<b>${Math.min(101, 102 - C.n)}</b><small>Tu puesto en el Tablero</small>`;
   $('nvTabs').innerHTML = TEMP.map((t, i) => `<button class="${i === s ? 'on' : ''}${nivOk(i * 10 + 1) ? '' : ' cer'}" style="--c:${t.col[1]}" data-act="ntab" data-arg="${i}" aria-label="${esc(t.t)}">${i + 1}</button>`).join('');
   const g0 = guiaDe(T.guia); let h = `<div class="tcab" style="--c0:${T.col[0]};--c1:${T.col[1]};--c2:${T.col[2]}"><div class="av">${ab ? avatar(g0) : '<span>?</span>'}</div><div><h2 class="mega">${ab ? esc(T.t) : '? ? ?'}</h2><p>${ab ? esc(g0.name) : 'Gana la temporada anterior'}</p></div>${C.vis['s' + s] ? `<button class="btn" data-act="verComic" data-arg="${s}" aria-label="Historieta">💬</button>` : ''}</div><div class="nmap" style="--c0:${T.col[0]};--c1:${T.col[1]};--c2:${T.col[2]}">`;
-  for (let n = s * 10 + 1; n <= s * 10 + 10; n++) { const L = NIV[n], ok = nivOk(n), he = nivHecho(n); h += `<button class="nv${he ? ' he' : ''}${ok ? '' : ' cer'}${n === C.n ? ' hoy' : ''}${L.boss ? ' jefe' : ''}" data-act="nivAbre" data-arg="${n}"><i>${n}</i><b>${ok ? esc(L.t) : '? ? ?'}</b><small>${he ? '✔' : L.p.map(p => MICO[p.k]).join(' ')}</small></button>`; }
+  for (let n = s * 10 + 1; n <= s * 10 + 10; n++) { const L = NIV[n], ok = nivOk(n), he = nivHecho(n); h += `<button class="nv${he ? ' he' : ''}${ok ? '' : ' cer'}${n === C.n ? ' hoy' : ''}${L.boss ? ' jefe' : ''}" data-act="nivAbre" data-arg="${n}"><i>${n}</i><b>${ok ? esc(L.t) : '? ? ?'}</b><small>${he ? '✔' : L.p.map(p => ICO.deReto(p.k)).join('')}</small></button>`; }
   $('nvGrid').innerHTML = h + '</div>' + (C.fin ? '<button class="btn red" data-act="verFinal" style="width:100%;margin-top:14px">💬 El final</button>' : '');
 };
 UI.nivCard = function () {
@@ -93,5 +93,5 @@ const ACENTO = { x2: '#ff8a5c', x3: '#39c8ff', x4: '#d8a93a', x5: '#ff5a4d', x6:
 function ponTinta(g) {
   const S = SV.S, id = S.cos.tinta || 'x0', mt = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; let t = id;
   if (id === 'x0') { if (g && g.niv) t = TEMP[g.niv.s].tinta; else if (g && !g.demo) { const L = COS.tinta.filter(c => c.k && (c.id === 'x1' || tieneC(c.id))); t = L[g.edition % L.length].id; } else t = TEMP[NIV[nivMax()].s].tinta; }
-  if (UI.tp) t = UI.tp; if (!S.set.comic) t = 'x0'; if (t === ponTinta.u) return; ponTinta.u = t; RN.setTinta(t, mt); document.body.dataset.tinta = t; document.body.style.setProperty('--tc', ACENTO[t] || '#ffc23a');
+  if (UI.tp) t = UI.tp; if (!S.set.comic) t = 'x0'; if (t === ponTinta.u) return; ponTinta.u = t; RN.setTinta(t, mt); const px = !!(COSI[t] && COSI[t].pix); if (px !== PIXEL()) { document.body.classList.toggle('pix', px); for (const e of document.querySelectorAll('#ui .et')) if (e._eo !== undefined) e.innerHTML = ICO.html(tr(e._eo)); if (!g || g.demo) setTimeout(() => { const cu = UI.cur; if ($(cu) && cu !== 'sCover') { const y = $(cu).scrollTop; UI.show(cu); $(cu).scrollTop = y; } }, 0); } document.body.dataset.tinta = t; document.body.style.setProperty('--tc', ACENTO[t] || '#ffc23a');
 }

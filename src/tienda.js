@@ -54,7 +54,7 @@ const AVISO = {
   },
   casa(n, cb) {
     const a = AVISOS[(n * 5 + 3) % AVISOS.length]; this.cb = cb; let t = 3; const S = SV.S;
-    $('avBody').innerHTML = `<div class="aviso" style="--a:${a[3]};--b:${a[4]}"><small>Aviso</small><div class="em">${a[5]}</div><h3>${esc(a[0])}</h3><p class="g">${esc(a[1])}</p><p>${esc(a[2])}</p></div><p class="avp">${CANAL === 'movil' ? 'Sin avisos y todo abierto:' : 'Run Scooter es gratis. Si te gusta, apóyalo:'} <button class="lk" data-act="avTienda">${CANAL === 'movil' ? esc(TIENDA.precios[NEG.productos.todo] || NEG.precioTodo) : 'Quiosco'}</button></p><button class="btn pri big" id="avOk" data-act="avOk" disabled style="width:100%">3</button>`;
+    $('avBody').innerHTML = `<div class="aviso" style="--a:${a[3]};--b:${a[4]}"><small>Aviso</small><div class="em">${ICO.svg(ICO.E[a[5]] || 'freno')}</div><h3>${esc(a[0])}</h3><p class="g">${esc(a[1])}</p><p>${esc(a[2])}</p></div><p class="avp">${CANAL === 'movil' ? 'Sin avisos y todo abierto:' : 'Run Scooter es gratis. Si te gusta, apóyalo:'} <button class="lk" data-act="avTienda">${CANAL === 'movil' ? esc(TIENDA.precios[NEG.productos.todo] || NEG.precioTodo) : 'Quiosco'}</button></p><button class="btn pri big" id="avOk" data-act="avOk" disabled style="width:100%">3</button>`;
     UI.ov('oAviso', 1); const b = $('avOk'); clearInterval(this.iv); this.iv = setInterval(() => { t--; if (t > 0) b.textContent = t; else { clearInterval(this.iv); b.disabled = false; b.textContent = 'Seguir ▶'; } }, 1000); void S;
   },
   cerrar() { clearInterval(this.iv); UI.ov('oAviso', 0); const f = this.cb; this.cb = null; if (f) f(); }

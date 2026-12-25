@@ -10,7 +10,7 @@ function applyQuality() {
   const q = SV.S.set.q, d = window.devicePixelRatio || 1;
   const sc = q === 'alta' ? 1 : q === 'baja' ? Math.min(1, 1 / d) * 0.8 : Math.min(1, (SV.S.set.qAuto === 'low' ? 1.0 : 1.5) / d);
   RN.quality = q === 'baja' || (q === 'auto' && SV.S.set.qAuto === 'low') ? 0.6 : 1;
-  R.lodZ = q === 'baja' || (q === 'auto' && SV.S.set.qAuto === 'low') ? -20 : q === 'alta' ? -80 : -48;
+  R.lodZ = q === 'baja' || (q === 'auto' && SV.S.set.qAuto === 'low') ? -15 : q === 'alta' ? -80 : -46; R.lkMax = R.lodZ > -20 ? 1.2 : R.lodZ > -60 ? 2.2 : 9;
   R.resize(sc);
 }
 function newDemo() { DEMO = newGame({ seed: (Math.random() * 1e9) | 0, veh: SV.S.veh, ai: true, demo: true, cluesLeft: 0 }); }

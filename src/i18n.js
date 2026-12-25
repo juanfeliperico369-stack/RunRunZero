@@ -38,14 +38,15 @@ const T = s => tr(s);
 /* observador: guarda el original en cada nodo para poder cambiar de idioma sin recargar */
 const TRATR = ['aria-label', 'placeholder', 'title'];
 function trNodo(n) {
-  if (n.nodeType === 3) { if (n._t !== n.data) n._o = n.data; const v = tr(n._o); if (v !== n.data) { n._t = v; n.data = v; } else n._t = v; return; }
+  if (n.nodeType === 3) { if (n._t !== n.data) n._o = n.data; const v = tr(n._o); if (v !== n.data) { n._t = v; n.data = v; } else n._t = v; if (ICO.tiene(n.data)) ICO.parte(n, n._o); return; }
+  if (n._eo !== undefined) { const h = ICO.html(tr(n._eo)); if (n.innerHTML !== h) n.innerHTML = h; return; }
   if (n.nodeType !== 1 || n.dataset.nt != null) return; for (const a of TRATR) if (n.hasAttribute(a)) { const o = n._a || (n._a = {}); if (o[a] === undefined || (o['$' + a] !== n.getAttribute(a))) o[a] = n.getAttribute(a); const v = tr(o[a]); o['$' + a] = v; if (v !== n.getAttribute(a)) n.setAttribute(a, v); }
-  for (let c = n.firstChild; c; c = c.nextSibling) trNodo(c);
+  for (let c = n.firstChild, q; c; c = q) { q = c.nextSibling; trNodo(c); }
 }
-const OBS = typeof MutationObserver === 'function' ? new MutationObserver(l => { for (const m of l) { if (m.type === 'characterData') trNodo(m.target); else for (const n of m.addedNodes) if (n.isConnected) trNodo(n); } }) : null;
+const OBS = typeof MutationObserver === 'function' ? new MutationObserver(l => { for (const m of l) { if (m.type === 'characterData') trNodo(m.target); else for (const n of m.addedNodes) if (n.isConnected) { trNodo(n); if (n.nodeType === 1 && n.dataset && !n.ownerSVGElement) MINI.llena(n.parentNode); } } }) : null;
 function idioma(l, sinGuardar) {
   if (!LENG[l]) l = 'es'; LG = l; trCarga(l); document.documentElement.lang = LENG[l][1]; const u = $('ui'); if (OBS) OBS.disconnect();
-  trNodo(u); if (OBS && l !== 'es') OBS.observe(u, { subtree: true, childList: true, characterData: true });
+  trNodo(u); if (OBS) OBS.observe(u, { subtree: true, childList: true, characterData: true });
   if (!sinGuardar) { SV.S.set.lang = l; SV.save(); UI.show(UI.cur); if (boot.atlas) boot.atlas(); }
 }
 function idiomaIni() { const S = SV.S; let l = S.set.lang; if (!LENG[l]) { l = 'es'; for (const x of navigator.languages || [navigator.language || 'es']) { const q = String(x).slice(0, 2).toLowerCase(); if (LENG[q]) { l = q; break; } } } idioma(l, true); }

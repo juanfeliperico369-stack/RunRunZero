@@ -143,12 +143,20 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-varying vec2 vU;uniform sampler2D uC,uD;uniform vec2 uR;uniform vec4 uA,uB,uG;uniform vec3 uI,uPa;uniform float uT,uInv,uPx;
+varying vec2 vU;uniform sampler2D uC,uD;uniform vec2 uR;uniform vec4 uA,uB,uG;uniform vec3 uI,uPa;uniform float uT,uInv,uPx;uniform vec2 uPix;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h1(i),h1(i+vec2(1.0,0.0)),f.x),mix(h1(i+vec2(0.0,1.0)),h1(i+vec2(1.0,1.0)),f.x),f.y);}
 float iz(vec2 u){return (400.1-(texture2D(uD,u).r*2.0-1.0)*399.9)/80.0;}
 float lu(vec3 c){return dot(c,vec3(0.299,0.587,0.114));}
-void main(){vec2 fc=gl_FragCoord.xy,px=1.0/uR;float s=floor(uT*7.0)*3.7;
+float b2(vec2 a){a=floor(a);return fract(a.x*0.5+a.y*a.y*0.75);}
+/* pixel art: bloques, paleta corta, tramado de Bayer 4x4 y contorno de un pixel donde algo cercano tapa lo de atrás */
+vec3 pixel(vec2 fc){float b=uPix.y;vec2 g=floor(fc/b),u=(g+0.5)*b/uR,h=b*0.25/uR,o=b/uR;
+vec3 c=(texture2D(uC,u+h).rgb+texture2D(uC,u-h).rgb+texture2D(uC,u+vec2(h.x,-h.y)).rgb+texture2D(uC,u+vec2(-h.x,h.y)).rgb)*0.25;
+float i0=iz(u),m=max(max(iz(u-vec2(o.x,0.0)),iz(u+vec2(o.x,0.0))),max(iz(u-vec2(0.0,o.y)),iz(u+vec2(0.0,o.y))));
+float e=step(0.16,(m-i0)/m)*step(0.03,m),d=b2(g*0.5)*0.25+b2(g)-0.46875,l=lu(c);
+if(uPix.x>1.5){l=clamp(l+0.34*(c.r-c.b),0.0,1.0);float n=clamp(floor(pow(l,0.85)*4.0+d*0.5),0.0,3.0)/3.0;return mix(mix(uI,uPa,n),uI,e);}
+c=clamp(mix(vec3(l),c,uB.y),0.0,1.0);c=floor(c*uB.x+0.5+d*0.4)/uB.x;return mix(c,uI,e*0.9);}
+void main(){vec2 fc=gl_FragCoord.xy,px=1.0/uR;if(uPix.x>0.5){gl_FragColor=vec4(pixel(fc),1.0);return;}float s=floor(uT*7.0)*3.7;
 vec2 w=(vec2(no(fc/(uPx*17.0)+s),no(fc.yx/(uPx*19.0)-s))-0.5)*uG.x*uPx;vec2 u=vU+w*px*0.5;
 vec3 c=texture2D(uC,vU).rgb;if(uG.z>0.0){vec2 m=vec2(uG.z*uPx,uG.z*uPx*0.6)*px;c.r=texture2D(uC,vU+m).r;c.b=texture2D(uC,vU-m).b;}
 vec2 t=px*uA.y*uPx;float i0=iz(u),il=iz(u-vec2(t.x,0.0)),ir=iz(u+vec2(t.x,0.0)),iu=iz(u+vec2(0.0,t.y)),id=iz(u-vec2(0.0,t.y));
@@ -206,7 +214,7 @@ const R = {
     const gl = this.gl, F = this.fb; if (F && F.w === this.w && F.h === this.h) return true;
     if (F) { gl.deleteTexture(F.c); gl.deleteTexture(F.d); gl.deleteFramebuffer(F.f); this.fb = null; }
     try {
-      if (!this.pprog) { this.pprog = this._prog(SVS, PFS); const PU = this.PU = {}; for (const k of ['uC', 'uD', 'uR', 'uA', 'uB', 'uG', 'uI', 'uPa', 'uT', 'uInv', 'uPx']) PU[k] = gl.getUniformLocation(this.pprog, k); this.pA = gl.getAttribLocation(this.pprog, 'aP'); }
+      if (!this.pprog) { this.pprog = this._prog(SVS, PFS); const PU = this.PU = {}; for (const k of ['uC', 'uD', 'uR', 'uA', 'uB', 'uG', 'uI', 'uPa', 'uT', 'uInv', 'uPx', 'uPix']) PU[k] = gl.getUniformLocation(this.pprog, k); this.pA = gl.getAttribLocation(this.pprog, 'aP'); }
       const mk = (f, i, t, fl) => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, i, this.w, this.h, 0, f, t, null); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, fl], [gl.TEXTURE_MAG_FILTER, fl], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b); return x; };
       const c = mk(gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, gl.LINEAR), d = mk(gl.DEPTH_COMPONENT, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, gl.NEAREST), f = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, c, 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, d, 0);
@@ -221,7 +229,7 @@ const R = {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.w, this.h); gl.useProgram(this.pprog); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(false);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.fb.d); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.fb.c); gl.uniform1i(U.uC, 0); gl.uniform1i(U.uD, 1);
     gl.uniform2f(U.uR, this.w, this.h); gl.uniform4f(U.uA, k[0], k[1], k[2], k[3]); gl.uniform4f(U.uB, k[4], k[5], k[6], k[7]); gl.uniform4f(U.uG, k[8], k[9], k[10], k[11]);
-    gl.uniform3fv(U.uI, I.a); gl.uniform3fv(U.uPa, I.b); gl.uniform1f(U.uT, I.still ? 0 : time % 60); gl.uniform1f(U.uInv, I.inv ? 1 : 0); gl.uniform1f(U.uPx, Math.max(0.6, this.dpr));
+    gl.uniform3fv(U.uI, I.a); gl.uniform3fv(U.uPa, I.b); gl.uniform1f(U.uT, I.still ? 0 : time % 60); gl.uniform1f(U.uInv, I.inv ? 1 : 0); gl.uniform1f(U.uPx, Math.max(0.6, this.dpr)); gl.uniform2f(U.uPix, I.pix || 0, Math.max(2, Math.round(Math.min(this.w, this.h) / 200)));
     for (let i = 1; i < 4; i++) if (this.A[i] >= 0) gl.disableVertexAttribArray(this.A[i]);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.sbuf); gl.enableVertexAttribArray(this.pA); gl.vertexAttribPointer(this.pA, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex); this.last = null;
@@ -233,7 +241,15 @@ const R = {
   },
   _up(m) { const gl = this.gl; m.b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.b); gl.bufferData(gl.ARRAY_BUFFER, m.data, gl.STATIC_DRAW); },
   mesh(mb) { const m = { data: new Float32Array(mb.d), n: mb.d.length / 12, b: null }; this._up(m); this.meshes.push(m); if (mb.lo) { m.lo = this.mesh(mb.lo); m.lk = mb.lk || 1; } return m; },
-  free(m) { if (!m) return; if (m.lo) this.free(m.lo); const i = this.meshes.indexOf(m); if (i >= 0) this.meshes.splice(i, 1); this.gl.deleteBuffer(m.b); },
+  /* (3.0) versión lejana: junta los vértices que caen en la misma celda y suelta los triángulos que desaparecen (no abre huecos) */
+  lejos(m) {
+    const d = m.data, N = 12, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (let i = 0; i < d.length; i += N) for (let k = 0; k < 3; k++) { const v = d[i + k]; if (v < a[k]) a[k] = v; if (v > b[k]) b[k] = v; }
+    const c = Math.min(0.26, Math.max(0.045, Math.max(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 55)), K = new Map(), id = new Int32Array(d.length / N), P = [];
+    for (let i = 0, j = 0; i < d.length; i += N, j++) { const k = Math.round((d[i] - a[0]) / c) * 4194304 + Math.round((d[i + 1] - a[1]) / c) * 2048 + Math.round((d[i + 2] - a[2]) / c); let q = K.get(k); if (q === undefined) { q = P.length; K.set(k, q); P.push([0, 0, 0, 0]); } const o = P[q]; o[0] += d[i]; o[1] += d[i + 1]; o[2] += d[i + 2]; o[3]++; id[j] = q; }
+    const o = []; for (let t = 0; t < id.length; t += 3) { if (id[t] === id[t + 1] || id[t + 1] === id[t + 2] || id[t] === id[t + 2]) continue; for (let j = t; j < t + 3; j++) { const q = P[id[j]], i = j * N; o.push(q[0] / q[3], q[1] / q[3], q[2] / q[3]); for (let k = 3; k < N; k++) o.push(d[i + k]); } }
+    return o.length && o.length < d.length * 0.8 ? this.mesh({ d: o }) : m;
+  },
+  free(m) { if (!m) return; if (m.lo) this.free(m.lo); if (m.lq && m.lq !== m) this.free(m.lq); const i = this.meshes.indexOf(m); if (i >= 0) this.meshes.splice(i, 1); this.gl.deleteBuffer(m.b); },
   resize(scale) {
     const d = Math.min(window.devicePixelRatio || 1, 2) * scale; this.dpr = d;
     const w = Math.max(1, Math.round(this.cv.clientWidth * d)), h = Math.max(1, Math.round(this.cv.clientHeight * d));
@@ -280,9 +296,9 @@ const R = {
     const gl = this.gl, U = this.U; gl.uniform1f(U.uPal, on ? 1 : 0); this._pal = on;
     if (k) { gl.uniform3fv(U.uK0, k[0]); gl.uniform3fv(U.uK1, k[1]); gl.uniform3fv(U.uK2, k[2]); gl.uniform3fv(U.uK3, k[3]); gl.uniform3fv(U.uK4, k[4]); }
   },
-  lodZ: -55, tris: 0, _ff: false,   /* (3.0) más allá de esta distancia se dibuja la versión simple del modelo */
+  lodZ: -55, lkMax: 9, tris: 0, _ff: false,   /* (3.0) más allá de esta distancia se dibuja la versión simple del modelo */
   draw(m, M, tint = ONE, tintE = ONE, emit = -1) {
-    const gl = this.gl, U = this.U; if (m.lo && M[14] < this.lodZ * m.lk) m = m.lo;
+    const gl = this.gl, U = this.U; if (m.lo && M[14] < this.lodZ * Math.min(m.lk, this.lkMax)) m = m.lo; if (m.n > 700 && M[14] < this.lodZ * 2.3) m = m.lq || (m.lq = this.lejos(m));
     const ff = M[0] * (M[5] * M[10] - M[6] * M[9]) - M[4] * (M[1] * M[10] - M[2] * M[9]) + M[8] * (M[1] * M[6] - M[2] * M[5]) < 0; if (ff !== this._ff) { gl.frontFace(ff ? gl.CW : gl.CCW); this._ff = ff; }   /* los modelos en espejo también reciben bien la luz */
     if (this.last !== m) {
       gl.bindBuffer(gl.ARRAY_BUFFER, m.b);

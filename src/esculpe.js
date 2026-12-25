@@ -448,7 +448,7 @@ const ESC = (() => {
   nuevo('railseg', m => { const c = hex('#cfd4db'); m.loft([[0, 0.55, 2, 0.042], [0, 0.55, -2, 0.042]], 10, c, { e: 0.15 }); m.linea([0, 0.3, 2], [0, 0.3, -2], 0.022, GR, 7); for (const z of [-1.5, -0.5, 0.5, 1.5]) { m.loft([[0, 0, z, 0.09, 0.09, 0.7], [0, 0.03, z, 0.085, 0.085, 0.8], [0, 0.04, z, 0.032], [0, 0.52, z, 0.03]], 9, GR); } for (const s of [-1, 1]) for (let i = 0; i < 3; i++) m.rbox(s * 0.0, 0.592, -1.3 + i * 1.3, 0.05, 0.006, 0.4, hex('#ff5a2a'), 0.6, 0.002); });
 
   /* de qué tan lejos se ve el detalle: los edificios aguantan más, las fichas menos */
-  const LK = { bld: 1.55, house: 1.25, mount: 9, hill: 9, road: 9, coin: 0.34, halo: 0.6, npcLeg: 0.6, npcRun: 0.7, person: 0.75, sitter: 0.6, coffee: 0.6, billFrame: 1.3, gateFrame: 1.6 };
+  const LK = { bld: 1.55, house: 1.25, mount: 3.4, hill: 2.4, road: 9, coin: 0.34, flowers: 0.45, tree: 0.85, halo: 0.6, npcLeg: 0.6, npcRun: 0.7, person: 0.75, sitter: 0.6, coffee: 0.6, billFrame: 1.3, gateFrame: 1.6 };
   for (const k in LK) { const f = MOD[k]; MOD[k] = function (...a) { const m = f.apply(MOD, a); m.lk = LK[k]; return m; }; }
 
   return { osc, pal, copa, mez, disco, rueda, cabeza, casco, pelo, torso, brazo, muslo, canilla, zapato, morral, busto, nuevo, suma, NEG, BLA, PIEL };

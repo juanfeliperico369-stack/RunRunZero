@@ -49,7 +49,10 @@ COS.tinta = [
   { id: 'x7', name: 'Fanzine de fotocopia', p: 4500, c: '#8a8f96', k: [1, 1.9, 0.85, 0, 3, 0.1, 0.8, 0.5, 3.2, 0.22, 0, 4], a: '#141414', b: '#efe9d8' },
   { id: 'x8', name: 'Plano de invento', p: 5000, c: '#1746a2', k: [1, 1.2, 0, 0.35, 4, 0, 0.92, 0, 1, 0.05, 0, 5], a: '#0d2f7a', b: '#eaf2ff', inv: 1 },
   { id: 'x9', name: 'Tinta Gris', p: 5500, c: '#5c6068', k: [0.95, 1.6, 0.3, 0.6, 4, 0.18, 0.55, 0.6, 3.6, 0.16, 0, 6], a: '#1c1d22', b: '#c9ccd2' },
-  { id: 'x10', name: 'Portada de oro', p: 9000, c: '#ffc23a', k: [1, 1.6, 0.4, 0.15, 6, 1.35, 0, 0, 1.8, 0.05, 1, 5], a: '#2a1505', b: '#ffe9a8' }];
+  { id: 'x10', name: 'Portada de oro', p: 9000, c: '#ffc23a', k: [1, 1.6, 0.4, 0.15, 6, 1.35, 0, 0, 1.8, 0.05, 1, 5], a: '#2a1505', b: '#ffe9a8' },
+  /* pixel art: pix = 1 a color con tramado, 2 cuatro tonos; k conserva los valores del dibujo por si se usa en otra parte */
+  { id: 'x11', name: 'Píxel de barrio', p: 4000, c: '#2dbd5a', pix: 1, k: [1, 1, 0, 0, 6, 1.28, 0, 0, 0, 0, 0, 5], a: '#15130f', b: '#fff6d8' },
+  { id: 'x12', name: 'Consola de bolsillo', p: 5500, c: '#8bac0f', pix: 2, k: [1, 1, 0, 0, 4, 0, 1, 0, 0, 0, 0, 5], a: '#12331c', b: '#d3e29a' }];
 for (const k in COS) for (const c of COS[k]) COSI[c.id] = Object.assign({ cat: k }, c);
 
 /* ---- los diez guías del Tablero (los ocho mentores y dos más) ---- */
@@ -143,6 +146,7 @@ const META = {
   dist: [250, 36, 50, 3800], coins: [30, 7, 5, 700], jumps: [8, 1.4, 1, 150], ducks: [2, 0.28, 1, 30], gifts: [1, 0.07, 1, 8], powers: [1, 0.14, 1, 15], tricks: [3, 0.6, 1, 60], score: [900, 260, 100, 27000],
   clean: [180, 15, 10, 1700], trucks: [1, 0.08, 1, 9], deliv: [4, 0.8, 1, 80], perf: [2, 0.42, 1, 42], near: [3, 0.42, 1, 45], civic: [1, 0.07, 1, 8], grind: [20, 3.2, 5, 330], duels: [1, 0.05, 1, 6], dstreak: [3, 0.09, 1, 12]
 };
+const MIC2 = { coins: 'moneda', perf: 'diana' };
 const MICO = { dist: '↦', coins: '◉', jumps: '⤒', ducks: '⤓', gifts: '🎁', powers: '∩', tricks: '✪', score: '★', clean: '♥', trucks: '🚚', deliv: '✉', perf: '✓', near: '≈', civic: '🚦', grind: '═', duels: '🏁', dstreak: '🔥', guia: '👑' };
 /* cada temporada tiene su carácter: qué tipo de problemas pone */
 const PROB = [
