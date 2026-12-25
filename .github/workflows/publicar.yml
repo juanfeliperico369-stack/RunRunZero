@@ -172,7 +172,11 @@ jobs:
           URL="https://$OWNER.github.io/$NAME/"
           for i in $(seq 1 90); do
             v=$(curl -fsSL "${URL}version.txt?t=$i" 2>/dev/null || true); [ "$v" = "$SHA" ] && echo "publicado ($i)" && exit 0
-            if [ $((i % 12)) -eq 0 ]; then echo "sin publicar aún: se pide otra construcción de Pages"; gh api -X POST "repos/$REPO/pages/builds" >/dev/null || true; fi
+            if [ $((i % 12)) -eq 0 ]; then
+              # (3.0) pedir otra con una en cola la cancela y la manda al final: solo se pide si no hay ninguna viva
+              e=$(gh api "repos/$REPO/pages/builds/latest" --jq .status 2>/dev/null || echo desconocido); echo "sin publicar aún (construcción: $e)"
+              case "$e" in queued|building) ;; *) gh api -X POST "repos/$REPO/pages/builds" >/dev/null || true;; esac
+            fi
             sleep 10
           done; echo "no publicó a tiempo"; exit 1
       - name: Verificar las dos ediciones (carga, service worker, sin conexión e instalable)
