@@ -241,7 +241,23 @@ const R = {
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
   },
-  _up(m) { const gl = this.gl; m.b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.b); gl.bufferData(gl.ARRAY_BUFFER, m.data, gl.STATIC_DRAW); },
+  _up(m) {
+    const gl = this.gl, x = this.indices(m.data); m.b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.b); gl.bufferData(gl.ARRAY_BUFFER, x ? x.v : m.data, gl.STATIC_DRAW); m.ib = null;
+    if (x) { m.ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, x.i, gl.STATIC_DRAW); }
+  },
+  /* (3.1.1) guarda una sola vez cada vértice repetido y una lista de índices: la tarjeta calcula menos y ocupa la mitad. Compara bit a bit, así que el dibujo es idéntico */
+  indices(d) {
+    const n = d.length / 12; if (!n) return null; let T = 16; while (T < n * 2) T *= 2;
+    const u = new Uint32Array(d.buffer, d.byteOffset, d.length), tab = new Int32Array(T).fill(-1), o = new Uint32Array(d.length), i = new Uint16Array(n); let q = 0;
+    for (let j = 0; j < n; j++) {
+      const a = j * 12; let h = 0; for (let k = 0; k < 12; k++) { h = Math.imul(h ^ u[a + k], 0x9e3779b1); h ^= h >>> 15; } h &= T - 1;
+      for (;; h = (h + 1) & (T - 1)) {
+        const t = tab[h]; if (t < 0) { if (q > 65534) return null; o.set(u.subarray(a, a + 12), q * 12); tab[h] = q; i[j] = q++; break; }
+        const b = t * 12; let k = 0; while (k < 12 && o[b + k] === u[a + k]) k++; if (k === 12) { i[j] = t; break; }
+      }
+    }
+    return { v: o.slice(0, q * 12), i };
+  },
   mesh(mb) { const m = { data: new Float32Array(mb.d), n: mb.d.length / 12, b: null }; this._up(m); this.meshes.push(m); if (mb.lo) { m.lo = this.mesh(mb.lo); m.lk = mb.lk || 1; } return m; },
   /* (3.0) versión lejana: junta los vértices que caen en la misma celda y suelta los triángulos que desaparecen (no abre huecos) */
   lejos(m, g = 1) {
@@ -251,7 +267,7 @@ const R = {
     const o = []; for (let t = 0; t < id.length; t += 3) { if (id[t] === id[t + 1] || id[t + 1] === id[t + 2] || id[t] === id[t + 2]) continue; for (let j = t; j < t + 3; j++) { const q = P[id[j]], i = j * N; o.push(q[0] / q[3], q[1] / q[3], q[2] / q[3]); for (let k = 3; k < N; k++) o.push(d[i + k]); } }
     return o.length && o.length < d.length * 0.8 ? this.mesh({ d: o }) : m;
   },
-  free(m) { if (!m) return; if (m.lo) this.free(m.lo); if (m.lq && m.lq !== m) this.free(m.lq); const i = this.meshes.indexOf(m); if (i >= 0) this.meshes.splice(i, 1); this.gl.deleteBuffer(m.b); },
+  free(m) { if (!m) return; if (m.lo) this.free(m.lo); if (m.lq && m.lq !== m) this.free(m.lq); const i = this.meshes.indexOf(m); if (i >= 0) this.meshes.splice(i, 1); this.gl.deleteBuffer(m.b); if (m.ib) this.gl.deleteBuffer(m.ib); if (this.last === m) this.last = null; },
   resize(scale) {
     const d = Math.min(window.devicePixelRatio || 1, 2) * scale; this.dpr = d;
     const w = Math.max(1, Math.round(this.cv.clientWidth * d)), h = Math.max(1, Math.round(this.cv.clientHeight * d));
@@ -318,13 +334,13 @@ const R = {
       if (this.A[1] >= 0) gl.vertexAttribPointer(this.A[1], 3, gl.FLOAT, false, 48, 12);
       if (this.A[2] >= 0) gl.vertexAttribPointer(this.A[2], 4, gl.FLOAT, false, 48, 24);
       if (this.A[3] >= 0) gl.vertexAttribPointer(this.A[3], 2, gl.FLOAT, false, 48, 40);
-      this.last = m;
+      if (m.ib) gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); this.last = m;
     }
     if (this._tint !== tint) { gl.uniform3fv(U.uTint, tint); this._tint = tint; }
     if (this._tintE !== tintE) { gl.uniform3fv(U.uTintE, tintE); this._tintE = tintE; }
     const e = emit < 0 ? this.emit : emit; if (e !== this._e) { gl.uniform1f(U.uEmit, e); this._e = e; }
     gl.uniformMatrix4fv(U.uM, false, M);
-    gl.drawArrays(gl.TRIANGLES, 0, m.n); this.draws++; this.tris += m.n / 3;
+    if (m.ib) gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0); else gl.drawArrays(gl.TRIANGLES, 0, m.n); this.draws++; this.tris += m.n / 3;
   },
   blend(on, alpha = 1) {
     const gl = this.gl;
