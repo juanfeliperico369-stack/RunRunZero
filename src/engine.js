@@ -198,7 +198,7 @@ const R = {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    this.last = null; this.fb = null; this.pprog = null; this.dext = gl.getExtension('WEBGL_depth_texture');   /* (3.0) pasada de tinta */
+    this._ff = false; this.last = null; this.fb = null; this.pprog = null; this.dext = gl.getExtension('WEBGL_depth_texture');   /* (3.0) pasada de tinta */
   },
   /* ink: { k: [12 números], a: tinta, b: papel, inv } o null. Se enciende desde el juego; quien no lo use (Motor City) dibuja igual que antes */
   ink: null,
@@ -216,6 +216,7 @@ const R = {
     } catch (e) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); this.dext = null; return false; }
   },
   end(time) {
+    if (this._ff) { this.gl.frontFace(this.gl.CCW); this._ff = false; }
     if (!this._on) return; const gl = this.gl, I = this.ink, k = I.k, U = this.PU; this._on = false;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.w, this.h); gl.useProgram(this.pprog); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(false);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.fb.d); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.fb.c); gl.uniform1i(U.uC, 0); gl.uniform1i(U.uD, 1);
@@ -231,8 +232,8 @@ const R = {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
   },
   _up(m) { const gl = this.gl; m.b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.b); gl.bufferData(gl.ARRAY_BUFFER, m.data, gl.STATIC_DRAW); },
-  mesh(mb) { const m = { data: new Float32Array(mb.d), n: mb.d.length / 12, b: null }; this._up(m); this.meshes.push(m); return m; },
-  free(m) { if (!m) return; const i = this.meshes.indexOf(m); if (i >= 0) this.meshes.splice(i, 1); this.gl.deleteBuffer(m.b); },
+  mesh(mb) { const m = { data: new Float32Array(mb.d), n: mb.d.length / 12, b: null }; this._up(m); this.meshes.push(m); if (mb.lo) { m.lo = this.mesh(mb.lo); m.lk = mb.lk || 1; } return m; },
+  free(m) { if (!m) return; if (m.lo) this.free(m.lo); const i = this.meshes.indexOf(m); if (i >= 0) this.meshes.splice(i, 1); this.gl.deleteBuffer(m.b); },
   resize(scale) {
     const d = Math.min(window.devicePixelRatio || 1, 2) * scale; this.dpr = d;
     const w = Math.max(1, Math.round(this.cv.clientWidth * d)), h = Math.max(1, Math.round(this.cv.clientHeight * d));
@@ -270,7 +271,7 @@ const R = {
     gl.uniform3fv(U.uTint, ONE); gl.uniform3fv(U.uTintE, ONE);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.uniform1i(U.uTex, 0);
     for (let i = 0; i < 4; i++) if (this.A[i] >= 0) gl.enableVertexAttribArray(this.A[i]);
-    this.last = null; this._tint = null; this._tintE = null; this._pal = 0; this.draws = 0;
+    this.last = null; this._tint = null; this._tintE = null; this._pal = 0; this.draws = 0; this.tris = 0;
     return true;
   },
   /* 2.5.1: el viento mece la vegetación, no las montañas ni las colinas (antes la montaña de 30 m se separaba de su nieve) */
@@ -279,8 +280,10 @@ const R = {
     const gl = this.gl, U = this.U; gl.uniform1f(U.uPal, on ? 1 : 0); this._pal = on;
     if (k) { gl.uniform3fv(U.uK0, k[0]); gl.uniform3fv(U.uK1, k[1]); gl.uniform3fv(U.uK2, k[2]); gl.uniform3fv(U.uK3, k[3]); gl.uniform3fv(U.uK4, k[4]); }
   },
+  lodZ: -55, tris: 0, _ff: false,   /* (3.0) más allá de esta distancia se dibuja la versión simple del modelo */
   draw(m, M, tint = ONE, tintE = ONE, emit = -1) {
-    const gl = this.gl, U = this.U;
+    const gl = this.gl, U = this.U; if (m.lo && M[14] < this.lodZ * m.lk) m = m.lo;
+    const ff = M[0] * (M[5] * M[10] - M[6] * M[9]) - M[4] * (M[1] * M[10] - M[2] * M[9]) + M[8] * (M[1] * M[6] - M[2] * M[5]) < 0; if (ff !== this._ff) { gl.frontFace(ff ? gl.CW : gl.CCW); this._ff = ff; }   /* los modelos en espejo también reciben bien la luz */
     if (this.last !== m) {
       gl.bindBuffer(gl.ARRAY_BUFFER, m.b);
       gl.vertexAttribPointer(this.A[0], 3, gl.FLOAT, false, 48, 0);
@@ -293,7 +296,7 @@ const R = {
     if (this._tintE !== tintE) { gl.uniform3fv(U.uTintE, tintE); this._tintE = tintE; }
     const e = emit < 0 ? this.emit : emit; if (e !== this._e) { gl.uniform1f(U.uEmit, e); this._e = e; }
     gl.uniformMatrix4fv(U.uM, false, M);
-    gl.drawArrays(gl.TRIANGLES, 0, m.n); this.draws++;
+    gl.drawArrays(gl.TRIANGLES, 0, m.n); this.draws++; this.tris += m.n / 3;
   },
   blend(on, alpha = 1) {
     const gl = this.gl;
