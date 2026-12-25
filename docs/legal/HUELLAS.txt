@@ -1,13 +1,13 @@
 Run Scooter · huellas SHA-256 de la obra
 Versión 3.0.0 · generado 2026-12-25
 Titular: el autor, cuenta de GitHub juanfeliperico369-stack (ver AVISO-LEGAL.md)
-Huella del conjunto (sha256 de esta lista): 30904a50e6358528d1698a690090c230e1d709c2ae647a1960955b17648b7e75
+Huella del conjunto (sha256 de esta lista): 9e0b0728e598e59eb992d02ca41e54594b044af394710f510567c2db7406ab04
 
 ab99ee129299ec6945c1fc588e86cb9e62f4b8fc1d11e514681072edb54f37e4  AVISO-LEGAL.md
 9366f4f8e53f96612123460183a0a22b926cf80fec2cc9fa172e0c6d4e8a601e  README.md
 b1988012850199a67e33b481afff7c16429f3ac3b363f436a5baa4b7d4f1e2d3  src/atavio.js
 a4aa282e3b46a6a2739f1b68e3fcdaa0e1cc185e9e9951dd33ec88ed7655f4de  src/audio.js
-0765418ae4b7b70dd77284e16f9c5069814c91db25439da791e05f69fc0693ef  src/campana.js
+d6fd5d926e6bd0066ed62458583800d071535f5e6e3da54d3cc95e279ee8fa74  src/campana.js
 541afd684f2da1536d0f96f6c81c7beeeeb7c39e8f3f988ef40ffaee5203fa16  src/comic.js
 ae03507aea6572014ae66ac3c67160a5971c8e82efa69bdf012d52f21d1481c0  src/data.js
 ecc59ac7fec90380cbadf95d5d08f7c2954939867ac57c3b82599d85e1a71a9b  src/engine.js
@@ -86,9 +86,11 @@ e93fed41268a1ddb0a9053a5336338ef9f08a15e02068ba4d7286c0ce545f0c2  src/ui.js
 c4192fe5c65c4a1c33acde5d266f5859ffc363cc92757f73b4a627b8e79bfb8b  tools/campana.mjs
 95e6ec104f628f09c79b7cd050f9275cb292f29024fdec3433977db15ead0a20  tools/comentarios-tragados.mjs
 f2f1810dd862ad15044711a88df6435be018740d7174475a7a6dad8324e55754  tools/escritorio.mjs
+4c88959ae458b22b822b8c81939df0ddcb601d24207f169b83d4ee3f689b612d  tools/historia.mjs
 78787fe21629f1e692a4f1055e1b5cabef5b8d23fbe01df7d51717096ae1f1b1  tools/huellas.mjs
 716310edbd65e3d97e2437fbcc9c0d982acd3e3ae5551452d11815c5844269aa  tools/idiomas.mjs
 5b5574e9b5437b38b81f3b868a6a7ba11f5b5f98e049aa628e49a749e2ff2273  tools/mercado-sim.mjs
+5b0dcd36d8db4c6900a11a4d86e4a7f78cf6fcac0bbf264f9d29e426d6692962  tools/negocio-sim.mjs
 685a65b0fa44c8f4b1ebaf05f315d7b2a9c36d43f4f28ac67a47947445439714  tools/pagina.mjs
 748260e3c0159b340659e7723b214fa510a00f2d4e6fb52fc0e60ec68eadf825  tools/sim.mjs
 b2803aab12b4be5b1db026062ba8fe0decb245cf6a79d17d55ab98e8fb9b2bae  tools/verify.mjs
@@ -109,9 +111,9 @@ a7c8edfeaf81456cfb1dab118ab776e9ac12d140c5da3942ec9c83ebb86d3c70  versiones/2.8.
 ffe8c20abfcede7889ada2c2319512f93f363081bbd747862bd0d5a6e4aea49d  versiones/2.9.0/RunScooter-orbe-2.9.0.html
 831437ee876bc05bbe80b8ef670534b880a24a8728ccbe2d3840e7b092b920df  versiones/2.9.0/RunScooter-original-2.9.0.html
 62e164253150b824349dc87e706f91ceb563d36efb85ca443702942602af6607  versiones/2.9.0/SHA256SUMS.txt
-40c1ee411c0b46c39d8165efba614fcf861a2342a8bb66d0083f5ceb70787f33  versiones/3.0.0/RunScooter-orbe-3.0.0.html
-9a186b03c7a73d33a46f96a8ba324c8d7799219132b239caf65da0baf01ad5e8  versiones/3.0.0/RunScooter-original-3.0.0.html
-f85dcd06072de03bdfa34e92e4e0142ede380d9981d17ffa6e233307e3269978  versiones/3.0.0/SHA256SUMS.txt
+3785c00712c1325c7a6ec53d70c8e58cc818c06bb2e9f269b0679211e6281ad9  versiones/3.0.0/RunScooter-orbe-3.0.0.html
+38fa3d80c5753cf565e44ed9e31933eb08bba7935b6b78455a2f8b66317dce8b  versiones/3.0.0/RunScooter-original-3.0.0.html
+ed026d16732937a3db887554b8b21526e92f91eb0455db5a03930d82db52e9aa  versiones/3.0.0/SHA256SUMS.txt
 14a4136d22b56aaef023032ce4daf15d0871a84fb57e79f4f6cbdd7d2f131feb  versiones/index.html
-9a186b03c7a73d33a46f96a8ba324c8d7799219132b239caf65da0baf01ad5e8  web/index.html
-40c1ee411c0b46c39d8165efba614fcf861a2342a8bb66d0083f5ceb70787f33  web/orbe/index.html
+38fa3d80c5753cf565e44ed9e31933eb08bba7935b6b78455a2f8b66317dce8b  web/index.html
+3785c00712c1325c7a6ec53d70c8e58cc818c06bb2e9f269b0679211e6281ad9  web/orbe/index.html

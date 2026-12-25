@@ -87,7 +87,7 @@ const TEMP = [
       ['calle', 'freno', '', 'La Maestra Freno cruza los brazos.', 'Acelerar lo hace cualquiera. Muéstrame que sabes parar.'],
       ['noche', 'sombra', '', 'Al fondo de la calle hay un repartidor gris. Lleva tu casco. Lleva tu morral. No lleva cara.', '']],
     reta: 'Si llegas sin frenar, pierdes. Si frenas de más, también.', gana: 'Frenaste a tiempo. Eso también es ganar.' },
-  { t: 'Baranda en blanco', guia: 'ollie', tinta: 'x6', zs: [2, 1, 2, 8], col: ['#3b2a4a', '#f4a6c0', '#fff6ee'],
+  { t: 'Baranda en blanco', guia: 'ollie', tinta: 'x6', zs: [1, 2, 1, 8], col: ['#3b2a4a', '#f4a6c0', '#fff6ee'],
     comic: [['sakura', '', '¡SHHHK!', 'En el Barrio Sakura las barandas se leen con las ruedas.', ''],
       ['muro', 'ollie', '', 'Ollie señala una pared sin color.', '¿Ves ese muro gris? Ayer era un mural. Píntalo otra vez, pero rodando.'],
       ['sakura', 'tu', '¡PLAF!', 'Truco a truco, el color vuelve. La mancha retrocede un metro por lector.', '']],
