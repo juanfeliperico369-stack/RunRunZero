@@ -1,6 +1,6 @@
 # Run Scooter · Biblia del proyecto
 
-> Documento maestro del videojuego, versión **3.0.0** (25‑dic‑2026). Reúne la visión, el mundo, las reglas, el arte, la técnica,
+> Documento maestro del videojuego, versión **3.0.1** (25‑dic‑2026). Reúne la visión, el mundo, las reglas, el arte, la técnica,
 > la publicación y la historia del proyecto, para el autor, para quien se sume y para la IA que tome el relevo.
 > © 2026 el autor (cuenta de GitHub `juanfeliperico369-stack`). Todos los derechos reservados: ver `AVISO-LEGAL.md`.
 
@@ -236,6 +236,7 @@ eran opcionales desde el motor 3.0 (⚙️ Ajustes → Tutorial). El orden suger
    juego del otro.
 - **2.9.0 «La hora de Orbe» (22‑dic‑2026):** cielo con la hora real, lluvia por temporada, clases de mentores en la Zona libre y el tramo angosto aclarado.
 - **3.0.0 «La Tinta» (25‑dic‑2026):** el juego completo. Campaña de 100 niveles, tintas, gráficos esculpidos, pixel, doce temas, diez idiomas, Quiosco y programas de PC (§ 11).
+- **3.0.1 (25‑dic‑2026):** la revista entera en los diez idiomas y la hemeroteca más legible.
 - Desde la 2.8 lo que sigue vive en **`docs/PLAN-VIVO.md`**, por fases y con su estado.
 
 ## 10. Glosario
@@ -270,4 +271,4 @@ eran opcionales desde el motor 3.0 (⚙️ Ajustes → Tutorial). El orden suger
 
 ### 11.4 Sonido e idiomas
 - Doce temas compuestos para el juego y sintetizados en el momento; no hay archivos de audio.
-- Diez idiomas: español, inglés, portugués, francés, alemán, italiano, ruso, japonés, chino y coreano. La revista está en español e inglés.
+- Diez idiomas: español, inglés, portugués, francés, alemán, italiano, ruso, japonés, chino y coreano. La revista también, desde la 3.0.1.

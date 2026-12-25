@@ -15,7 +15,7 @@
 | Estética de novela gráfica, «alócate» | 12 tintas, cinco cámaras, viñetas y diez portadas | Completado |
 | Mejores gráficos en 3D, vector y pixel | Modelos esculpidos (`esculpe.js`), dibujo plano y pixel nuevos (`trazo.js`), 18 fondos de viñeta, letreros. Incluye obstáculos altos, parque, carrito y las siete mascotas | Completado |
 | Mejorar la música | Doce temas propios, sintetizados (`musica.js`). Se midió la mezcla; falta que la oiga una persona | Completado |
-| Muchos idiomas | Diez. La revista (223 textos) está solo en español e inglés. Falta la lectura de personas nativas | Completado, con ese pendiente |
+| Muchos idiomas | Diez. Desde la 3.0.1 también la revista entera (223 textos). Falta la lectura de personas nativas | Completado, con ese pendiente |
 | Documento de la historia | `docs/HISTORIA.md`, con seis preguntas al final | Espera respuesta del autor |
 | Negocio, lanzamiento y comunidad | `docs/NEGOCIO-3.0.md`, `docs/LANZAMIENTO-3.0.md` y `docs/COMUNIDAD.md` | Completado |
 | Cuentas, firma, DNDA y marca | Lista en `docs/LANZAMIENTO-3.0.md`, etapa 0 | Del autor |
@@ -26,7 +26,7 @@
 ## Fase A · Estabilizar (20‑dic‑2026, versión 2.8.0) · cerrada
 | Pedido | Qué se hizo o se hará | Estado |
 |---|---|---|
-| Que la web publique la versión nueva | El 19‑dic, Pages no reconstruyó y la web se quedó en la 2.6. Ahora `verificar` vuelve a pedir la construcción cada 2 minutos | Completado |
+| Que la web publique la versión nueva | El 19‑dic, Pages no reconstruyó y la web se quedó en la 2.6. Ahora `verificar` vuelve a pedir la construcción si no hay una en cola | Completado |
 | Código de reto (retar a un amigo sin servidor) | 6 letras con el día, la distancia, la edición y una comprobación. Se acepta por enlace `#reto=` o en Ajustes, y avisa al superarlo | Completado |
 | Árboles con volumen (realismo) | Tronco que se adelgaza, dos ramas y una copa de 5 racimos con luz de arriba | Completado |
 | Seguridad | Sin llaves en el repositorio, acciones fijadas por SHA, código de reto y enlace validados, botones de 44 px | Completado |
