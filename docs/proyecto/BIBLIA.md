@@ -1,6 +1,6 @@
 # Run Scooter · Biblia del proyecto
 
-> Documento maestro del videojuego, versión **2.7.0** (19‑dic‑2026). Reúne la visión, el mundo, las reglas, el arte, la técnica,
+> Documento maestro del videojuego, versión **3.0.0** (25‑dic‑2026). Reúne la visión, el mundo, las reglas, el arte, la técnica,
 > la publicación y la historia del proyecto, para el autor, para quien se sume y para la IA que tome el relevo.
 > © 2026 el autor (cuenta de GitHub `juanfeliperico369-stack`). Todos los derechos reservados: ver `AVISO-LEGAL.md`.
 
@@ -235,6 +235,7 @@ eran opcionales desde el motor 3.0 (⚙️ Ajustes → Tutorial). El orden suger
 6. **Tabla de la carrera del día entre amigos** sin servidor: un código corto con la distancia y la fecha, que se pega en el
    juego del otro.
 - **2.9.0 «La hora de Orbe» (22‑dic‑2026):** cielo con la hora real, lluvia por temporada, clases de mentores en la Zona libre y el tramo angosto aclarado.
+- **3.0.0 «La Tinta» (25‑dic‑2026):** el juego completo. Campaña de 100 niveles, tintas, gráficos esculpidos, pixel, doce temas, diez idiomas, Quiosco y programas de PC (§ 11).
 - Desde la 2.8 lo que sigue vive en **`docs/PLAN-VIVO.md`**, por fases y con su estado.
 
 ## 10. Glosario
@@ -247,3 +248,26 @@ eran opcionales desde el motor 3.0 (⚙️ Ajustes → Tutorial). El orden suger
 - **Fantasma:** la silueta transparente de tu mejor carrera del día.
 - **Postal:** la imagen de tu partida para compartir.
 - **Anclas:** textos del código que Motor City busca para importar el juego; no se renombran.
+
+## 11. La 3.0.0: el juego completo
+### 11.1 El Tablero
+- Empiezas en el puesto 101. Cada nivel sube uno; el 100 te deja de Número Uno. Diez temporadas de diez niveles, cada una con tres viñetas, una tinta propia y un duelo contra su guía. La historia entera: `docs/HISTORIA.md`.
+- Cada nivel pide tres metas. Unas se cumplen en una sola partida y otras se suman entre intentos, así que nadie se queda trabado.
+- Hay giros: lluvia, noche, niebla, eventos y vehículos prestados que se prueban antes de ganarlos.
+- Al terminar la campaña sigue la carrera sin fin, con la carrera del día y los retos.
+
+### 11.2 Negocio
+- `CANAL` se fija al compilar: `web` (gratis, todo abierto), `movil` (de cero, un aviso por nivel, «Todo abierto» a 3 USD) y `pago` (todo abierto, sin avisos).
+- **Nada es exclusivo de compra.** Lo comprueba `tools/campana.mjs`. Detalle: `docs/NEGOCIO-3.0.md`.
+
+### 11.3 Cómo se dibuja
+| Dibujo | Cómo se hace |
+|---|---|
+| 3D | Modelos esculpidos por torneado y cajas redondeadas, con tres niveles de detalle según la distancia |
+| Tinta | Un sombreador pone borde, semitono, achurado, papel y descalce. Doce tintas; la de cada temporada sale sola |
+| Vector | Retratos, unos 66 íconos, 18 fondos de viñeta y los letreros de la ciudad |
+| Pixel | Dos tintas (a color y de cuatro tonos) que además cambian retratos, íconos, miniaturas y viñetas |
+
+### 11.4 Sonido e idiomas
+- Doce temas compuestos para el juego y sintetizados en el momento; no hay archivos de audio.
+- Diez idiomas: español, inglés, portugués, francés, alemán, italiano, ruso, japonés, chino y coreano. La revista está en español e inglés.

@@ -1,0 +1,183 @@
+#1
+Pagina bianca
+Nessuno entra nel Tabellone camminando. Ti aspetto dove finisce la strada.
+Quello non era correre. Era arrivare. Sei nel Tabellone.
+Orbe, le quattro del mattino. La rotativa di EMSAY stampa l'edizione della domenica… in bianco.
+Doña Correo ti guarda le scarpe prima del curriculum.
+Le parole sono rotolate via. E tu hai appena chiesto lavoro. Sai correre?
+Il Tabellone di Orbe ha cento posti. Il tuo è il centouno: non esiste ancora.
+Posta urgente
+Trent'anni di servizio e nemmeno una lettera in ritardo. Prendimi, se ci riesci.
+Una lettera puntuale vale per due. Tu vali per tre.
+Ogni consegna letta restituisce una parola alla sua pagina. Ogni consegna persa lascia una macchia grigia.
+Lei non alza la voce. Non ne ha bisogno.
+Conosco tutte le cassette postali di Orbe e loro conoscono me. E te, chi ti conosce?
+Quella notte una cassetta postale si sveglia grigia dentro. Nessuno ha sentito niente.
+La città chiacchiera
+Parlami mentre derapi. Chi tace, cade.
+Finalmente qualcuno che non interrompe. Tieni: il viale è tuo.
+Sul Viale Neon le notizie si raccontano senza frenare.
+La Pattinatrice parla pattinando all'indietro.
+Cerchi Don Gustavo? È passato dieci anni fa. Sorrideva. Andava contromano.
+#2
+Sul margine di una pagina c'è un disegno: una ruota con un occhio. Non è un ornamento. È un indirizzo.
+In salita
+Non corro contro di te. Corro contro il mio record.
+Hai battuto il mio record. Aspettavo da anni che qualcuno lo facesse.
+Le colline del caffè non hanno scorciatoie. Hanno salite.
+L'Allenatore sale fischiettando. È questo che fa più male.
+Respira, pedala, ripeti. Il resto è una scusa col casco.
+Laggiù la macchia grigia copre già tre quartieri. Dove passa, le insegne dimenticano cosa dicevano.
+Tutto rosso
+Se arrivi senza frenare, perdi. Se freni troppo, anche.
+Hai frenato in tempo. Anche questo è vincere.
+Tutti i semafori di Orbe diventano rossi insieme. Sull'asfalto qualcuno ha dipinto buche finte col gesso nero.
+La Maestra Freno incrocia le braccia.
+Accelerare lo sanno fare tutti. Fammi vedere che sai fermarti.
+In fondo alla strada c'è un corriere grigio. Ha il tuo casco. Ha la tua borsa. Non ha faccia.
+Corrimano bianco
+Tre trick portano il mio nome. Inventa il quarto.
+Quel trick non aveva nome. Adesso ha il tuo.
+Nel Quartiere Sakura i corrimano si leggono con le ruote.
+Ollie indica un muro senza colore.
+#3
+Vedi quel muro grigio? Ieri era un murale. Ridipingilo, ma rotolando.
+Trick dopo trick, il colore torna. La macchia arretra di un metro per lettore.
+Si comprano pagine
+Sul ponte c'è posto per una sola leggenda. E non ha freni.
+Prendi le pagine. Stavano meglio con te che nel mio cassetto.
+Quarantesimo posto. Non sei più una faccia nuova: sei un problema.
+Ruota Pazza trascina un cassetto pieno di pagine strappate.
+Anch'io ho iniziato con una pagina bianca. L'ho venduta al miglior offerente.
+Qualcuno compra le pagine perdute perché nessuno le legga. Firma con una macchia.
+La Strada del Nulla
+Scorciatoia? Meglio dall'alto. E tu, da dove passi?
+Sei arrivato via terra prima di me via aria. Il jetpack è tuo: a me gira già la testa.
+I piani del jetpack sono in blu. La rotta, da nessuna parte.
+La Capitana Cometa atterra sulla tua ombra.
+Dall'alto si capisce: la macchia è una mappa al contrario. E al centro c'è un chilometro.
+Costa, deserto, neve e laghi. Quattro mondi tra te e il Chilometro Zero.
+L'Inchiostro Grigio
+Sono la consegna che non hai fatto. Prendimi.
+L'ombra si ferma, apre la borsa e legge. Per la prima volta qualcuno le ha consegnato qualcosa.
+L'Inchiostro Grigio non è un mostro. È tutto ciò che fu scritto e nessuno lesse.
+#4
+L'ombra parla con la tua voce.
+Corri per arrivare primo. E chi legge a chi arriva ultimo?
+Le pagine nella tua borsa brillano. L'ombra non può toccarle. Te, sì.
+La rivista non è mai stata mia. È di chi la consegna. Un ultimo giro?
+Numero Uno. Adesso viene il difficile: insegnare a qualcuno.
+Dove la ciclabile incrocia se stessa c'è una vecchia bicicletta, una tazza tiepida e dieci posti da scalare.
+Don Gustavo non sembra perso. Sembra occupato.
+Non mi sono perso. Sono uscito a consegnare l'ultima edizione e ho scoperto che manca sempre una porta.
+Il Numero Uno è lo stesso da dieci anni. Non è una persona. È una sedia vuota.
+La rotativa canta di nuovo. La copertina della domenica ha una foto: la tua.
+La scrivania in fondo ha il tuo nome.
+L'abbiamo tenuta per dieci anni. Siediti… anzi, meglio di no. Rotola.
+Don Gustavo gira l'angolo di una corsia lontana. Non saluta: lascia il campanello che suona.
+Alle quattro del mattino bussano alla porta. Qualcuno con le scarpe da corsa e tanta voglia chiede lavoro. Gli guardi le scarpe prima del curriculum e domandi: sai correre?
+Primo turno
+La borsa pesa
+Buongiorno, cani
+Caffè delle quattro
+La strada non aspetta
+Pioggia senza ombrello
+#5
+Vicini alla finestra
+Scorciatoia dal parco
+Ultima ora
+Kiko non frena
+Timbro rosso
+Lettere d'amore, urgenti
+La cassetta che morde
+Due indirizzi uguali
+Mittente sconosciuto
+Mattina di bollette
+Cartolina dal Lungomare
+Pacco che fa tic tac
+Restituire al mittente
+Trent'anni senza ritardi
+Lettere al neon
+Chiacchiere a {0} all'ora
+Notte senza luna
+Il semaforo ballerino
+Pettegolezzo verificato
+Contromano
+#6
+Derapata con stile
+La ruota con l'occhio
+È andata via la luce
+L'ultima parola
+Prima salita
+Tè di canna e via
+Nebbia tra il caffè
+Discesa senza pietà
+Tre quartieri in meno
+Il fischietto
+Raccolto di titoli
+Gambe di carta
+La cima mente
+Il record di Tito
+Rosso tutto insieme
+Gesso nero
+Buca finta, botta vera
+Giallo eterno
+La lezione di freno
+Sirena all'alba
+#7
+Il tuo casco, su un altro
+Zero infrazioni
+Quello senza faccia
+Stop totale
+Muro senza colore
+Petali sulla via
+Leggere con le ruote
+Corrimano lungo
+Il trick senza nome
+Murale contro il tempo
+Tè e graffi
+Quartiere di carta
+Un metro per lettore
+Firmato, Ollie
+Quarantesimo posto
+Ricercato: tu
+Affare sporco, inchiostro pulito
+Fotocopia della fotocopia
+Il quaderno di Ruota Pazza
+Ponte a pedaggio
+#8
+Gomiti larghi
+Il miglior offerente
+Cassetto chiuso a chiave
+Una sola leggenda
+Chilometri di niente
+Sale nei freni
+Miraggio con wifi
+Il distributore chiuso
+Ghiaccio sulla via
+Neve di notte
+Tronco caduto
+Acqua ferma
+Quattro mondi
+Cielo contro terra
+Questo non lo legge nessuno
+Brutta copia
+Errata corrige
+Clausole in piccolo
+Edizione senza lettori
+Pagina strappata
+#9
+La tua stessa voce
+Ciò che non hai consegnato
+Punto e avanti
+L'ombra legge
+La tazza tiepida
+Dieci posti
+Una vecchia bicicletta
+Le guide guardano
+La sedia vuota
+Prova generale
+Vigilia
+La copertina bianca
+Prima dell'alba
+Numero Uno

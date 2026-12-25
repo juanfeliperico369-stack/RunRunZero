@@ -11,5 +11,6 @@
 - **Las marcas ajenas:** EnCicla, Metro de Medellín, Metrocable, Metroplús, Cívica y Cultura Metro son marcas y signos de sus titulares. Este proyecto **no está afiliado** a ellos ni cuenta con su respaldo, y no reclama ningún derecho sobre esas marcas.
 - **Los datos y componentes de terceros:**
   - los mapas usan datos de © colaboradores de OpenStreetMap (ODbL), vía Overture Maps Foundation, y el relieve SRTM (dominio público);
+  - los programas de Run Scooter para Windows, Mac y Linux usan Electron, y la app de Android usa Capacitor; los dos tienen licencia MIT, y el programa de PC trae sus avisos adentro;
   - las skills y plugins de terceros (`.claude/`, `.agents/`) conservan sus licencias y sus autores.
 - **Contacto para licencias:** a través de la cuenta de GitHub del autor.

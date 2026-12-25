@@ -1,6 +1,6 @@
 /* ===== ARRANQUE, BUCLE Y FLUJO DE PARTIDA ===== */
 const Q = [];
-let lastCh = false, lastFree = false, lastRuta = false, G = null, DEMO = null, GAR = null, mode = 'menu', acc = 0, last = 0, now = 0, count = 0, reviveT = 0, overShown = false, autoplay = false, fpsA = [], qChecked = false, misT = 0, confirmFn = null;
+let lastCh = false, lastFree = false, lastRuta = false, lastNiv = 0, G = null, DEMO = null, GAR = null, mode = 'menu', acc = 0, last = 0, now = 0, count = 0, reviveT = 0, overShown = false, autoplay = false, fpsA = [], qChecked = false, misT = 0, confirmFn = null;
 const ERR = [];
 window.addEventListener('error', e => { ERR.push(String(e.message || e)); });
 window.addEventListener('unhandledrejection', e => { ERR.push('promesa: ' + String(e.reason && e.reason.message || e.reason)); });
@@ -10,11 +10,12 @@ function applyQuality() {
   const q = SV.S.set.q, d = window.devicePixelRatio || 1;
   const sc = q === 'alta' ? 1 : q === 'baja' ? Math.min(1, 1 / d) * 0.8 : Math.min(1, (SV.S.set.qAuto === 'low' ? 1.0 : 1.5) / d);
   RN.quality = q === 'baja' || (q === 'auto' && SV.S.set.qAuto === 'low') ? 0.6 : 1;
+  R.lodZ = q === 'baja' || (q === 'auto' && SV.S.set.qAuto === 'low') ? -15 : q === 'alta' ? -80 : -46; R.lkMax = R.lodZ > -20 ? 1.2 : R.lodZ > -60 ? 2.2 : 9;
   R.resize(sc);
 }
 function newDemo() { DEMO = newGame({ seed: (Math.random() * 1e9) | 0, veh: SV.S.veh, ai: true, demo: true, cluesLeft: 0 }); }
 function newGarage() { GAR = newGame({ seed: 7, veh: SV.S.veh, demo: true }); GAR.obs = []; GAR.coins = []; GAR.items = []; GAR.scen = GAR.scen.filter(s => Math.abs(s.x) > 9); }
-function refreshPlayer(vid) { RN.setPlayer(cosCfg(SV.S), vid || SV.S.veh); }
+function refreshPlayer(vid) { RN.camId = SV.S.cos.camara; RN.setPlayer(cosCfg(SV.S), vid || SV.S.veh); }
 
 /* (2.7) Fantasma de la carrera del día: tu mejor recorrido de hoy corre a tu lado como una silueta transparente.
    Se guarda comprimido (distancia, carril y altura cada 0,2 s) y se valida al leerlo: un guardado importado no puede romper nada. */
@@ -52,19 +53,20 @@ function retoAccept(txt) {
   UI.toast('🎯 Reto aceptado: ' + fmt(r.d) + ' m' + (r.ed !== (EDICION === 'orbe' ? 1 : 0) ? ' (de la ' + (r.ed ? 'Edición Orbe' : 'Edición Original') + ')' : '') + ' · juega ★ Carrera del día', 'g'); return true;
 }
 const daySeed = () => { let h = 2166136261; for (const c of 'RS' + dayKey()) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
-function startRun(ch, free, ruta) {
-  const S = SV.S; AU.init(); AU.music(true); if (ch === undefined) { ch = lastCh; free = lastFree; ruta = lastRuta; } lastCh = !!ch; lastFree = !!free && !ch; lastRuta = !!ruta && !ch && !lastFree;
-  UI.ov('oOver', 0); UI.ov('oRevive', 0); UI.ov('oPause', 0); UI.ov('oDaily', 0); UI.hideScreens(); UI.preview = null;
+function startRun(ch, free, ruta, niv) {
+  const S = SV.S; AU.init(); AU.music(true); if (ch === undefined) { ch = lastCh; free = lastFree; ruta = lastRuta; niv = lastNiv; } lastNiv = niv || 0; lastCh = !!ch; lastFree = !!free && !ch; lastRuta = !!ruta && !ch && !lastFree;
+  for (const o of ['oOver', 'oRevive', 'oPause', 'oDaily', 'oPre', 'oNivel', 'oComic', 'oAviso']) UI.ov(o, 0); UI.hideScreens(); UI.preview = null;
   refreshPlayer();
   /* motor 3.0: el tutorial es opcional (un botón, nunca sale solo). La primera vez solo se avisa; se pide en ⚙️ → Tutorial */
   if (S.tut === 1 && !S.tutPedido) { S.tut = 0; if (!S.tutAvisado) { S.tutAvisado = 1; setTimeout(() => UI.toast('¿Primera vez? En ⚙️ Ajustes → Tutorial lo activas (opcional)'), 1200); } SV.save(); }
-  const NO = ({ seed: ch ? daySeed() : (Math.random() * 4294967295) >>> 0, veh: S.veh, up: S.up, mult: 1 + 0.25 * rankOf(S.xp), cluesLeft: STORY.length - S.clues, letters: (S.word.day !== dayKey() ? (S.word = { day: dayKey(), got: '', done: S.word.done || 0, doneDay: S.word.doneDay || '' }, 'EMSAY') : S.word.doneDay === dayKey() ? '' : 'EMSAY'.slice(S.word.got.length)), tut: S.tut === 1, pet: S.cos.mascota && S.cos.mascota !== 'm0', fit: S.fit, inj: S.inj, perks: perksOf(S), skill: S.skill, rivLv: rankOf(S.xp), evt: evToday().id, vup: S.vup[S.veh] });
+  const NO = ({ seed: ch ? daySeed() : (Math.random() * 4294967295) >>> 0, veh: S.veh, up: upDe(), mult: 1 + 0.25 * rankOf(S.xp), cluesLeft: S.abierto ? 0 : STORY.length - S.clues, letters: (S.word.day !== dayKey() ? (S.word = { day: dayKey(), got: '', done: S.word.done || 0, doneDay: S.word.doneDay || '' }, 'EMSAY') : S.word.doneDay === dayKey() ? '' : 'EMSAY'.slice(S.word.got.length)), tut: S.tut === 1, pet: S.cos.mascota && S.cos.mascota !== 'm0', fit: S.fit, inj: S.inj, perks: perksOf(S), skill: S.skill, rivLv: rankOf(S.xp), evt: evToday().id, vup: vupDe(S.veh) });
   if (lastFree) { const nx = MENT.find(m => CLASE[m.id] && !S.clases[m.id]), cl = nx ? nx.id : MENT[dayNum() % MENT.length].id; Object.assign(NO, { free: 1, tut: false, letters: '', cluesLeft: 0, clase: cl }); }   /* (2.9) clase del mentor */
   if (lastRuta) NO.ruta = 1;
   if (EDICION === 'orbe') NO.hb = 1;   /* (2.7) Edición Orbe: cada vehículo con su ancho */
   if (EDICION === 'orbe' && !lastCh && !lastFree) NO.ped = 1;   /* Edición Orbe: pedidos con destino */   /* C‑R40: la carretera de la nada (costa, desierto, nevado y bosque de lagos) */
-  G = newGame(NO); if (EDICION === 'orbe' && !lastFree) mapVisit(G.zt[0].z); $('pEnd').hidden = !lastFree; $('hDrill').hidden = true; $('hCorner').hidden = true;
-  setTimeout(() => { if (mode === 'play') { const E = evToday(); UI.toast('📅 HOY: ' + E.name + ' · ' + E.desc, 'g'); } }, 900);
+  const LV = lastNiv ? nivOpts(lastNiv, NO) : null; nivClima(LV);
+  G = newGame(NO); if (LV) { nivArranca(G, LV); if (LV.giro.pr) RN.setPlayer(cosCfg(S), LV.giro.pr); } if (EDICION === 'orbe' && !lastFree) mapVisit(G.zt[0].z); $('pEnd').hidden = !lastFree; $('hDrill').hidden = true; $('hCorner').hidden = true;
+  if (!LV || LV.giro.ev) setTimeout(() => { if (mode === 'play') { const E = LV ? EVT.find(e => e.id === LV.giro.ev) : evToday(); UI.toast('📅 ' + (LV ? '' : 'HOY: ') + E.name + ' · ' + E.desc, 'g'); } }, 900);
   if (ch) { G.race = 1; G.nextRiv = 260; G.rec = { a: [], n: 0 }; G.ghost = ghostLoad(); const RT = S.reto; if (RT && RT.day === dayKey() && RT.d > 0) { G.reto = { d: clamp(+RT.d || 0, 0, 81910), ok: 0 }; setTimeout(() => { if (mode === 'play' && G && G.reto) UI.toast('🎯 Reto de un amigo: llega a ' + fmt(G.reto.d) + ' m', 'g'); }, 6200); } if (G.ghost) setTimeout(() => { if (mode === 'play') UI.toast('👻 Tu fantasma de hoy llegó a ' + fmt(G.ghost.d) + ' m · ¡pásalo!', 'g'); }, 4200); }
   $('enL').textContent = ENL[G.veh.kind]; $('bBrake').classList.remove('hit');
   Q.length = 0; acc = 0; overShown = false; reviveT = 0; RN.parts.length = 0; UI.hud = { s: -1, c: -1, d: -1, m: '', pk: '', b: -1, sl: 99, dl: '', en: -1, top: '' };
@@ -73,7 +75,7 @@ function startRun(ch, free, ruta) {
   G.ch = !!ch; UI.banner(0, G.zseq ? G.zseq[0] : 0); AU.zone = 0; mode = 'play'; if (ch) UI.toast('★ CARRERA DEL DÍA · misma ruta para todos y rivales en pista', 'g'); if (lastFree) { $('hBanner').innerHTML = '<div class="banner"><div class="sp">Sin policía, rivales ni entregas</div><div class="mega">ZONA LIBRE</div></div>'; UI.toast('🛹 Cumple los retos para subir tu habilidad · en pausa terminas la sesión', 'g'); } fpsA = []; qChecked = false;
 }
 function toMenu() {
-  mode = 'menu'; G = null; $('hud').hidden = true; UI.ov('oOver', 0); UI.ov('oRevive', 0); UI.ov('oPause', 0);
+  mode = 'menu'; G = null; nivClima(null); $('hud').hidden = true; for (const o of ['oOver', 'oRevive', 'oPause', 'oPre', 'oNivel', 'oComic', 'oAviso']) UI.ov(o, 0);
   newDemo(); refreshPlayer(); UI.show('sCover'); AU.zone = 0;
 }
 function pause(on) {
@@ -124,7 +126,7 @@ function events(g) {
         else if (a.k === 'star') UI.toast('🎁 REGALO: ✦ 1 estrella', 'm');
         else if (a.k === 'power') UI.toast('🎁 REGALO: poder ' + a.a.toUpperCase(), 'm');
         else if (a.k === 'cos') {
-          const pool = Object.values(COSI).filter(c => !S.ownedCos[c.id] && !c.st);
+          const pool = Object.values(COSI).filter(c => !S.ownedCos[c.id] && !c.st && !c.e && (c.p || 0) <= 3000);
           if (pool.length) { const c = pool[Math.floor(Math.random() * pool.length)]; S.ownedCos[c.id] = 1; UI.toast('🎁 COSMÉTICO NUEVO: ' + c.name, 'm'); }
           else { g.coinsRun += 300; UI.toast('🎁 REGALO: ◉ 300 monedas', 'm'); }
         }
@@ -176,6 +178,7 @@ function events(g) {
   g.ev.length = 0;
 }
 function onDeath() {
+  if (G.perdio) { overShown = true; endRun(); return; }
   overShown = true; const S = SV.S, cost = G.revives + 1;
   if (G.revives < 2 && (S.stars + G.starsRun >= cost || S.coins + G.coinsRun >= 500 * cost)) {
     const st = S.stars + G.starsRun >= cost; $('rvBtn').textContent = st ? `Revivir · ✦ ${cost}` : `Revivir · ◉ ${fmt(500 * cost)}`; $('rvBtn').dataset.cur = st ? 's' : 'c';
@@ -188,8 +191,8 @@ function doRevive() {
   else { let c = 500 * cost; const fromRun = Math.min(G.coinsRun, c); G.coinsRun -= fromRun; c -= fromRun; S.coins -= c; }
   UI.ov('oRevive', 0); revive(G); overShown = false; mode = 'count'; count = 3;
 }
-function endRun() {
-  const S = SV.S, g = G; UI.ov('oRevive', 0); mode = 'over'; $('hud').hidden = true;
+function endRun(gano) {
+  const S = SV.S, g = G; if (g.niv && !gano) nivTick(g, true); if (g.win && !gano) return; UI.ov('oRevive', 0); mode = 'over'; $('hud').hidden = true;
   $('oT').innerHTML = 'Fin de la <span>edición</span>'; checkMissions(g, true);
   const rk0 = rankOf(S.xp), xp = Math.floor(g.score / 25 * (g.evt === 'maraton' ? 1.5 : 1)); S.xp += xp; const rk1 = rankOf(S.xp);
   const rec = g.score > S.best, recD = g.p.s > S.bestDist;
@@ -204,6 +207,7 @@ function endRun() {
   if (g.hard) S.inj = Math.min(3, S.inj + 1); else if (g.p.s > 1500 && S.inj > 0) S.inj--;
   S.tot.runs++; S.tot.dist += Math.floor(g.p.s); S.tot.coins += g.coinsRun; S.tot.time += Math.round(g.t);
   let extra = '';
+  if (g.niv && !gano) extra += `<div class="nfin"><b>Nº ${g.niv.n} · ${esc(g.niv.t)}</b><ul class="probs">${g.niv.p.map((p, i) => { const v = S.camp['p' + i], ok = v >= p.n; return `<li class="${ok ? 'ok' : ''}"><i>${ok ? '✔' : MICO[p.k]}</i><span>${esc(probTxt(p))}</span><b>${ok ? '' : fmt(v)}</b></li>`; }).join('')}</ul><p class="mini">Lo que ya resolviste queda guardado.</p></div>`;
   if (g.ch) {
     const d = dayKey(); if (S.ch.day !== d) { S.ch.day = d; S.ch.best = 0; }
     const nb = g.p.s > S.ch.best; S.ch.best = Math.max(S.ch.best, Math.floor(g.p.s));
@@ -218,7 +222,7 @@ function endRun() {
   S.runs.push({ d: new Date().toISOString(), seed: g.seed, veh: g.veh.id, dist: Math.floor(g.p.s), score: Math.floor(g.score), coins: g.coinsRun, stars: g.starsRun, clues: g.clues, gifts: g.gifts, jumps: g.jumps, ducks: g.ducks, tricks: g.tricks, powers: g.powers, trucks: g.trucks, deliv: g.deliv, ch: g.ch ? 1 : 0, ed: g.edition + 1, rev: g.revives, time: Math.round(g.t), cause: g.cause });
   if (S.runs.length > 200) S.runs.splice(0, S.runs.length - 200);
   SV.save();
-  $('oDate').textContent = new Date().toLocaleDateString('es-CO');
+  $('oDate').textContent = new Date().toLocaleDateString(LOC());
   $('oBadge').innerHTML = rec ? '<span class="badge">★ ¡NUEVO RÉCORD!</span>' : recD ? '<span class="badge">★ ¡RÉCORD DE DISTANCIA!</span>' : '';
   $('oStats').innerHTML = `<div class="kv"><span>Puntos</span><b>${fmt(g.score)}</b><span>Distancia</span><b>${fmt(g.p.s)} m</b><span>Monedas</span><b>◉ ${fmt(g.coinsRun)}</b><span>Edición alcanzada</span><b>Nº ${g.edition + 1}</b><span>Entregas · perfectas</span><b>✉ ${g.deliv} · ${g.perf}</b><span>Semáforos · duelos · rozadas</span><b>${g.civic} · ${g.duels} · ${g.near}</b><span>Trucos · Furgones</span><b>${g.tricks} · ${g.trucks}</b><span>XP ganada</span><b>+${fmt(xp)}</b><span>Mejor</span><b>${fmt(S.best)}</b></div>`;
   const tip = TIPS[Math.floor(Math.random() * TIPS.length)];
@@ -226,14 +230,14 @@ function endRun() {
   extra += `<p><b>Físico</b> ${f0.toFixed(1)} → ${S.fit.toFixed(1)} · <b>Habilidad</b> ${k0.toFixed(1)} → ${S.skill.toFixed(1)}${hum ? '' : ' <small>(el físico solo crece a pie o con vehículos de fuerza)</small>'}</p>`;
   if (S.inj > inj0) extra += '<p class="inj">🩹 Choque fuerte: lesión leve (−12 % de aliento). Cúrala con el botiquín del garaje o rodando 1.500 m sin choques fuertes.</p>'; else if (S.inj < inj0) extra += '<p>💪 Te recuperaste de una lesión.</p>';
   const ach = checkAch(g); if (ach.length) extra += '<p><b>🏆 Logros nuevos:</b> ' + ach.map(a => esc(a[1])).join(', ') + '</p>';
-  $('oExtra').innerHTML = extra; UI.ov('oOver', 1);
+  $('oExtra').innerHTML = extra; if (!gano) UI.ov('oOver', 1);
 }
 function endFree() {
   const S = SV.S, g = G; if (!g || !g.free) return; UI.ov('oPause', 0); mode = 'over'; $('hud').hidden = true;
   const k0 = S.skill; S.skill = Math.min(100, S.skill + g.drills * 1.2 + (g.parkTr * 0.35 + g.grindM / 120) * (1 - S.skill / 115));
   S.coins += g.coinsRun; S.stars += g.starsRun; S.cnt.grind += Math.floor(g.grindM); S.tot.coins += g.coinsRun; S.tot.time += Math.round(g.t); S.freeBest = Math.max(S.freeBest || 0, g.drills);
   checkAch(null); SV.save();
-  $('oDate').textContent = new Date().toLocaleDateString('es-CO'); $('oT').innerHTML = 'Fin de la <span>zona libre</span>';
+  $('oDate').textContent = new Date().toLocaleDateString(LOC()); $('oT').innerHTML = 'Fin de la <span>zona libre</span>';
   $('oBadge').innerHTML = g.drills ? `<span class="badge">🎯 ${g.drills} reto(s) cumplido(s)${g.drills >= (S.freeBest || 0) && g.drills > 0 ? ' · ¡tu mejor sesión!' : ''}</span>` : '';
   $('oStats').innerHTML = `<div class="kv"><span>Recorrido</span><b>${fmt(g.p.s)} m</b><span>Trucos · en el parque</span><b>${g.tricks} · ${g.parkTr}</b><span>Barandas</span><b>${fmt(g.grindM)} m</b><span>Impulsores</span><b>${g.pads}</b><span>Caídas</span><b>${g.falls}</b><span>Monedas</span><b>◉ ${fmt(g.coinsRun)}</b></div>`;
   $('oExtra').innerHTML = `<p><b>Habilidad</b> ${k0.toFixed(1)} → ${S.skill.toFixed(1)} · tu estilo máximo llega a ×${(2 + 0.03 * S.skill).toFixed(2).replace('.', ',')}</p><p style="font-family:var(--fs);font-style:italic">En la zona libre no hay policía, rivales ni entregas: solo tú, las rampas, las barandas y los impulsores.</p>`;
@@ -254,14 +258,41 @@ function askDaily() {
 }
 function confirmBox(txt, fn) { $('cfT').textContent = txt; confirmFn = fn; UI.ov('oConf', 1); }
 
+/* (3.0) celular: si las monedas no alcanzan, ofrece usar o comprar una llave. Nunca se cobra sin la confirmación de la tienda */
+function conLlave(it, nombre) {
+  if (CANAL !== 'movil') return false; const S = SV.S;
+  if (S.llaves > 0) confirmBox(`¿Usar una llave para abrir «${nombre}»? Te quedan ${S.llaves}.`, () => { if (TIENDA.darItem(it)) { S.llaves--; SV.save(); UI.preview = null; refreshPlayer(); UI.garage(); } });
+  else if (TIENDA.listo) confirmBox(`«${nombre}» se gana jugando. ¿Abrirlo ya con una llave de ${TIENDA.precios[NEG.productos.llave] || NEG.precioLlave}?`, () => { TIENDA.pend = it; TIENDA.comprar('llave'); });
+  else return false; return true;
+}
+
 /* ---- acciones de botones ---- */
 function act(a, arg, el) {
   const S = SV.S; AU.init(); if (a !== 'play') AU.sfx('click');
   switch (a) {
     case 'play': startRun(arg === 'ch' ? true : arg === 'n' || arg === 'free' || arg === 'ruta' ? false : undefined, arg === 'free', arg === 'ruta'); break;
     case 'endFree': endFree(); break;
+    case 'nivAbre': nivAbrir(+arg); break;
+    case 'nivGo': startRun(false, false, false, +arg); break;
+    case 'nivSig': { const n = +arg; UI.ov('oNivel', 0); AVISO.mostrar(n, () => { toMenu(); UI.show('sNiv'); if (n >= 100) UI.comic(9, true, () => {}); else { UI.ntab = NIV[n + 1].s; UI.tablero(); nivAbrir(n + 1); } }); break; }
+    case 'preNo': UI.ov('oPre', 0); if (mode === 'over') act('go', 'sNiv'); break;
+    case 'preGar': UI.ov('oPre', 0); act('go', 'sGarage'); break;
+    case 'cmOk': { UI.ov('oComic', 0); const f = UI.ccb; UI.ccb = null; if (f) f(); break; }
+    case 'ntab': UI.ntab = clamp(arg | 0, 0, 9); UI.tablero(); $('sNiv').scrollTop = 0; break;
+    case 'verComic': UI.comic(clamp(arg | 0, 0, 9), false, null); break;
+    case 'verFinal': UI.comic(9, true, null); break;
+    case 'avOk': AVISO.cerrar(); break;
+    case 'avTienda': UI.ov('oAviso', 0); AVISO.cb = null; toMenu(); UI.show('sTienda'); break;
+    case 'comprar': TIENDA.comprar(arg); break;
+    case 'restaurar': TIENDA.restaurar(); break;
+    case 'abrir': if (!puedeAbrir()) break; S.abierto = S.abierto ? 0 : 1; SV.fix(); SV.save(); refreshPlayer(); UI.show(UI.cur); UI.toast(S.abierto ? '🔓 Todo abierto' : '🎮 Ahora lo ganas todo jugando', 'g'); break;
+    case 'donar': enlace(NEG.donar); break;
+    case 'bajar': enlace(NEG.descargas); break;
+    case 'tiendaExt': enlace((NEG.tiendas[+arg] || {}).u); break;
+    case 'lang': idioma(arg); break;
     case 'go':
-      if (mode === 'over') { UI.ov('oOver', 0); mode = 'menu'; G = null; newDemo(); }
+      for (const o of ['oPre', 'oNivel', 'oComic', 'oAviso']) UI.ov(o, 0);
+      if (mode === 'over') { UI.ov('oOver', 0); mode = 'menu'; G = null; nivClima(null); $('hud').hidden = true; newDemo(); }
       UI.show(arg); if (arg === 'sGarage') { newGarage(); refreshPlayer(); } else { UI.preview = null; refreshPlayer(); }
       break;
     case 'pause': pause(true); break;
@@ -276,27 +307,28 @@ function act(a, arg, el) {
     case 'rtab': UI.rtab = arg; UI.rank(); break;
     case 'veh': {
       const v = VEHI[arg]; if (!v) break;
-      if (S.owned[arg]) { S.veh = arg; UI.preview = null; SV.save(); refreshPlayer(); UI.garage(); }
-      else { UI.preview = arg; refreshPlayer(arg); UI.garage(); if (S.coins >= v.price) confirmBox(`¿Comprar ${v.name} por ◉ ${fmt(v.price)}?`, () => { S.coins -= v.price; S.owned[arg] = 1; S.veh = arg; UI.preview = null; checkAch(null); SV.save(); AU.sfx('buy'); refreshPlayer(); UI.garage(); }); else UI.toast(`Te faltan ◉ ${fmt(v.price - S.coins)} para ${v.name}`); }
+      if (tieneV(arg)) { S.veh = arg; UI.preview = null; SV.save(); refreshPlayer(); UI.garage(); }
+      else { UI.preview = arg; refreshPlayer(arg); UI.garage(); if (S.coins >= v.price) confirmBox(`¿Comprar ${v.name} por ◉ ${fmt(v.price)}?`, () => { S.coins -= v.price; S.owned[arg] = 1; S.veh = arg; UI.preview = null; checkAch(null); SV.save(); AU.sfx('buy'); refreshPlayer(); UI.garage(); }); else if (!conLlave('v:' + arg, v.name)) UI.toast(`Te faltan ◉ ${fmt(v.price - S.coins)} para ${v.name}`); }
       break;
     }
     case 'cos': {
       const c = COSI[arg]; if (!c) break;
       const equip = () => { S.cos[c.cat] = c.id; SV.save(); refreshPlayer(UI.preview); UI.garage(); };
-      if (S.ownedCos[arg]) equip();
+      if (!tieneC(arg)) { if (c.cat === 'tinta') { UI.tp = arg; setTimeout(() => { if (UI.tp === arg) UI.tp = ''; }, 6000); } } else UI.tp = '';
+      if (tieneC(arg)) equip();
       else if (c.ach) UI.toast('Se desbloquea con el logro: ' + priceTxt(c).replace('🏆 Logro: ', ''));
       else if (c.st ? S.stars >= c.st : S.coins >= (c.p || 0)) confirmBox(`¿Comprar «${c.name}» por ${priceTxt(c)}?`, () => { if (c.st) S.stars -= c.st; else S.coins -= c.p || 0; S.ownedCos[c.id] = 1; AU.sfx('buy'); checkAch(null); equip(); });
-      else UI.toast('No te alcanza: ' + priceTxt(c));
+      else if (!conLlave('c:' + arg, c.name)) UI.toast('No te alcanza: ' + priceTxt(c));
       break;
     }
     case 'upg': {
-      const lv = S.up[arg] || 0; if (lv >= 5) break; const pr = UPC[lv];
+      const lv = upDe()[arg] || 0; if (lv >= 5) break; const pr = UPC[lv];
       if (S.coins >= pr) { S.coins -= pr; S.up[arg] = lv + 1; SV.save(); AU.sfx('buy'); UI.garage(); } else UI.toast(`Te faltan ◉ ${fmt(pr - S.coins)}`);
       break;
     }
     case 'read': UI.read(+arg); break;
     case 'closeRead': if (el && el.id === 'oRead' || el.tagName === 'BUTTON') { UI.ov('oRead', 0); UI.story(); } break;
-    case 'set': S.set[arg] = S.set[arg] ? 0 : 1; SV.save(); if (arg === 'hora') RN.hr = null; document.body.classList.toggle('lh', !!S.set.lh); AU.set(S.set.sfx, S.set.music); $('hFps').hidden = !S.set.fps; UI.settings(); break;
+    case 'set': S.set[arg] = S.set[arg] ? 0 : 1; SV.save(); if (arg === 'hora') RN.hr = null; if (arg === 'comic') { ponTinta.u = null; S.set.comicAuto = 0; } document.body.classList.toggle('lh', !!S.set.lh); AU.set(S.set.sfx, S.set.music); $('hFps').hidden = !S.set.fps; UI.settings(); break;
     case 'qual': S.set.q = arg; SV.save(); applyQuality(); UI.settings(); break;
     case 'tut': S.tut = 1; S.tutPedido = 1; SV.save(); UI.toast('El tutorial saldrá en tu próxima partida'); break;
     case 'exp': saveFile('runscooter-partidas-' + dayKey() + '.json', exportJSON(), 'application/json').then(ok => ok && UI.toast('Partidas exportadas ✔')); break;
@@ -311,8 +343,9 @@ function act(a, arg, el) {
     case 'mapa': UI.mapa(); break;
     case 'closeMapa': if (el && (el.id === 'oMapa' || el.closest('button'))) UI.ov('oMapa', 0); break;
     case 'closeMent': if (el && (el.id === 'oMent' || el.closest('button'))) UI.ov('oMent', 0); break;
-    case 'vup': { const V = VEHI[S.veh], VU = S.vup[S.veh] || (S.vup[S.veh] = {}), lv = VU[arg] || 0; if (lv >= 5) break; const pr = vupCost(V, lv); if (S.coins >= pr) { S.coins -= pr; VU[arg] = lv + 1; SV.save(); AU.sfx('buy'); UI.garage(); } else UI.toast('Te faltan ◉ ' + fmt(pr - S.coins)); break; }
+    case 'vup': { const V = VEHI[S.veh], VU = S.vup[S.veh] || (S.vup[S.veh] = {}), lv = S.abierto ? 5 : VU[arg] || 0; if (lv >= 5) break; const pr = vupCost(V, lv); if (S.coins >= pr) { S.coins -= pr; VU[arg] = lv + 1; SV.save(); AU.sfx('buy'); UI.garage(); } else UI.toast('Te faltan ◉ ' + fmt(pr - S.coins)); break; }
     case 'mus': S.set.mus = arg; SV.save(); AU.style = arg; UI.settings(); break;
+    case 'tema': AU.forz = AU.forz === +arg ? -1 : clamp(arg | 0, 0, 11); UI.settings(); break;
     case 'heal': if (S.inj > 0 && S.coins >= 250) { S.coins -= 250; S.inj--; SV.save(); AU.sfx('buy'); UI.garage(); } else UI.toast(S.inj ? 'Te faltan ◉ ' + (250 - S.coins) + ' para el botiquín' : 'No tienes lesiones'); break;
     case 'ment': {
       const [id, how] = String(arg).split(':'), m = MENT.find(x => x.id === id); if (!m || S.ment[id]) break;
@@ -355,7 +388,7 @@ function postalCanvas(g) {
   row('Distancia', fmt(g.p.s) + ' m', 620); row('Entregas · perfectas', g.deliv + ' · ' + g.perf, 672); row(g.ped ? 'Pedidos a barrios' : 'Trucos', String(g.ped ? g.pedN : g.tricks), 724);
   x.fillStyle = bg; x.fillRect(0, 1080, 1080, 252); x.fillStyle = ac; x.fillRect(0, 1080, 1080, 6);
   x.textAlign = 'center'; x.fillStyle = paper; x.font = '700 46px ' + T; x.fillText((VEHI[g.veh.id] || g.veh).name.toUpperCase(), 540, 1150);
-  x.font = '400 34px ' + B; x.fillText('¿Me ganas? ' + new Date().toLocaleDateString('es-CO'), 540, 1210);
+  x.font = '400 34px ' + B; x.fillText('¿Me ganas? ' + new Date().toLocaleDateString(LOC()), 540, 1210);
   x.fillStyle = ac; x.font = '700 30px ' + T; x.fillText(((document.querySelector('meta[property="og:url"]') || {}).content || '').replace(/^https?:\/\//, ''), 540, 1290);
   return c;
 }
@@ -391,7 +424,7 @@ window.addEventListener('keydown', e => {
   const k = e.key, m = { ArrowLeft: 'L', a: 'L', A: 'L', ArrowRight: 'R', d: 'R', D: 'R', ArrowUp: 'U', w: 'U', W: 'U', ' ': 'U', ArrowDown: 'D', s: 'D', S: 'D', f: 'B', F: 'B', Shift: 'B', q: 'Q', Q: 'Q', e: 'E', E: 'E', x: 'K', X: 'K', Control: 'K' }[k];
   if (m && (mode === 'play')) { e.preventDefault(); if (!e.repeat) key(m); return; }
   if ((k === 'Escape' || k === 'p' || k === 'P') && (mode === 'play' || mode === 'pause')) { e.preventDefault(); pause(mode === 'play'); }
-  if (k === 'Enter' && mode === 'menu' && UI.cur === 'sCover') startRun(false);
+  if (k === 'Enter' && mode === 'menu' && UI.cur === 'sCover' && !document.querySelector('.ov.on')) nivAbrir(nivMax());
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; act(b.dataset.act, b.dataset.arg, e.target); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (mode === 'play') pause(true); if (AU.ctx) AU.ctx.suspend().catch(() => {}); } else if (AU.ctx) AU.ctx.resume().catch(() => {}); });
@@ -408,14 +441,14 @@ function tick(dt) {
   if (mode === 'menu' && UI.cur === 'sGarage') { g = GAR; view = 'garage'; }
   else if (mode !== 'menu') { g = G; view = 'play'; }
   if (!g) return;
-  if (mode === 'menu' && (UI.cur === 'sRank' || UI.cur === 'sStory' || UI.cur === 'sMis' || UI.cur === 'sAch' || UI.cur === 'sMent' || UI.cur === 'sSet')) return;
+  if (mode === 'menu' && (UI.cur === 'sRank' || UI.cur === 'sStory' || UI.cur === 'sMis' || UI.cur === 'sAch' || UI.cur === 'sMent' || UI.cur === 'sSet' || UI.cur === 'sNiv' || UI.cur === 'sTienda')) return;
   if (mode === 'play' || (mode === 'menu' && view === 'menu')) {
     acc += dt; let n = 0;
     while (acc >= DT && n < 14) {
       let inp = mode === 'play' ? (Q.shift() || null) : null;
       if ((autoplay || mode === 'menu') && n % 3 === 0) inp = aiThink(g, mode === 'menu' ? 0.85 : 1) || inp;
       if (!inp && (autoplay || mode === 'menu') && (g._bt = (g._bt || 0) + 1) % 40 === 0 && g.p.en > g.enMax * 0.5 && !g.p.brake) inp = 'B';
-      step(g, DT, inp); acc -= DT; n++;
+      step(g, DT, inp); if (g.guia && mode === 'play') guiaStep(g, DT); acc -= DT; n++;
     }
     if (n >= 14) acc = 0;
     events(g);
@@ -425,14 +458,14 @@ function tick(dt) {
       if (g.reto && !g.reto.ok && g.p.s > g.reto.d) { g.reto.ok = 1; UI.toast('🎯 ¡Superaste el reto de tu amigo!', 'g'); AU.sfx('rank'); }
       if (g.ghost) { const q = g.ghostQ = ghostAt(g.ghost, g.t); if (q && !g.ghost.ah && g.t > 3 && g.p.s > q.s + 2) { g.ghost.ah = 1; UI.toast('👻 ¡Pasaste a tu fantasma de hoy!', 'g'); AU.sfx('combo'); } }
       UI.updHud(g);
-      if ((misT += dt) > 0.3) { misT = 0; checkMissions(g, false); }
+      if ((misT += dt) > 0.3) { misT = 0; checkMissions(g, false); if (g.niv) nivTick(g, false); }
       if (!g.p.alive && g.p.deadT > 1.1 && !overShown) onDeath();
       fpsA.push(dt); if (fpsA.length > 240) fpsA.shift();
-      if (!qChecked && fpsA.length >= 240 && SV.S.set.q === 'auto') { qChecked = true; const avg = fpsA.reduce((a, b) => a + b, 0) / fpsA.length; if (avg > 1 / 40 && SV.S.set.qAuto !== 'low') { SV.S.set.qAuto = 'low'; SV.save(); applyQuality(); } }
+      if (!qChecked && fpsA.length >= 240 && SV.S.set.q === 'auto') { qChecked = true; const avg = fpsA.reduce((a, b) => a + b, 0) / fpsA.length; if (avg > 1 / 40 && SV.S.set.qAuto !== 'low') { SV.S.set.qAuto = 'low'; SV.save(); applyQuality(); } else if (avg > 1 / 32 && SV.S.set.comic && !SV.S.set.comicAuto) { SV.S.set.comic = 0; SV.S.set.comicAuto = 1; SV.save(); ponTinta.u = null; UI.toast('Apagué la estética de cómic para que ruede fluido. Vuelve a encenderla en Ajustes'); } }
     }
   } else if (mode === 'dead' || mode === 'over') {
     if (mode === 'dead') { reviveT -= dt; $('rvRing').textContent = Math.max(0, Math.ceil(reviveT)); if (reviveT <= 0) endRun(); }
-    step(g, dt, null); g.ev.length = 0;
+    if (g.win) { g.p.inv = 99; g._wt = (g._wt || 0) + 1; } step(g, Math.min(dt, 0.05), g.win && g._wt % 3 === 0 ? aiThink(g, 1) : null); g.ev.length = 0;
   } else if (mode === 'count') {
     count -= dt; const el = $('hCnt'); el.hidden = count <= 0; el.textContent = Math.ceil(count);
     if (count <= 0) { mode = 'play'; acc = 0; }
@@ -441,21 +474,21 @@ function tick(dt) {
   const rn = view === 'play' && RN.rk > 0.35; if (rn !== tick.rain) { tick.rain = rn; $('rain').classList.toggle('on', rn); AU.rainOn(rn); }
   if (rn && mode === 'play' && Math.random() < dt * 0.06) { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); setTimeout(() => AU.sfx('thunder'), 300 + Math.random() * 600); }
   if (SV.S.set.fps && mode === 'play') { const f = fpsA.length ? fpsA.length / fpsA.reduce((a, b) => a + b, 0) : 0; $('hFps').textContent = Math.round(f) + ' FPS · ' + R.draws + ' dibujos'; }
-  AU.tempo = 112 + (g.p.v > 14 ? Math.min(26, (g.p.v - 14) * 1.2) : 0); AU.inPlay = mode === 'play' || mode === 'count';
+  AU.tempo = 112 + (g.p.v > 14 ? Math.min(26, (g.p.v - 14) * 1.2) : 0); AU.inPlay = mode === 'play' || mode === 'count'; AU.estado(g, mode);
   const sir = mode === 'play' && !!(g.pol && g.pol.k === 'pol'); if (sir !== tick.sir) { tick.sir = sir; AU.sirenOn(sir); }
-  RN.frame(g, view, now, dt);
+  ponTinta(view === 'play' ? g : null); RN.frame(g, view, now, dt);
 }
 
 /* ---- inicio ---- */
 function boot() {
   SV.load(); if (SV._imp) setTimeout(() => UI.toast('🌐 Tu progreso de la Edición Original viajó a Orbe', 'g'), 900);
-  const cv = $('cv'); let ok = false;
+  idiomaIni(); const cv = $('cv'); let ok = false;
   try { ok = R.init(cv); } catch (e) { ERR.push('webgl: ' + e.message); }
   if (!ok) { document.body.insertAdjacentHTML('beforeend', '<div class="nogl"><div><h1 class="mega" style="font-size:60px;color:#1d4e79">RUN SCOOTER</h1><p>Tu navegador no tiene WebGL activado. Prueba con Chrome, Safari o Firefox actualizados.</p></div></div>'); return; }
   applyQuality(); window.addEventListener('resize', () => { applyQuality(); if (UI.cur === 'sCover') UI.fit(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => UI.fit()); document.body.classList.toggle('lh', !!SV.S.set.lh);
   RN.init(); AU.set(SV.S.set.sfx, SV.S.set.music);
-  const atlas = () => { try { R.texture(makeAtlas()); } catch (e) { ERR.push('atlas: ' + e.message); } };
+  const atlas = boot.atlas = () => { try { R.texture(makeAtlas()); } catch (e) { ERR.push('atlas: ' + e.message); } };
   const fl = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('40px "Titulos"'), document.fonts.load('800 40px "Cuerpo"')]) : Promise.resolve();
   Promise.race([fl, new Promise(r => setTimeout(r, 1500))]).then(atlas, atlas);
   newDemo(); refreshPlayer(); UI.show('sCover'); $('hFps').hidden = !SV.S.set.fps;
@@ -470,8 +503,9 @@ function boot() {
   setTimeout(() => { const S = SV.S; if (S.daily.last !== dayKey()) claimDaily(); }, 600);
   /* (2.8) un enlace con #reto=XXXXXX acepta el reto de un amigo; el código se valida y se borra de la barra */
   const hm = /[#&]reto=([0-9A-Za-z-]{6,12})/.exec(location.hash || ''); if (hm) { setTimeout(() => retoAccept(hm[1]), 1400); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sin historial */ } }
+  TIENDA.iniciar(); AVISO.iniciar();
   requestAnimationFrame(loop);
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !window.Capacitor && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(e => ERR.push('sw: ' + e.message));
 }
-window.__RS = { simulate, aiThink, ERR, get G() { return G; }, get mode() { return mode; }, get S() { return SV.S; }, start: startRun, menu: toMenu, act, key, set autoplay(v) { autoplay = !!v; }, R, RN, UI, SV, exportJSON, exportCSV, importJSON, VERSION };
+window.__RS = { AU, simulate, aiThink, ERR, get G() { return G; }, get mode() { return mode; }, get S() { return SV.S; }, start: startRun, menu: toMenu, act, key, set autoplay(v) { autoplay = !!v; }, R, RN, UI, SV, exportJSON, exportCSV, importJSON, VERSION, NIV, REW, CANAL, startNivel: n => startRun(false, false, false, n), nivTick, TIENDA, AVISO };
 boot();

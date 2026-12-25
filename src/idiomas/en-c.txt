@@ -1,0 +1,154 @@
+#1
+Every EMSAY courier starts like this: sneakers, a bag and nerve.
+Parkour: you hop rocks, fences and bollards on your own
+Two wheels in front, two behind: the nimblest between lanes.
+Double jump in the air
+Four wheels in a row: quick on the asphalt.
+Wheels in line: puddles won't knock you down
+Board, grip tape and attitude. Every jump is a trick.
+High ollie and tricks ×{0}
+Long board, soft wheels: it flies downhill.
+Faster descents without losing control
+The kick-and-go classic. Steady and noble.
+Balance: the wobble lasts {0} s (not {1} s)
+One wheel, one saddle and a lot of circus.
+Tightrope walker: side bumps don't make you wobble
+Queen of the bikeway, with a basket of magazines.
+EMSAY's official delivery vehicle, with a crate of magazines.
+Deliveries ×{0} (points and coins)
+Assisted pedaling to deliver without a sweat.
+Assist: climbs don't slow you down
+Full battery: magnet, turbo and x{0} last longer.
+#2
+Powers last +{0} % longer
+One single wheel and plenty of balance. The most modern.
+Mini magnet: attracts nearby coins
+Looks like a tiny motorbike and makes no noise.
+Big battery: +{0} % energy
+With an EMSAY top box. Mind the speed limit.
+Goes out on the street · deliveries +{0} %
+The newsroom's car, with a sign on the roof.
+Bodywork: takes a hit every {0} s
+With a crew that helps you deliver the whole edition.
+Crew: deliveries happen on their own, and perfectly
+Captain Comet's invention. Runs on land, flies with ↑.
+Thrust: {0} boosts in the air and a slow fall
+First delivery
+Deliver your first magazine
+Neighborhood mail carrier
+Deliver {0} magazines in total
+Golden streak
+Halfway there
+Marathon
+#3
+Add up {0} m in total
+Full pockets
+Gather {0} coins in total
+Acrobat
+Do {0} tricks in one run
+King of the truck
+Get on {0} trucks in one run
+In the rain
+Reach a rainy edition
+City mole
+Go through a tunnel
+Collector
+Own {0} vehicles
+Stylish
+Own {0} style items
+EMSAY reader
+Recover all {0} pages
+Early bird
+A {0}-day gift streak
+Challenger
+#4
+Beat a Daily Challenge
+Legend
+Reach the rank of Legend
+Total power
+Use {0} powers in one run
+Spelling
+Complete the word EMSAY
+Glider
+Fly with the umbrella
+Good citizen
+Slippery
+Lose the police {0} times
+Duelist
+Total balance
+Slide {0} m on rails in one run
+Voracious reader
+Recover {0} pages
+Archive
+Recover every page
+In shape
+#5
+Reach {0} fitness
+Diligent apprentice
+Learn {0} mentor skills
+Best friend
+Get a pet
+Sprinter
+Tap ⚡ {0} times in one run
+Swipe ↓ in the air to drop fast and duck as you land.
+Two light hits within {0} seconds take you down: cones, puddles and bumps count.
+The left lanes come head-on: use them only to overtake.
+Tap the delivery button when the ring is green: PERFECT delivery and double points.
+On red, cars cross. Hold BRAKE, wait for green and earn good-citizen points.
+On steep descents brake a little or you'll lose control.
+Boost uses breath. Train on foot or with human-powered vehicles and your fitness grows.
+With an engine, stay under the limit: if the police follow you, floor it or brake and change lanes.
+Jump onto rails to slide: they give points, style and energy.
+If an animal crosses, brake or pass where it has already crossed.
+Free zones recharge your energy and tricks count double.
+Mentors teach skills: do them a favor or pay for the lesson.
+Every {0} m the edition changes: Orbe has neighborhoods from all over the world.
+#6
+The lost pages tell the story of Don Gustavo.
+The Daily Challenge is the same for everyone: same route, same order of obstacles.
+Kiko Parkour
+Parkour
+Double jump on foot and on every human-powered vehicle.
+Travel {0} m on foot
+Little Lagos
+If there's a wall, there's a way.
+On foot (and along the walls)
+The Skater
+Drift
+You change lanes {0} % faster.
+Neon Avenue
+This isn't a race, it's a conversation!
+Doña Correo
+Mail carrier's arm
+Perfect deliveries are easier and from farther away.
+Downtown Orbe
+A letter on time is worth two.
+Coach Tito
+#7
+Lungs of steel
++{0} % breath, and you recover it faster.
+Use boost {0} times
+Golden Savanna
+Breathe, pedal, repeat.
+Coach Brake
+Fine braking
+You brake {0} % faster and dogs don't chase you.
+World River Bridge
+Braking in time is winning too.
+Ollie
+Street tricks
+Tricks and rails are worth double.
+Sakura District
+Every rail is a blank page.
+Don Gustavo
+Editor's eye
+More lost pages and letters appear.
+Kilometer Zero
+The magazine was never mine. It belongs to whoever delivers it.
+#8
+Old bicycle
+Captain Comet
+Gives you her Jetpack
+The most special vehicle in Orbe.
+Nordic Harbor
+Shortcut? Better from above.

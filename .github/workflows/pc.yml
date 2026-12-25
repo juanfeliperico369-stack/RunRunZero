@@ -1,0 +1,59 @@
+name: Programas de PC (Windows, Mac y Linux)
+# (3.0) en cada versión que llega a main arma los tres programas gratis y los sube a Releases (v + VERSION).
+# A mano (Run workflow → canal «pago») arma los de las tiendas, sin avisos: quedan solo como artefacto, tres días, para subirlos a Steam, Epic, etc.
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'escritorio/**', 'negocio.json', 'tools/build.mjs', 'tools/escritorio.mjs', '.github/workflows/pc.yml']
+  workflow_dispatch:
+    inputs:
+      canal: { description: 'gratis o pago', type: choice, options: [gratis, pago], default: gratis }
+permissions:
+  contents: read
+concurrency: { group: "pc-${{ inputs.canal || 'gratis' }}", cancel-in-progress: false }
+jobs:
+  armar:
+    name: ${{ matrix.so }}
+    runs-on: ${{ matrix.so }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { so: [windows-latest, macos-latest, ubuntu-latest] }
+    defaults: { run: { shell: bash } }
+    env: { CANAL: "${{ inputs.canal == 'pago' && 'pago' || 'web' }}", CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - run: node tools/escritorio.mjs
+      - name: Dependencias exactas (package-lock.json)
+        working-directory: escritorio
+        run: npm ci --no-audit --no-fund && node node_modules/electron/install.js
+      - name: El programa abre y el juego arranca
+        if: runner.os == 'Linux'
+        working-directory: escritorio
+        run: xvfb-run -a node_modules/.bin/electron . --no-sandbox --comprobar
+      - name: Empacar
+        working-directory: escritorio
+        run: npm run empacar && cd salida && rm -rf *-unpacked mac-* .icon* builder-* *.yml *.blockmap && ls -la
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: "pc-${{ matrix.so }}", path: escritorio/salida/RunScooter-*, retention-days: 3, if-no-files-found: error }
+  publicar:
+    if: inputs.canal != 'pago' && github.ref == 'refs/heads/main'
+    needs: armar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { pattern: 'pc-*', merge-multiple: true, path: pc }
+      - name: Subir a Releases con sus huellas
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", SHA: "${{ github.sha }}" }
+        run: |
+          VER=$(grep -oE "VERSION = '[0-9.]+'" src/ui.js | grep -oE '[0-9.]+'); (cd pc && sha256sum RunScooter-* > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          for f in RunScooter-win-x64.exe RunScooter-mac-universal.dmg RunScooter-linux-x86_64.AppImage; do [ -f "pc/$f" ] || { echo "::error::falta $f"; exit 1; }; done
+          gh release view "v$VER" >/dev/null 2>&1 || gh release create "v$VER" --target "$SHA" --title "Run Scooter $VER" --notes "Windows, Mac y Linux, gratis y con todo abierto. Los programas no llevan firma comercial: el sistema puede avisar al abrirlos la primera vez. Huellas en SHA256SUMS.txt. Página: https://juanfeliperico369-stack.github.io/RunRunZero/oficial/"
+          gh release upload "v$VER" pc/* --clobber

@@ -1,0 +1,84 @@
+{
+  "name": "run-scooter",
+  "version": "3.0.0",
+  "description": "Run Scooter: la ciclovía sin fin",
+  "author": "El autor de Run Scooter",
+  "private": true,
+  "main": "principal.js",
+  "scripts": {
+    "iniciar": "electron .",
+    "empacar": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.juanfeliperico.runscooter.pc",
+    "productName": "Run Scooter",
+    "copyright": "© 2026 El autor de Run Scooter",
+    "directories": {
+      "output": "salida"
+    },
+    "files": [
+      "principal.js",
+      "juego/**"
+    ],
+    "asar": true,
+    "artifactName": "RunScooter-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icono.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.games",
+      "icon": "icono.png",
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Game",
+      "icon": "icono.png"
+    }
+  }
+}

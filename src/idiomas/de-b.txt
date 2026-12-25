@@ -1,0 +1,566 @@
+#1
+Die angesagteste Redaktion sucht die schnellsten Kuriere von Orbe
+Die neuen Neuigkeiten · jede Woche
+Liefere die neuesten Neuigkeiten!
+Endlos
+Tagesrennen
+Freie Zone
+Straße ins Nichts
+Heute
+Garage
+Mentoren
+Seiten
+Missionen
+Rangliste
+Erfolge
+Kiosk
+Teilen
+Einstellungen
+Tafel
+Titelseite
+Schlagzeile
+#2
+Die aktuellste Zeitschrift auf Rädern
+Ausgabe
+Fitness
+Können
+Rekord {0}
+Buchstaben
+Unverletzt
+Verletzung
+Pause
+Weiter
+Weiter ▶
+Neu starten
+Ton: an
+Ton: aus
+Musik: an
+Musik: aus
+An
+Aus
+Weitermachen?
+Gestürzt!
+#3
+Sturzgrund: {s}.
+Wiederbeleben
+Nein, danke
+Ende:
+Nochmal
+Postkarte
+Abbrechen
+Bestätigen
+Schließen
+Die Tafel
+Dein Platz auf der Tafel
+Nummer Eins von Orbe
+Gewinne die vorige Saison
+Diesen Platz hast du noch nicht erreicht
+Level geschafft!
+Nächstes ▶
+Das Ende ▶
+Das Ende
+Comic
+Los geht's!
+#4
+Zurück
+Gelöst!
+Was du gelöst hast, bleibt gespeichert.
+Das hattest du schon
+Du hast {s} geschlagen!
+{s} war zuerst da. Revanche!
+Sei bei {0} m vor deinem Führer da
+Haut
+Frisur
+Helm
+Gesicht
+Kleidung
+Rücken
+Lack
+Spur
+Haustier
+Tinte
+Kamera
+Fahrzeug
+Tinte: wie Orbe gezeichnet wird
+#5
+Kamera: die Straße anders sehen
+Deine Figur · Haut
+Lack des Fahrzeugs
+Haustier (fängt Münzen der Nachbarspur)
+In der Garage
+und unterwegs
+Fahrzeuge
+Stil
+Upgrades
+In Gebrauch
+Angelegt
+Gewählt
+Tippen zum Benutzen
+Muskelkraft
+Elektrisch
+Motor
+Spezial
+Straße
+Tempo
+Schub
+#6
+Sprung
+Lenkung
+Geschwindigkeit
+Maximum
+Dein Körper
+gesund
+Fitness wächst zu Fuß und mit Muskelkraft; Können durch Tricks und Geländer.
+Verbandskasten
+Allgemeine Upgrades
+Upgrades: {s}
+Motor und Räder: +{0} % Tempo pro Stufe
+Mehr Schub bei jedem ⚡
+Schnellere Spurwechsel
+Glück
+Erfolg: {s}
+{s} für ◉ {0} kaufen?
+„{s}“ für ◉ {0} kaufen?
+„{s}“ für ✦ {0} kaufen?
+Dir fehlen ◉ {0} für {s}
+Dir fehlen ◉ {0}
+#7
+Reicht nicht: ◉ {0}
+Reicht nicht: ✦ {0}
+Sprache
+Comic-Look
+Tinte, Raster und Papier. Änderbar unter Garage → Stil
+Soundeffekte
+Musik
+Vibration
+Auf unterstützten Handys
+FPS anzeigen
+Linkshänder-Modus
+⚡ SCHUB-Knopf links
+Echte Uhrzeit
+Der Himmel von Orbe folgt deiner Uhr: Abendrot und Nacht
+Grafikqualität
+Auto passt sich deinem Handy an
+auto
+hoch
+niedrig
+Soundtrack
+#8
+Rock, Elektro oder Mix je nach Ausgabe
+Mix
+Steuerung
+Wische ← → ↑ ↓ · Knöpfe: ⚡ Schub, ■ Bremse, ✉ Lieferungen · Tastatur: Pfeile/WASD, Leertaste springt, F oder Shift Schub, X Bremse, Q und E liefern, P Pause
+Herausforderung eines Freundes
+Gib den Code mit {0} Buchstaben ein (gilt nur am selben Tag)
+Tutorial
+Grundgesten noch einmal ansehen
+Ansehen
+Meine Läufe ({0})
+.json exportieren
+.csv exportieren
+Importieren
+Gefahrenzone
+Fortschritt löschen
+GESAMTEN Fortschritt löschen? Das ist endgültig (vorher exportieren).
+Einstellungen & Daten
+Bremse
+Atem
+Akku
+#9
+Benzin
+Treibstoff
+Steigung {0} %
+Gefälle {0} %
+Vorsicht!
+Ausgabe {0}
+Regen
+Rot · bremsen
+Gelb
+Grün · weiter
+Tier überquert
+Bremse bergab!
+Polizei in {0} m
+Hund! Gas geben oder bremsen
+Enge Straße
+Spur {0}
+Spuren {0} und {1}
+Park
+Tricks ×{0}
+bremse zum Ausruhen
+#10
+Lieferungen
+Stil ×{0}
+Geradeaus
+Gasse
+{0} Spur
+{0} Spuren
+Serie ×{0}
+Bestellung für
+Zeitung
+Zeitschrift
+Post
+Poster
+Paket
+Jetzt!
+Perfekt! +{0}
+Lieferung verpasst
+Auf dieser Seite ist nichts zu liefern
+Booster! +Energie
+Turbo
+{0} Punkte
+#11
+Schutzhelm
+Gleitschirm: Flieg!
+Regenschirm
+Haarscharf! +{0}
+Geländer! Rutschen und punkten
+Außer Atem
+Akku leer
+Benzin leer
+Treibstoff leer
+warte auf Erholung
+{s} will dich überholen: nutze ⚡ und halte dagegen
+{s} hat dich überholt
+Du hast {s} überholt! +{0}
+{s} ist entkommen
+{s} hat dir eine Lieferung geklaut
+{s} hinter dir
+Zu schnell! Vollgas, oder bremsen und Spur wechseln
+Ein Hund jagt dich! Gib Gas, oder bremse, um ihn zu beruhigen
+Abgehängt! +{0}
+Bußgeld: −◉ {0}
+#12
+Bei Rot gefahren!
+Guter Bürger +{0}
+Eis! Kurz kein Spurwechsel
+Trick unfertig · keine Punkte
+Buchstabe {s}
+Seite {0} gefunden: {s}
+Seite {0}
+Geschenk: ◉ {0} Münzen
+Geschenk: ✦ {0} Stern
+Neues Teil: {s}
+Tagesgeschenk: ◉ {0}
+Tagesgeschenk: ✦ {0}
+Mission: {s}
+Erfolg: {s} · +✦ {0}
+Neuer Rekord!
+Streckenrekord!
+Neuer Rang: {s}!
+Preis: ◉ {0}
+Punkte ×{0}
+Punkte
+#13
+Strecke
+Münzen
+Erreichte Ausgabe
+Lieferungen · perfekt
+Ampeln · Duelle · haarscharf
+Booster
+Stürze
+Gefahren
+Geländer
+Tipp: {s}
+Harter Aufprall: leichte Verletzung (−{0} % Atem). Heile sie mit dem Verbandskasten in der Garage oder mit {1} m ohne harten Aufprall.
+Du hast dich von einer Verletzung erholt.
+Rang
+Die Stadt
+Meine Rekorde
+Du
+dein bester Lauf
+Noch keine Läufe. Los geht's!
+Die verlorenen Seiten von EMSAY
+Alle
+#14
+Du hast {0} von {1} Seiten gefunden. Such sie auf dem Radweg: Sie leuchten mintgrün.
+Archiv komplett! Du hast alle Seiten gefunden. Don Gustavo wäre stolz.
+Missionen:
+Arten von Aufgaben
+Erfüllte Missionen: {0}. Alle {1} Missionen gibt es ✦ {2} Stern.
+Rekord:
+Medaillen des Radwegs
+Tu ihnen einen Gefallen oder bezahle die Stunde: Sie bringen dir ihr Können für immer bei.
+Gefallen: {s}
+Gefallen offen
+Abholen!
+Profil ansehen
+Gelernt
+Lehrt
+Gefallen
+Stunde
+Eigenes Fahrzeug
+◉ {0} zahlen
+Hier ist das Spiel gratis und komplett
+Fahrzeuge, Stile, Tinten, Kameras und alle hundert Level, offen vom ersten Tag an. Die Geschichte geht weiter, wo sie steht.
+#15
+Spenden
+Bald
+Run Scooter macht ein einziger Mensch. Jeder Betrag hilft, dass es weiterrollt.
+Gratis herunterladen
+Für Windows, Mac und Linux. Ohne Internet, ohne Konto, dein Spielstand bleibt auf deinem Computer.
+Herunterladen
+Auch in Stores
+Dort zu kaufen ist eine weitere Art, uns zu unterstützen.
+Gratis
+Alles offen
+Schalte es aus, um alles von null an zu erspielen. Du verlierst nichts: Du kannst es wieder einschalten
+Jetzt erspielst du dir alles
+Nichts gibt es nur für Geld.
+Die hundert Level geben den ganzen Katalog her. Dein Spielstand lebt auf deinem Gerät: exportiere ihn jederzeit in den Einstellungen.
+Vollversion
+Alles offen und ohne Werbung, für immer. Deine Geschichte geht weiter, wo du warst, und du kannst zu jedem Level springen. Danke für den Kauf von Run Scooter.
+Für immer deins, ohne Werbung und mit allen Saisons. Danke für deine Unterstützung.
+Alle Fahrzeuge, Stile, Tinten, Kameras, Level und Saisons, für immer. Ohne Werbung. Eine Zahlung.
+Ein Schlüssel
+Öffnet ein einzelnes Teil deiner Wahl in der Garage.
+#16
+Du hast: {0}
+Trinkgeld
+Bringt nichts außer unserem Dank und mehr Run Scooter.
+Käufe wiederherstellen
+Käufe wiederhergestellt ✔
+Der Store ist gerade nicht verfügbar. Alles lässt sich erspielen
+Der Kauf wurde nicht abgeschlossen
+Alles für immer offen und ohne Werbung! Danke
+Danke, dass du Run Scooter unterstützt!
+Du hast einen Schlüssel: Er öffnet jedes Teil in der Garage
+„{s}“ mit einem Schlüssel öffnen? Du hast noch {0}.
+„{s}“ kann man erspielen. Jetzt mit einem Schlüssel für {s} öffnen?
+Werbung
+Hinweise
+Ohne Werbung und alles offen:
+Run Scooter ist gratis. Wenn es dir gefällt, unterstütze es:
+Zum ersten Mal hier? Tutorial unter ⚙️ Einstellungen → Tutorial einschalten (optional)
+Ich habe den Comic-Look ausgeschaltet, damit es flüssig läuft. In den Einstellungen geht er wieder an
+Wische ↑ zum Springen
+Wische ↓ zum Ducken
+#17
+Wische ← → zum Ausweichen
+Tippe auf ✉ zum Liefern
+Fahre über {0} Booster
+Rutsche {0} m auf Geländern
+Bring deinen Stil auf ×{0}
+Mach {0} Tricks im Park
+Rolle {0} m ohne Sturz
+die Abfahrt ohne Bremsen
+ein Auto an der Kreuzung
+ein wütender Hund
+Nacht
+Nebel
+Geliehenes Fahrzeug
+Irres Rad
+Der Graue Schatten
+Sammle {0} Münzen in einem Lauf
+Schaffe {0} m in einem Lauf
+Springe {0} Mal
+Ducke dich unter {0} Ästen oder Schranken
+Öffne {0} Geschenke
+#18
+Benutze {0} Kräfte
+Mach {0} Tricks in der Luft
+Hol {0} Punkte in einem Lauf
+Schaffe {0} m ohne Wackeln
+Steig auf {0} Lastwagen
+Erreiche Ausgabe {0}
+Mach {0} Lieferungen
+Mach {0} perfekte Lieferungen
+Fahre haarscharf an {0} Leuten vorbei
+Beachte {0} rote Ampeln
+Rutsche {0} m über Geländer
+Gewinne {0} Duelle gegen Rivalen
+Schaffe {0} Lieferungen in Folge
+Magnet
+Punkte x{0}
+Geschenkglück
+Atem und Akku
+Räder und Turnschuhe
+Bremsen
+Liefertasche
+#19
+EMSAY-Petrol
+Titel-Creme
+Rot Session {0}
+Finales Senfgelb
+Neonlila
+Sonntagsgold
+Kurier
+Typologien
+Mündliches Grau
+Rot und Schwarz
+Letzte Session
+Sakura
+Karibik
+Kaffeefeld
+Doc Element
+Petrol
+Creme
+Rot
+Orange
+Senf
+#20
+Mattschwarz
+Sakura-Rosa
+Minzgrün
+Neonblau
+Keine
+Staub
+EMSAY-Konfetti
+Neonlinie
+Sterne ✦
+Zimt
+Honig
+Elfenbein
+Kakao
+Ebenholz
+Kurz schwarz
+Brauner Zopf
+Afro
+Roter Zopf
+Kurz blond
+Blauer Dutt
+#21
+Lila Dutt
+Redaktionsgrau
+Kein Haustier
+Hund Schlagloch
+Katze Klecks
+Papagei Sonntag
+Papierboot
+Punk-Iro
+Laufender Briefkasten
+Katzenohren
+Reife Ananas
+Irrer Propeller
+Hut mit Krempe
+Astronaut
+Tintenhörner
+Krone der Tafel
+Druckstreifen
+Werkstatt-Latzhose
+Limonade
+Nachtschicht
+#22
+Blaupause
+Probe-Magenta
+Verschüttete Tinte
+Titel-Anzug
+Druck-Cyan
+Druck-Magenta
+Druck-Gelb
+Aschgrau
+Gold der Tafel
+Seiten im Wind
+Frische Tinte
+Blasen
+Blütenblätter
+Feuerschweif
+Regenbogen
+Gelber Blitz
+Minz-Afro
+Magenta-Zopf
+Tinten-Dutt
+Ente Chef
+#23
+Fuchs Schlagzeile
+Flotte Schildkröte
+Pressedrohne
+Ungeschminkt
+Sonnenbrille
+Roter Schal
+Augenmaske
+Redakteursbart
+Fliegerbrille
+Entenschnabel
+Neonaugen
+EMSAY-Tasche
+Lieferbox
+Flagge von Orbe
+Heldenumhang
+Lautsprecher
+Riesensonnenblume
+Papierflügel
+Papprakete
+Klassisch
+#24
+Knapp über dem Boden
+Drohne
+Aus dem Helm
+Wie im Kino
+Die der Saison
+Sonntagsraster
+Zweifarb-Riso
+Nasses Neon
+Kupferstich
+Noir in Rot
+Aquarell
+Kopierer-Fanzine
+Erfinderplan
+Graue Tinte
+Goldene Titelseite
+Neuling
+Lehrling
+Radler
+Roller
+Flink
+#25
+Experte
+Meister
+Elite
+Geschichte
+Klatsch
+Nachrichten
+Bücher
+Veranstaltungen
+Leitartikel
+SESSION {0}
+ZUHÖREN & HÖREN
+PROMENADE
+STRANDAUSGABE
+MÜNDLICH
+KAFFEEFARM
+ENTWIRREN
+NEBELWALD
+TEXTSORTEN
+BRÜCKE ÜBER DEN FLUSS
+DIE ROUTE
+#26
+NEONAUSGABE
+LANDSTRASSE
+KÜSTE
+WÜSTE
+SCHNEEGIPFEL
+SEENWALD
+Sonntagsausgabe
+Alle Lieferungen zählen ×{0}
+Buchmesse von Orbe
+Doppelt so viele verlorene Seiten
+Radweg-Marathon
+Überall Läufer und +{0} % XP
+Karneval der Tausend Räder
+Münzen ×{0} und Konfetti für alle
+Post-Donnerstag
+Post zählt doppelt
+Drachenfest
+Viel mehr Gleitschirme
+Flohmarkt
+Mehr Geschenke auf dem Weg
+#27
+Zu Fuß
+Rollschuhe
+Inlineskates
+Skateboard
+Longboard
+Tretroller
+Einrad
+Fahrrad
++{0} % Punkte
+Lastendreirad
+E-Bike
+E-Tretroller
+Elektro-Einrad
+Elektroroller
+Kuriermotorrad
+Pressewagen
+EMSAY-Laster
+Jetpack
+Sammle {0} Münzen

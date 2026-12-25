@@ -1,5 +1,5 @@
 node_modules/
-tools/.bundle.check.js
+tools/.bundle.*.js
 *.log
 entrega/
 # skills externas que instala cada IA (node motor.mjs skills --integrar): no se suben
@@ -28,3 +28,8 @@ google-services.json
 .env
 .env.*
 !.env.example
+
+# (3.0) programas de PC: se arman en la publicación
+escritorio/juego/
+escritorio/salida/
+movil/

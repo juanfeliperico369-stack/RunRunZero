@@ -1,0 +1,191 @@
+#1
+Entregar a la izquierda
+Entregar a la derecha
+Freno: mantén presionado
+Impulso: toca seguido para acelerar
+EMSAY busca a los mejores velocistas de Orbe
+Recupera páginas perdidas para leer los titulares
+carrera del día en la ciclovía
+Terminar y ver mi habilidad
+Sonido
+Regalo diario
+Disponible cada día
+¡Tu regalo!
+Abrir
+Mapa de Orbe
+Perfil de {s}
+Mezcla: cada temporada y cada barrio con su tema. O solo rock, o solo electrónica
+Tocadiscos
+Doce temas propios. Cada temporada tiene el suyo: toca uno para oírlo
+Código de reto
+Récord de distancia
+#2
+Récord de distancia: {0} m
+LIMONADA DEL PUENTE
+Bien fría
+El chorro de cinco minutos fue un error. El sabor, no.
+CAFÉ CHUCHO
+Abierto desde las cuatro
+Lleva canela. No se lo diga a nadie.
+PELUQUERÍA LA TINTA
+Magenta en veinte minutos
+El gris sale gratis, con los años.
+ZAPATOS PEPA LUZ
+Para dormir rápido
+Bañados en dorado. Sueños veloces.
+Primera clase gratis
+Cincuenta alumnos, cero rodillas raspadas.
+COMETAS ALTO ANDINO
+Si se escapa, vuelve
+Garantía de viento por un año.
+AREPAS TAMARINDO
+Servidas en patines
+#3
+Se han caído tres veces. Los platos, nunca.
+MUDANZAS DESPACITO
+Con galletas
+Bloqueamos la calle, pero invitamos.
+TALLER DON LUCHO
+Frenos afinados de oído
+Si rechina, conversa. Si conversa, tiene arreglo.
+SE BUSCA PATO
+Responde a «Jefe»
+Lleva sombrero. No lo contradiga.
+BUZONES RIQUELME
+Dicen gracias
+El modelo de lujo también pide disculpas.
+PARAGUAS EL OPTIMISTA
+También vuelan
+Úselo cerrado si va de afán.
+Aguanta {0} m sin caerte
+Desliza {0} m sin perder el equilibrio
+Haz {0} trucos de calle
+Lleva el estilo a ×{0}, como una conversación
+#4
+Pisa {0} impulsores y lee la vía
+Rueda {0} m con control
+Rueda {0} m sin caerte: la carta llega entera
+Salta {0} veces sin parar
+Salta {0} veces: el cielo es el límite
+Salta {0} veces: si hay muro, hay camino
+El código tiene {0} letras y números (sin {1}, {2}, I ni O)
+Ese código no es válido: revisa las letras
+Ese reto era de otro día: la carrera del día cambia cada día
+Ese reto no tiene distancia: pide otro código
+Reto aceptado: {0} m
+juega ★ Carrera del día
+Reto de un amigo: llega a {0} m
+Tu fantasma de hoy llegó a {0} m
+¡pásalo!
+IMPULSO gasta {s}
+FRENO para semáforos, bajadas y animales
+misma ruta para todos y rivales en pista
+Cumple los retos para subir tu habilidad
+en pausa terminas la sesión
+#5
+Pedido: llévalo a {s}
+Nuevo pedido: llévalo a {s}
+en las esquinas busca 📦
+¡Pedido entregado en {s}! +{0}
+Despistaste a {s} en la esquina
+Reto {0} cumplido: {s}
+¡Clase de {s} completa!
+¡Al piso! El estilo vuelve a ×{0}
+Descansaste: energía al máximo
+Descansaste: energía al máximo y te curaste una lesión
+¡Listo! Reparte las nuevas nuevas por todo Orbe
+¡Maniobra evasiva! +{0}
+El perro se calmó
+¡Lo dejaste atrás! +{0}
+¡Te alcanzó el perro!
+Resbalando… espera
+La arena te frena
+¡EMSAY COMPLETO!
+Se desbloquea con el logro: {s}
+El tutorial saldrá en tu próxima partida
+#6
+Partidas exportadas ✔
+CSV exportado ✔
+Partidas importadas ✔
+Archivo no válido
+Progreso borrado
+No tienes lesiones
+Postal lista para compartir
+No se pudo crear la postal
+Barrio nuevo en tu mapa: {s}
+¡Superaste el reto de tu amigo!
+¡Pasaste a tu fantasma de hoy!
+Tu progreso de la Edición Original viajó a Orbe
+el hielo
+el separador de la vía
+el separador de la bifurcación
+la arena
+otra persona
+un andamio de obra
+un bache
+un camión descargando
+#7
+un carro
+un charco
+un cono
+un contenedor de basura
+un kiosco
+un peatón
+un resalto a toda velocidad
+un tronco caído
+una alcantarilla destapada
+una baranda
+una bici parqueada
+una caída
+una caseta
+una grieta del pavimento
+una rama baja
+una rampa
+una roca
+una talanquera
+una valla de obra
+unas bolsas de basura
+#8
+unos bolardos
+Revivir · ✦ {0}
+la edición
+la zona libre
+Bifurcación
+Elige tu ruta
+EMSAY presenta
+Ferretería
+El tornillo feliz
+Maderas
+Depósito El Roble
+Tienda
+Mecato y gaseosa
+Guarapo
+De caña
+Arepas
+Y empanadas
+Trucos
+Descanso
+Kiosco EMSAY
+#9
+Las nuevas nuevas
+Feria del Libro
+De Orbe
+Carnaval
+De las mil ruedas
+De la ciclovía
+Festival
+De cometas
++{0} estrella por {1} misiones
+Misión
+Logro
+Página {0} recuperada
+Cosmético nuevo
+poder {s}
+Tropezaste con {s}
+{s} se escapó con {0} entrega(s) tuya(s)
+{s} aprendida
+{s} en tu garaje
+el botiquín
+{s} desbloqueado
+#10
+Mi récord

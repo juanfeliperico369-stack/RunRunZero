@@ -1,0 +1,19 @@
+{
+  "_": "Datos del negocio. El autor llena los enlaces e identificadores; lo que esté vacío sale como «Pronto» en el juego. AQUÍ NO VAN CLAVES NI CONTRASEÑAS: solo datos públicos.",
+  "precioTodo": "US$3",
+  "precioLlave": "US$0.49",
+  "productos": { "todo": "todo_abierto", "llave": "llave_1", "propina1": "propina_1", "propina2": "propina_2", "propina3": "propina_3" },
+  "admob": { "android": "", "ios": "" },
+  "donar": "",
+  "pagina": "https://juanfeliperico369-stack.github.io/RunRunZero/oficial/",
+  "privacidad": "https://juanfeliperico369-stack.github.io/RunRunZero/privacidad/",
+  "descargas": "https://github.com/juanfeliperico369-stack/RunRunZero/releases/latest",
+  "tiendas": [
+    { "n": "Play Store", "u": "", "p": "Gratis" },
+    { "n": "App Store", "u": "", "p": "Gratis" },
+    { "n": "Steam", "u": "", "p": "US$3" },
+    { "n": "Epic Games", "u": "", "p": "US$3" },
+    { "n": "Microsoft Store", "u": "", "p": "US$3" },
+    { "n": "Amazon", "u": "", "p": "US$3" }
+  ]
+}

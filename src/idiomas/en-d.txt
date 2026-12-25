@@ -1,0 +1,191 @@
+#1
+Deliver left
+Deliver right
+Brake: press and hold
+Boost: tap repeatedly to speed up
+EMSAY seeks the best couriers in Orbe
+Recover lost pages to read the headlines
+daily race on the bikeway
+Finish and see my skill
+Sound
+Daily gift
+Available every day
+Your gift!
+Open
+Map of Orbe
+Profile: {s}
+Mix: every season and neighborhood with its own theme. Or only rock, or only electronic
+Jukebox
+Twelve original themes. Every season has its own: tap one to hear it
+Challenge code
+Distance record
+#2
+Distance record: {0} m
+BRIDGE LEMONADE
+Ice cold
+The five-minute geyser was a mistake. The flavor wasn't.
+CHUCHO'S COFFEE
+Open since four
+There's cinnamon in it. Don't tell anyone.
+THE INK HAIR SALON
+Magenta in twenty minutes
+Gray is free, given time.
+PEPA LUZ SHOES
+For sleeping fast
+Dipped in gold. Speedy dreams.
+First class free
+Fifty students, zero scraped knees.
+HIGHLAND KITES
+If it gets away, it comes back
+One-year wind guarantee.
+TAMARINDO AREPAS
+Served on skates
+#3
+They've fallen three times. The plates never have.
+EASY-DOES-IT MOVERS
+Cookies included
+We block the street, but we share.
+DON LUCHO'S WORKSHOP
+Brakes tuned by ear
+If it squeaks, it's talking. If it talks, it can be fixed.
+MISSING DUCK
+Answers to “Boss”
+Wears a hat. Do not contradict it.
+RIQUELME MAILBOXES
+They say thank you
+The deluxe model also apologizes.
+THE OPTIMIST UMBRELLAS
+They also fly
+Keep it closed if you're in a hurry.
+Last {0} m without falling
+Slide {0} m without losing your balance
+Do {0} street tricks
+Take your style to ×{0}, like a conversation
+#4
+Hit {0} boosters and read the road
+Ride {0} m under control
+Ride {0} m without falling: the letter arrives whole
+Jump {0} times without stopping
+Jump {0} times: the sky's the limit
+Jump {0} times: if there's a wall, there's a way
+The code has {0} letters and numbers (no {1}, {2}, I or O)
+That code isn't valid: check the letters
+That challenge was from another day: the daily race changes every day
+That challenge has no distance: ask for another code
+Challenge accepted: {0} m
+play ★ Daily race
+A friend's challenge: reach {0} m
+Your ghost reached {0} m today
+pass it!
+BOOST uses {s}
+BRAKE for lights, descents and animals
+same route for everyone, rivals on the track
+Complete the challenges to raise your skill
+pause to end the session
+#5
+Order: take it to {s}
+New order: take it to {s}
+look for 📦 at the corners
+Order delivered in {s}! +{0}
+You shook off {s} at the corner
+Challenge {0} done: {s}
+{s}: lesson complete!
+Down! Style goes back to ×{0}
+You rested: full energy
+You rested: full energy, and an injury healed
+Ready! Deliver the newest news all over Orbe
+Evasive maneuver! +{0}
+The dog calmed down
+You left it behind! +{0}
+The dog caught you!
+Slipping… wait
+Sand slows you down
+EMSAY COMPLETE!
+Unlocked by the achievement: {s}
+The tutorial will appear in your next run
+#6
+Runs exported ✔
+CSV exported ✔
+Runs imported ✔
+Invalid file
+Progress deleted
+You have no injuries
+Postcard ready to share
+Couldn't create the postcard
+New neighborhood on your map: {s}
+You beat your friend's challenge!
+You passed today's ghost!
+Your Original Edition progress traveled to Orbe
+the ice
+the road divider
+the fork divider
+the sand
+someone else
+a scaffold
+a pothole
+a truck unloading
+#7
+a car
+a puddle
+a cone
+a dumpster
+a kiosk
+a pedestrian
+a speed bump at full speed
+a fallen trunk
+an open manhole
+a rail
+a parked bike
+a fall
+a booth
+a crack in the pavement
+a low branch
+a ramp
+a rock
+a boom gate
+a work fence
+some garbage bags
+#8
+some bollards
+Revive · ✦ {0}
+edition
+free zone
+Fork ahead
+Choose your route
+EMSAY presents
+Hardware
+The Happy Screw
+Lumber
+Oak Yard
+Store
+Snacks & soda
+Guarapo
+Sugarcane juice
+Arepas
+& empanadas
+Tricks
+Rest
+EMSAY kiosk
+#9
+The newest news
+Book Fair
+of Orbe
+Carnival
+of a Thousand Wheels
+of the bikeway
+Kite
+Festival
++{0} star for {1} missions
+Mission
+Achievement
+Page {0} recovered
+New cosmetic
+{s} power-up
+You tripped over {s}
+{s} got away with {0} of your deliveries
+{s} — learned
+{s} is in your garage
+the first aid kit
+{s} unlocked
+#10
+My record

@@ -1,0 +1,191 @@
+#1
+Consegna a sinistra
+Consegna a destra
+Freno: tieni premuto
+Spinta: tocca più volte per accelerare
+EMSAY cerca i migliori corrieri di Orbe
+Recupera pagine perdute per leggere i titoli
+corsa del giorno sulla ciclabile
+Finire e vedere la mia abilità
+Suono
+Regalo del giorno
+Disponibile ogni giorno
+Il tuo regalo!
+Apri
+Mappa di Orbe
+Profilo di {s}
+Mix: ogni stagione e ogni quartiere con il suo tema. O solo rock, o solo elettronica
+Juke-box
+Dodici temi originali. Ogni stagione ha il suo: toccane uno per ascoltarlo
+Codice sfida
+Record di distanza
+#2
+Record di distanza: {0} m
+LIMONATA DEL PONTE
+Bella fresca
+Il getto di cinque minuti fu un errore. Il sapore, no.
+CAFFÈ CHUCHO
+Aperto dalle quattro
+C'è la cannella. Non lo dica a nessuno.
+PARRUCCHIERE L'INCHIOSTRO
+Magenta in venti minuti
+Il grigio è gratis, con gli anni.
+SCARPE PEPA LUZ
+Per dormire in fretta
+Bagnate nell'oro. Sogni veloci.
+Prima lezione gratis
+Cinquanta allievi, zero ginocchia sbucciate.
+AQUILONI ALTO ANDINO
+Se scappa, torna
+Vento garantito un anno.
+AREPAS TAMARINDO
+Servite sui pattini
+#3
+Sono caduti tre volte. I piatti, mai.
+TRASLOCHI PIAN PIANINO
+Con biscotti
+Blocchiamo la strada, ma offriamo noi.
+OFFICINA DON LUCHO
+Freni accordati a orecchio
+Se cigola, parla. Se parla, si aggiusta.
+CERCASI PAPERA
+Risponde al nome di «Capo»
+Porta il cappello. Non contraddirla.
+CASSETTE POSTALI RIQUELME
+Dicono grazie
+Il modello di lusso chiede anche scusa.
+OMBRELLI L'OTTIMISTA
+Volano anche
+Usarlo chiuso se si ha fretta.
+Resisti {0} m senza cadere
+Scivola {0} m senza perdere l'equilibrio
+Fai {0} trick di strada
+Porta lo stile a ×{0}, come una conversazione
+#4
+Passa su {0} acceleratori e leggi la via
+Percorri {0} m con controllo
+Percorri {0} m senza cadere: la lettera arriva intera
+Salta {0} volte senza fermarti
+Salta {0} volte: il cielo è il limite
+Salta {0} volte: se c'è un muro, c'è una strada
+Il codice ha {0} lettere e numeri (senza {1}, {2}, I né O)
+Quel codice non è valido: controlla le lettere
+Quella sfida era di un altro giorno: la corsa del giorno cambia ogni giorno
+Quella sfida non ha distanza: chiedi un altro codice
+Sfida accettata: {0} m
+gioca ★ Corsa del giorno
+Sfida di un amico: arriva a {0} m
+Il tuo fantasma di oggi è arrivato a {0} m
+superalo!
+SPINTA consuma {s}
+FRENO per semafori, discese e animali
+stesso percorso per tutti e rivali in pista
+Supera le sfide per alzare la tua abilità
+in pausa finisci la sessione
+#5
+Ordine: portalo a {s}
+Nuovo ordine: portalo a {s}
+agli angoli cerca 📦
+Ordine consegnato a {s}! +{0}
+Hai seminato {s} all'angolo
+Sfida {0} superata: {s}
+{s}: lezione completa!
+A terra! Lo stile torna a ×{0}
+Hai riposato: energia al massimo
+Hai riposato: energia al massimo e un infortunio guarito
+Pronto! Consegna le ultime notizie in tutta Orbe
+Manovra evasiva! +{0}
+Il cane si è calmato
+L'hai lasciato indietro! +{0}
+Il cane ti ha raggiunto!
+Scivoli… aspetta
+La sabbia ti frena
+EMSAY COMPLETO!
+Si sblocca con l'obiettivo: {s}
+Il tutorial apparirà nella prossima partita
+#6
+Partite esportate ✔
+CSV esportato ✔
+Partite importate ✔
+File non valido
+Progressi cancellati
+Non hai infortuni
+Cartolina pronta da condividere
+Impossibile creare la cartolina
+Nuovo quartiere sulla tua mappa: {s}
+Hai superato la sfida del tuo amico!
+Hai superato il tuo fantasma di oggi!
+I progressi dell'Edizione Originale sono arrivati a Orbe
+il ghiaccio
+il separatore della via
+il separatore del bivio
+la sabbia
+un'altra persona
+un'impalcatura
+una buca
+un camion che scarica
+#7
+un'auto
+una pozzanghera
+un cono
+un cassonetto
+un chiosco
+un pedone
+un dosso a tutta velocità
+un tronco caduto
+un tombino aperto
+un corrimano
+una bici parcheggiata
+una caduta
+una guardiola
+una crepa nell'asfalto
+un ramo basso
+una rampa
+una roccia
+una sbarra
+una recinzione di cantiere
+dei sacchi di spazzatura
+#8
+dei dissuasori
+Rianima · ✦ {0}
+edizione
+zona libera
+Bivio
+Scegli la tua strada
+EMSAY presenta
+Ferramenta
+La Vite Felice
+Legnami
+Deposito La Quercia
+Negozio
+Snack e bibite
+Guarapo
+Succo di canna
+Arepas
+ed empanadas
+Trick
+Riposo
+Edicola EMSAY
+#9
+Le ultimissime
+Fiera del Libro
+di Orbe
+Carnevale
+delle Mille Ruote
+della ciclabile
+Festival
+degli aquiloni
++{0} stella per {1} missioni
+Missione
+Obiettivo
+Pagina {0} recuperata
+Nuovo cosmetico
+potere {s}
+Sei inciampato: {s}
+{s} è scappato con {0} delle tue consegne
+{s} — imparata
+{s} nel tuo garage
+il kit di pronto soccorso
+{s} sbloccato
+#10
+Il mio record

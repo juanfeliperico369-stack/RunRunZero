@@ -4,6 +4,25 @@
 > que retome lo lee primero y lo deja al día al cerrar. Estados: **Completado** · **En proceso** · **Pendiente** ·
 > **No completado** (con el motivo) · **Del autor** (solo él puede hacerlo).
 
+## Fase D · El juego completo (3.0.0 «La Tinta», 25‑dic‑2026)
+| Pedido del autor (25‑dic) | Qué se hizo | Estado |
+|---|---|---|
+| Juego terminado y completo | Campaña de 100 niveles en 10 temporadas, con diez guías, viñetas y final; al terminarla sigue la carrera sin fin | Completado |
+| Todo se gana jugando, nada exclusivo de compra | 16 vehículos y 101 estilos repartidos en los niveles. `tools/campana.mjs` lo comprueba | Completado |
+| «Todo abierto» a 3 USD, llave, propinas y donación | Pantalla Quiosco y canales `web`, `movil` y `pago` (`src/tienda.js`, `negocio.json`) | Completado; los cobros reales, sin probar hasta tener cuentas |
+| Un aviso al avanzar de nivel | Uno por nivel terminado; ninguno en la versión de pago | Completado; sin red de anuncios hasta tener cuentas |
+| Web gratis y abierta, descarga para PC y tiendas a la vista | Página oficial en español e inglés, Releases para Windows, Mac y Linux | Completado |
+| Estética de novela gráfica, «alócate» | 12 tintas, cinco cámaras, viñetas y diez portadas | Completado |
+| Mejores gráficos en 3D, vector y pixel | Modelos esculpidos (`esculpe.js`), dibujo plano y pixel nuevos (`trazo.js`), 18 fondos de viñeta, letreros. Incluye obstáculos altos, parque, carrito y las siete mascotas | Completado |
+| Mejorar la música | Doce temas propios, sintetizados (`musica.js`). Se midió la mezcla; falta que la oiga una persona | Completado |
+| Muchos idiomas | Diez. La revista (223 textos) está solo en español e inglés. Falta la lectura de personas nativas | Completado, con ese pendiente |
+| Documento de la historia | `docs/HISTORIA.md`, con seis preguntas al final | Espera respuesta del autor |
+| Negocio, lanzamiento y comunidad | `docs/NEGOCIO-3.0.md`, `docs/LANZAMIENTO-3.0.md` y `docs/COMUNIDAD.md` | Completado |
+| Cuentas, firma, DNDA y marca | Lista en `docs/LANZAMIENTO-3.0.md`, etapa 0 | Del autor |
+| Prueba en celulares reales | Solo se probó en navegador de escritorio con tamaño de celular | Pendiente |
+
+**Sin tocar:** el PR #25, de otra sesión, choca con lo publicado. No se debe unir a ciegas.
+
 ## Fase A · Estabilizar (20‑dic‑2026, versión 2.8.0) · cerrada
 | Pedido | Qué se hizo o se hará | Estado |
 |---|---|---|
@@ -16,10 +35,10 @@
 | Publicar la 2.8.0 (web y APK) | Unida a `main` (#22 y #23) y la web en línea ya es la 2.8.0. Las APK 2.8.0 están en `/prueba/` con firma temporal; la descarga principal sigue siendo la 2.6.0 con firma estable. La compilación reintenta si Maven responde 429 | Completado |
 | Firma estable de las APK | Crear los Secrets `FIRMA_ORIGINAL` y `FIRMA_ORBE` (`SECURITY.md`, paso 1). Sin ellos, la APK nueva sale en `/prueba/` | Del autor |
 
-## Fase B · Terminar el juego (en curso: 2.9.0, 22‑dic‑2026)
+## Fase B · Terminar el juego (2.9.0, 22‑dic‑2026) · cerrada
 | Pedido | Qué se hará | Estado |
 |---|---|---|
-| Inglés y portugués | Textos en una tabla y el idioma en Ajustes. Lleva las 112 páginas de la historia: va completo en una versión propia, nunca a medias | Pendiente |
+| Inglés y portugués | Textos en una tabla y el idioma en Ajustes. Lleva las 112 páginas de la historia: va completo en una versión propia, nunca a medias | Completado en la 3.0.0 (diez idiomas) |
 | Mentores en la Zona libre | 2.9.0: cada sesión empieza con la clase de un mentor (3 retos con su estilo). La primera vez da ◉ 300 y ✦ 1; cuando ya hiciste todas, rotan por día | Completado |
 | Hora y clima | 2.9.0: el cielo sigue la hora del celular (atardecer, noche con estrellas y faroles, amanecer), con un ajuste «Hora real» para apagarlo. Llueve 1 de cada 3 ediciones en abril‑mayo y octubre‑noviembre. Las zonas que ya son de noche quedan como son | Completado |
 | Entregas en tramo angosto | Se decidió dejarlas: el paquete se lanza con ✉ hacia el lado desde cualquier carril. Se quitó el código muerto | Completado |

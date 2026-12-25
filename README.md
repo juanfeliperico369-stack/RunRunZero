@@ -1,19 +1,29 @@
 # Run Scooter · la ciclovía sin fin
 
-Corredor sin fin en 3D (estilo arcade) por una ciclovía con 9 vehículos: scooter, patines quad (2+2), patines en línea (4 en fila), skate, longboard, bicicleta, triciclo de carga, monopatín eléctrico y monociclo eléctrico.
-Estética de la revista **EMSAY** (portada teal y crema, páginas amarilla, gris, roja, marino con naranja y mostaza) y la edición neón de **Doc Element**.
+Novela gráfica jugable: la revista **EMSAY** salió en blanco, las palabras se fueron a rodar por Orbe y tú las recoges, desde el puesto 101 hasta el primero.
+Corredor en 3D con 100 niveles en 10 temporadas, una carrera sin fin, 16 vehículos (de los tenis al jetpack) y 101 estilos.
 Funciona **sin internet**, en un solo `index.html`, sin librerías externas (motor WebGL propio y audio sintetizado).
 
-## Descargas (versión 2.9.0)
+## Descargas (versión 3.0.0)
 
 | Edición | Web | APK Android |
 |---|---|---|
 | **Original** (la idea del autor) | https://juanfeliperico369-stack.github.io/RunRunZero/ | https://juanfeliperico369-stack.github.io/RunRunZero/RunScooter.apk |
 | **Orbe** (pedidos con destino y mapa) | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/ | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/RunScooter-Orbe.apk |
-| **Anteriores** (2.8.0, 2.7.0, 2.6.0 y 2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
+| **PC** (Windows, Mac y Linux) | https://juanfeliperico369-stack.github.io/RunRunZero/oficial/ | [Releases](https://github.com/juanfeliperico369-stack/RunRunZero/releases) |
+| **Anteriores** (2.9.0, 2.8.0, 2.7.0, 2.6.0 y 2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
 
 Las dos ediciones son el mismo videojuego con firmas distintas, así que se instalan juntas en el teléfono. Detalles en
 `docs/proyecto/BIBLIA.md`. Derechos: `AVISO-LEGAL.md` y `docs/legal/`. Seguridad: `SECURITY.md`.
+
+## Novedades 3.0.0 «La Tinta» (25‑dic‑2026)
+- **Campaña completa:** 100 niveles, 10 temporadas con final, diez guías por superar y su historia en viñetas.
+- **Gráficos nuevos en los tres dibujos:** modelos 3D esculpidos (gente, vehículos, casas, árboles, puestos y obstáculos), retratos, íconos, letreros y viñetas en vector, y dos tintas de pixel que cambian también los menús.
+- **Aspecto de cómic:** cada temporada tiene su tinta. Hay 12 para elegir en Garaje → Estilo.
+- **Todo se gana jugando:** ningún vehículo, estilo o nivel es exclusivo de una compra. En la web está todo abierto.
+- **Música nueva:** doce temas propios, sintetizados en el celular.
+- **Diez idiomas** y programas para Windows, Mac y Linux.
+- La historia: `docs/HISTORIA.md`. El negocio y el lanzamiento: `docs/NEGOCIO-3.0.md`, `docs/LANZAMIENTO-3.0.md` y `docs/COMUNIDAD.md`.
 
 ## Novedades 2.9.0 «La hora de Orbe» (22‑dic‑2026)
 - **El cielo sigue la hora de tu celular:** atardecer cálido, noche con estrellas y faroles encendidos, y amanecer. Se apaga en ⚙️ Ajustes → Hora real.
