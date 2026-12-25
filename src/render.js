@@ -58,6 +58,13 @@ const RN = {
       c.cx = P.x * 0.86; c.cy = 1.1 + this.camY * lerp(0.5, 0.86, hf); c.cz = -10;
       c.fov = (lerp(58, 66, k) + clamp(P.v - 14, 0, 30) * 0.28 + (P.turbo > 0 ? 6 : 0)) * Math.PI / 180;
     }
+    if (mode === 'play' && this.camId && this.camId !== 'c0') {   /* (3.0) cámaras que se ganan */
+      const y = this.camY;
+      if (this.camId === 'c1') { c.ex = P.x * 0.9 + 0.35; c.ey = 1.05 + y * 0.9; c.ez = 4.2 + k; c.cx = P.x; c.cy = 1.35 + y * 0.8; c.fov *= 1.1; }
+      else if (this.camId === 'c2') { c.ex = P.x * 0.5; c.ey = 8.2 + y * 0.5; c.ez = 7.5 + k * 1.5; c.cx = P.x * 0.6; c.cy = 0.4; c.cz = -9; c.fov *= 0.94; }
+      else if (this.camId === 'c3') { c.ex = P.x; c.ey = 1.95 + P.y - (P.crouch > 0 ? 0.75 : 0); c.ez = -0.55; c.cx = P.x * 0.98; c.cy = 1.3 + P.y * 0.8; c.cz = -10; c.fov *= 1.12; }
+      else if (this.camId === 'c4') { const a = Math.sin(time * 0.33) * 0.3; c.ex = P.x * 0.8 + a * 5; c.ey += Math.sin(time * 0.21) * 0.35 - 0.3; c.ez -= 0.4; c.cx = P.x * 0.9 - a * 1.2; }
+    }
     if (mode !== 'garage') { this.slS = lerp(this.slS || 0, this.sl || 0, Math.min(1, dt * 4)); c.cy += this.slS * 10; }
     if (this.turnA) { const a = this.turnA, cs = Math.cos(a), sn = Math.sin(a), px = P.x; for (const [kx, kz] of [['ex', 'ez'], ['cx', 'cz']]) { const dx = c[kx] - px, dz = c[kz]; c[kx] = px + dx * cs + dz * sn; c[kz] = -dx * sn + dz * cs; } this.turnA *= Math.exp(-dt * 4.2); if (Math.abs(this.turnA) < 0.004 || mode !== 'play') this.turnA = 0; }
     c.ey -= (this.land || 0) * 0.22;
@@ -110,7 +117,7 @@ const RN = {
     if (P.air && !P.trickHit && P.airT > 0.15 && P.alive && !big && P.glide <= 0 && !P.trN) { const k = clamp((P.airT - 0.15) / 0.38, 0, 1), e = k * k * (3 - 2 * k) * TAU; if (id === 'skate') vflip = e; else if (id === 'scooter' || id === 'long') vspin = e; else if (id !== 'foot' && id !== 'jetpack') spin = e; }
     if (P.trN > 0 && P.air && !big) { const k = clamp(P.trT / 0.3, 0, 1), e = k * k * (3 - 2 * k) * TAU; if (P.trN === 1) flip = -e; else spin = e; }
     let dead = 0, slide = 0; if (!P.alive) { dead = Math.min(1.5, P.deadT * 4); slide = Math.min(3.5, P.deadT * 6); }
-    if (P.inv > 0 && P.alive && Math.floor(time * 14) % 2) return;
+    if (P.inv > 0 && P.inv < 50 && P.alive && Math.floor(time * 14) % 2) return;
     const rx = pitch - dead * 0.2 + Math.atan(this.sl || 0) + (big ? -brk * 0.03 : 0);
     if (flip) { M4.trs(B, P.x, P.y + 0.95, 0, spin + (this.turnA || 0), rx + flip, roll); M4.trs(A, 0, -0.95, 0); M4.mul(B, B, A); } else M4.trs(B, P.x, P.y, 0, spin + (this.turnA || 0), rx, roll);
     const sq = this.land || 0; if (sq > 0.01) { this.land = Math.max(0, sq - dt * 4.5); M4.trs(A, 0, 0, 0, 0, 0, 0, 1 + 0.1 * sq, 1 - 0.16 * sq, 1 + 0.1 * sq); M4.mul(B, B, A); }
@@ -202,6 +209,7 @@ const RN = {
   hora() {
     const H = this.hr || (this.hr = { t: -1, n: 0, w: 0 }), now = Date.now(); if (now - H.t < 20000) return H; H.t = now;
     const d = new Date(), h = d.getHours() + d.getMinutes() / 60, sm = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+    if (this.nocheF) { H.n = 1; H.w = 0; H.t = 0; return H; }   /* (3.0) giro «Noche» de un nivel */
     H.n = typeof SV !== 'undefined' && SV.S && SV.S.set && SV.S.set.hora === 0 ? 0 : h >= 12 ? sm((h - 18.4) / 1.1) : sm((6 - h) / 1);
     H.w = H.n > 0.98 || (typeof SV !== 'undefined' && SV.S && SV.S.set && SV.S.set.hora === 0) ? 0 : h >= 12 ? sm(1 - Math.abs(h - 18) / 1.3) : sm(1 - Math.abs(h - 5.9) / 1);
     return H;
@@ -219,6 +227,7 @@ const RN = {
     { const H = this.hora(), Zh = ZONES[Zr.z], n = Zh.stars > 0.5 ? 0 : H.n, w = Zh.stars > 0.5 ? 0 : H.w;   /* las zonas que ya son de noche quedan como son */
       if (w > 0.01) { lerp3(E.top, E.top, [0.98, 0.56, 0.4], 0.38 * w); lerp3(E.hor, E.hor, [1, 0.72, 0.45], 0.45 * w); lerp3(E.sunC, E.sunC, [1, 0.7, 0.45], 0.6 * w); E.sun[1] *= 1 - 0.45 * w; }
       if (n > 0.01) { lerp3(E.top, E.top, [0.04, 0.07, 0.17], 0.85 * n); lerp3(E.hor, E.hor, [0.13, 0.15, 0.27], 0.75 * n); E.amb *= 1 - 0.32 * n; E.sunI *= 1 - 0.65 * n; E.stars = Math.max(E.stars, n); E.emit = Math.max(E.emit, 0.6 * n); E.fogR[1] *= 1 - 0.12 * n; } }
+    if (this.nieblaF && mode === 'play') { lerp3(E.top, E.top, E.hor, 0.7); E.fogR[0] *= 0.45; E.fogR[1] *= 0.52; }   /* (3.0) giro «Niebla» */
     const inT = mode !== 'garage' && g.tuns && g.tuns.some(t => P.s > t[0] - 3 && P.s < t[1] + 2); this.tk = lerp(this.tk || 0, inT ? 1 : 0, Math.min(1, dt * 3)); const tk = this.tk;
     if (tk > 0.01) { E.amb *= 1 - 0.5 * tk; E.sunI *= 1 - 0.85 * tk; E.emit = Math.max(E.emit, 0.9 * tk); lerp3(E.hor, E.hor, [0.08, 0.08, 0.1], 0.5 * tk); E.fogR[1] *= 1 - 0.3 * tk; }
     E.bend[0] = mode === 'garage' ? 0 : 0.0017 * Math.sin(P.s / 520) * Math.sin(P.s / 190 + 0.7) * (1 - Math.min(1, Math.abs(this.turnA || 0)));
@@ -364,7 +373,7 @@ const RN = {
     // rival de turno
     if (g.riv) { const Rv = g.riv, z = zs(Rv.s); if (z > FAR && z < 14) { const ph = time * 5 + Rv.i, c = Rv.i % 4; M4.trs(M, Rv.x, Rv.y, z); R.draw(mo.skB[c], M); for (const sx of [-1, 1]) { const a = Math.sin(ph) * sx; M4.trs(this.A, sx * 0.1, 0.95, 0, 0, 0.2 + 0.15 * a, sx * (0.12 + 0.18 * Math.max(0, a))); M4.mul(this.B, M, this.A); R.draw(mo.skL, this.B); } M4.trs(M, Rv.x, Rv.y + 2.35, z, time * 2, 0.6, 0, 0.24); R.draw(mo.cube, M, ONE, (this.rc || (this.rc = RIV.map(r => hex(r[1]))))[Rv.i], 1); } }
     // (2.7) fantasma de la carrera del día: tu mejor recorrido de hoy, transparente
-    const gq = g.ghostQ; if (gq && mode === 'play') { const z = zs(gq.s); if (z > FAR && z < 9 && Math.abs(z) > 0.6) { R.blend(true, 0.5); const ph = time * 5; M4.trs(M, gq.x, gq.y, z); R.draw(mo.skB[0], M, this.ghT || (this.ghT = [1.3, 2.1, 2.6]), this.ghT, 1); for (const sx of [-1, 1]) { const a = Math.sin(ph) * sx; M4.trs(this.A, sx * 0.1, 0.95, 0, 0, 0.2 + 0.15 * a, sx * (0.12 + 0.18 * Math.max(0, a))); M4.mul(this.B, M, this.A); R.draw(mo.skL, this.B, this.ghT, this.ghT, 1); } R.blend(false); } }
+    const gq = g.ghostQ; if (gq && mode === 'play') { const z = zs(gq.s); if (z > FAR && z < 9 && Math.abs(z) > 0.6) { const gT = gq.col ? (gq.tin || (gq.tin = gq.col.map(q => q * 1.5 + 0.15))) : this.ghT || (this.ghT = [1.3, 2.1, 2.6]); R.blend(true, gq.col ? 0.88 : 0.5); const ph = time * (gq.col ? 9 : 5); M4.trs(M, gq.x, gq.y, z); R.draw(mo.skB[0], M, gT, gT, 1); for (const sx of [-1, 1]) { const a = Math.sin(ph) * sx; M4.trs(this.A, sx * 0.1, 0.95, 0, 0, 0.2 + 0.15 * a, sx * (0.12 + 0.18 * Math.max(0, a))); M4.mul(this.B, M, this.A); R.draw(mo.skL, this.B, gT, gT, 1); } R.blend(false); } }
     // policía o perro que te persigue
     if (g.pol && mode === 'play') {
       const c = g.pol, zc = Math.min(c.d, 30); this.polX = lerp(this.polX == null ? P.x : this.polX, P.x, Math.min(1, dt * 2.5));
@@ -380,12 +389,12 @@ const RN = {
       M4.trs(M, it.x, y, z, time * 2, 0, 0, it.k === 'glide' ? 0.55 : 1); R.draw(it.k === 'letter' ? mo.letter[it.ch] || mo.clue : mo[it.k], M);
       M4.trs(M, it.x, y, z, 0, 0, time * 1.5); R.draw(mo.halo[it.k], M);
     }
-    this.drawPlayer(g, time, dt);
+    if (!(mode === 'play' && this.camId === 'c3' && P.alive)) this.drawPlayer(g, time, dt);
     this.wild(g, mode, time, dt);
     // mascota que corre al lado
     if (this.petK && this.pl.pet && P.alive) {
       const sd = mode === 'garage' ? 1 : g.petSide, pk = this.petK, py = P.air ? (P.gy || 0) : P.y; this.petX = lerp(this.petX == null ? P.x + sd : this.petX, P.x + sd * 0.95, Math.min(1, dt * 8));
-      if (pk === 'm3') { const f = Math.sin(time * 16) * 0.8; M4.trs(M, this.petX * 0.9 + sd * 0.1, P.y + 2.05 + Math.sin(time * 3) * 0.12, 0.25, 0, 0, 0, 1.3); R.draw(this.pl.pet, M); M4.trs(this.A, 0.08, 0.05, 0, 0, 0, f); M4.mul(this.B, M, this.A); R.draw(this.pl.ptail, this.B); M4.trs(this.A, -0.08, 0.05, 0, 0, 0, -f, -1, 1, 1); M4.mul(this.B, M, this.A); R.draw(this.pl.ptail, this.B); }
+      if (pk === 'm3' || pk === 'm7') { const f = Math.sin(time * 16) * 0.8; M4.trs(M, this.petX * 0.9 + sd * 0.1, P.y + 2.05 + Math.sin(time * 3) * 0.12, 0.25, 0, 0, 0, 1.3); R.draw(this.pl.pet, M); M4.trs(this.A, 0.08, 0.05, 0, 0, 0, f); M4.mul(this.B, M, this.A); R.draw(this.pl.ptail, this.B); M4.trs(this.A, -0.08, 0.05, 0, 0, 0, -f, -1, 1, 1); M4.mul(this.B, M, this.A); R.draw(this.pl.ptail, this.B); }
       else { const run = mode === 'garage' ? 0.3 : 1, ph = time * 14, b = Math.abs(Math.sin(ph)) * 0.12 * run; M4.trs(M, this.petX, py + b, 0.3, 0, Math.sin(ph) * 0.12 * run, 0, 1.15); R.draw(this.pl.pet, M); M4.trs(this.A, 0, 0.5, 0.26, Math.sin(time * 12) * 0.6, 0, 0); M4.mul(this.B, M, this.A); R.draw(this.pl.ptail, this.B); }
     }
     // partículas
@@ -404,6 +413,7 @@ const RN = {
     M4.trs(M, P.x, (P.gy || 0), 0, 0, 0, 0, 1.1 / (1 + Math.max(0, P.y - (P.gy || 0)) * 0.4)); R.draw(mo.shadow, M, ONE, ONE, 0);
     for (const o of g.obs) if (o.T.moving && o.alive && !o.fly) { const z = zs(o.s); if (z > -80 && z < 10) { M4.trs(M, o.x, 0, z, 0, 0, 0, 1.2, 1, 2); R.draw(mo.shadow, M, ONE, ONE, 0); } }
     R.blend(false);
+    if (R.end) R.end(time);
   }
 };
 function ik(dy, dz) {

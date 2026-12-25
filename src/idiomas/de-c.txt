@@ -1,0 +1,154 @@
+#1
+So fängt jeder Kurier von EMSAY an: Turnschuhe, Tasche und Lust.
+Parkour: Du springst von selbst über Steine, Zäune und Poller
+Zwei Räder vorn, zwei hinten: am wendigsten zwischen den Spuren.
+Doppelsprung in der Luft
+Vier Räder in einer Reihe: schnell auf Asphalt.
+Räder in Reihe: Pfützen werfen dich nicht um
+Brett, Griptape und Haltung. Jeder Sprung ist ein Trick.
+Hoher Ollie und Tricks ×{0}
+Langes Brett, weiche Rollen: fliegt bergab.
+Schnellere Abfahrten ohne Kontrollverlust
+Der Klassiker zum Anschieben. Stabil und edel.
+Gleichgewicht: Wackeln dauert {0} s (statt {1} s)
+Ein Rad, ein Sattel und viel Zirkus.
+Seiltänzer: Seitliche Rempler bringen dich nicht ins Wackeln
+Die Königin des Radwegs, mit einem Korb voller Zeitschriften.
+Das offizielle Lieferfahrzeug von EMSAY, mit Zeitschriftenkiste.
+Lieferungen ×{0} (Punkte und Münzen)
+Treten mit Unterstützung: liefern ohne zu schwitzen.
+Unterstützung: Steigungen bremsen dich nicht
+Voller Akku: Magnet, Turbo und x{0} halten länger.
+#2
+Kräfte dauern +{0} % länger
+Ein einziges Rad und viel Gleichgewicht. Am modernsten.
+Mini-Magnet: zieht nahe Münzen an
+Sieht aus wie ein Mini-Motorrad und macht keinen Lärm.
+Großer Akku: +{0} % Energie
+Mit EMSAY-Topcase. Achte auf das Tempolimit.
+Fährt auf die Straße · Lieferungen +{0} %
+Der Wagen der Redaktion, mit Schild auf dem Dach.
+Karosserie: hält alle {0} s einen Stoß aus
+Mit einer Crew, die dir hilft, die ganze Ausgabe auszuliefern.
+Crew: Lieferungen laufen von selbst und perfekt
+Die Erfindung von Kapitänin Komet. Läuft an Land, fliegt mit ↑.
+Antrieb: {0} Schübe in der Luft und langsamer Fall
+Erste Lieferung
+Liefere deine erste Zeitschrift
+Briefträger des Viertels
+Liefere insgesamt {0} Zeitschriften
+Goldene Serie
+Auf halbem Weg
+Marathon
+#3
+Sammle insgesamt {0} m
+Volle Taschen
+Spare insgesamt {0} Münzen
+Akrobat
+Mach {0} Tricks in einem Lauf
+König des Lasters
+Steig in einem Lauf auf {0} Lastwagen
+Im Regen
+Erreiche eine Ausgabe mit Regen
+Stadtmaulwurf
+Durchquere einen Tunnel
+Sammler
+Besitze {0} Fahrzeuge
+Mit Stil
+Besitze {0} Stilteile
+EMSAY-Leser
+Finde alle {0} Seiten
+Frühaufsteher
+{0} Tage Geschenke in Folge
+Herausforderer
+#4
+Schaffe eine Tagesaufgabe
+Legende
+Erreiche den Rang Legende
+Volle Kraft
+Benutze {0} Kräfte in einem Lauf
+Buchstabieren
+Vervollständige das Wort EMSAY
+Gleiter
+Flieg mit dem Schirm
+Guter Bürger
+Aalglatt
+Häng die Polizei {0} Mal ab
+Duellant
+Perfektes Gleichgewicht
+Rutsche {0} m auf Geländern in einem Lauf
+Leseratte
+Finde {0} Seiten
+Archiv
+Finde alle Seiten
+In Form
+#5
+Erreiche {0} Fitness
+Fleißiger Lehrling
+Lerne {0} Fähigkeiten von Mentoren
+Bester Freund
+Hol dir ein Haustier
+Sprinter
+Tippe {0} Mal auf ⚡ in einem Lauf
+Wische in der Luft ↓, um schnell zu fallen und dich beim Landen zu ducken.
+Zwei leichte Stöße in {0} Sekunden werfen dich um: Kegel, Pfützen und Rempler zählen.
+Auf den linken Spuren kommt Gegenverkehr: nutze sie nur zum Überholen.
+Tippe auf Liefern, wenn der Ring grün ist: PERFEKTE Lieferung und doppelte Punkte.
+Bei Rot queren Autos. Halte BREMSE, warte auf Grün und verdiene Punkte als guter Bürger.
+Bremse bei steilen Abfahrten ein wenig, sonst verlierst du die Kontrolle.
+Schub kostet Atem. Trainiere zu Fuß oder mit Muskelkraft, dann wächst deine Fitness.
+Mit Motor nicht zu schnell: Folgt dir die Polizei, gib Vollgas oder bremse und wechsle die Spur.
+Spring auf Geländer, um zu rutschen: Das gibt Punkte, Stil und Energie.
+Quert ein Tier, bremse oder fahre dort, wo es schon vorbei ist.
+Freie Zonen laden deine Energie auf, und Tricks zählen doppelt.
+Mentoren lehren Fähigkeiten: Tu ihnen einen Gefallen oder bezahle die Stunde.
+Alle {0} m wechselt die Ausgabe: Orbe hat Viertel aus aller Welt.
+#6
+Die verlorenen Seiten erzählen die Geschichte von Don Gustavo.
+Die Tagesaufgabe ist für alle gleich: gleiche Route, gleiche Hindernisse.
+Kiko Parkour
+Parkour
+Doppelsprung zu Fuß und mit jedem Muskelkraft-Fahrzeug.
+Lege {0} m zu Fuß zurück
+Klein-Lagos
+Wo eine Mauer ist, ist ein Weg.
+Zu Fuß (und an den Wänden)
+Die Skaterin
+Drift
+Du wechselst die Spur {0} % schneller.
+Neonallee
+Das ist kein Rennen, das ist ein Gespräch!
+Doña Correo
+Briefträgerarm
+Perfekte Lieferungen sind leichter und gehen von weiter weg.
+Zentrum von Orbe
+Ein pünktlicher Brief zählt doppelt.
+Trainer Tito
+#7
+Lunge aus Stahl
++{0} % Atem, und er kommt schneller zurück.
+Benutze Schub {0} Mal
+Goldene Savanne
+Atmen, treten, wiederholen.
+Meisterin Bremse
+Feine Bremse
+Du bremst {0} % schneller und Hunde jagen dich nicht.
+Brücke am Weltfluss
+Rechtzeitig bremsen ist auch Gewinnen.
+Ollie
+Straßentricks
+Tricks und Geländer zählen doppelt.
+Sakura-Viertel
+Jedes Geländer ist eine leere Seite.
+Don Gustavo
+Redakteursauge
+Es erscheinen mehr verlorene Seiten und Buchstaben.
+Kilometer Null
+Die Zeitschrift war nie meine. Sie gehört denen, die sie austragen.
+#8
+Altes Fahrrad
+Kapitänin Komet
+Schenkt dir ihren Jetpack
+Das besonderste Fahrzeug von Orbe.
+Nordhafen
+Abkürzung? Lieber oben herum.

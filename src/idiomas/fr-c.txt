@@ -1,0 +1,154 @@
+#1
+Tout coursier d'EMSAY commence ainsi : baskets, sac et envie.
+Parkour : tu sautes tout seul rochers, barrières et bornes
+Deux roues devant, deux derrière : le plus agile entre les voies.
+Double saut en l'air
+Quatre roues en ligne : rapides sur l'asphalte.
+Roues en ligne : les flaques ne te font pas tomber
+Planche, grip et attitude. Chaque saut est une figure.
+Grand ollie et figures ×{0}
+Longue planche et roues tendres : elle vole en descente.
+Descentes plus rapides sans perdre le contrôle
+Le classique à pousser. Stable et noble.
+Équilibre : on vacille {0} s (au lieu de {1} s)
+Une roue, une selle et beaucoup de cirque.
+Funambule : les frôlements latéraux ne te font pas vaciller
+La reine de la piste, avec son panier de revues.
+Le véhicule officiel de livraison d'EMSAY, avec sa caisse de revues.
+Livraisons ×{0} (points et pièces)
+Pédalage assisté pour livrer sans transpirer.
+Assistance : les côtes ne te freinent pas
+Batterie pleine : aimant, turbo et x{0} durent plus longtemps.
+#2
+Pouvoirs : +{0} % de durée
+Une seule roue et beaucoup d'équilibre. Le plus moderne.
+Mini-aimant : attire les pièces proches
+On dirait une mini-moto, et elle ne fait pas de bruit.
+Grande batterie : +{0} % d'énergie
+Avec coffre EMSAY. Attention à la limite de vitesse.
+Sort dans la rue · livraisons +{0} %
+La voiture de la rédaction, avec enseigne sur le toit.
+Carrosserie : encaisse un choc toutes les {0} s
+Avec une équipe qui t'aide à livrer toute l'édition.
+Équipe : les livraisons se font seules, et parfaites
+L'invention de la Capitaine Comète. Roule au sol, vole avec ↑.
+Propulsion : {0} poussées en l'air et chute lente
+Première livraison
+Livre ta première revue
+Facteur du quartier
+Livre {0} revues au total
+Série en or
+À mi-chemin
+Marathon
+#3
+Cumule {0} m au total
+Poches pleines
+Réunis {0} pièces au total
+Acrobate
+Fais {0} figures en une partie
+Roi du camion
+Monte sur {0} camions en une partie
+Sous la pluie
+Atteins une édition pluvieuse
+Taupe urbaine
+Traverse un tunnel
+Collectionneur
+Possède {0} véhicules
+Avec style
+Possède {0} objets de style
+Lecteur d'EMSAY
+Retrouve les {0} pages
+Lève-tôt
+Série de {0} jours de cadeau
+Challenger
+#4
+Réussis un Défi du jour
+Légende
+Atteins le rang Légende
+Puissance totale
+Utilise {0} pouvoirs en une partie
+Épellation
+Complète le mot EMSAY
+Planeur
+Vole avec le parapluie
+Bon citoyen
+Insaisissable
+Sème la police {0} fois
+Duelliste
+Équilibre total
+Glisse {0} m sur des rampes en une partie
+Lecteur vorace
+Retrouve {0} pages
+Archives
+Retrouve toutes les pages
+En forme
+#5
+Atteins {0} de capacité physique
+Apprenti appliqué
+Apprends {0} talents de mentors
+Meilleur ami
+Obtiens une mascotte
+Sprinteur
+Touche ⚡ {0} fois en une partie
+Glisse ↓ en l'air pour tomber vite et te baisser en touchant le sol.
+Deux petits chocs en {0} secondes te font tomber : cônes, flaques et frôlements comptent.
+Les voies de gauche arrivent en face : utilise-les seulement pour doubler.
+Touche le bouton de livraison quand l'anneau est vert : livraison PARFAITE et points doublés.
+Au rouge, des voitures traversent. Maintiens FREIN, attends le vert et gagne des points de bon citoyen.
+Dans les fortes descentes, freine un peu ou tu perdras le contrôle.
+L'élan consomme du souffle. Entraîne-toi à pied ou en véhicule de force et ton physique grandit.
+Avec un moteur, ne dépasse pas la limite : si la police te suit, à fond, ou freine et change de voie.
+Saute sur les rampes pour glisser : elles donnent points, style et énergie.
+Si un animal traverse, freine ou passe là où il est déjà passé.
+Les zones libres rechargent ton énergie et les figures valent double.
+Les mentors enseignent des talents : rends-leur service ou paie le cours.
+Tous les {0} m, l'édition change : Orbe a des quartiers du monde entier.
+#6
+Les pages perdues racontent l'histoire de Don Gustavo.
+Le Défi du jour est le même pour tous : même route, même ordre d'obstacles.
+Kiko Parkour
+Parkour
+Double saut à pied et sur tout véhicule de force.
+Parcours {0} m à pied
+Petite Lagos
+S'il y a un mur, il y a un chemin.
+À pied (et sur les murs)
+La Patineuse
+Dérapage
+Tu changes de voie {0} % plus vite.
+Avenue Néon
+Ce n'est pas une course, c'est une conversation !
+Doña Correo
+Bras de facteur
+Livraisons parfaites plus faciles et de plus loin.
+Centre d'Orbe
+Une lettre à l'heure en vaut deux.
+Entraîneur Tito
+#7
+Poumons d'acier
++{0} % de souffle, et tu le récupères plus vite.
+Utilise l'élan {0} fois
+Savane Dorée
+Respire, pédale, recommence.
+Maîtresse Frein
+Frein fin
+Tu freines {0} % plus vite et les chiens ne te poursuivent pas.
+Pont du Fleuve Monde
+Freiner à temps, c'est aussi gagner.
+Ollie
+Figures de rue
+Figures et rampes valent double.
+Quartier Sakura
+Chaque rampe est une page blanche.
+Don Gustavo
+Œil d'éditeur
+Plus de pages perdues et de lettres apparaissent.
+Kilomètre Zéro
+La revue n'a jamais été à moi. Elle est à ceux qui la livrent.
+#8
+Vieux vélo
+Capitaine Comète
+Elle t'offre son Jetpack
+Le véhicule le plus spécial d'Orbe.
+Port Nordique
+Un raccourci ? Plutôt par en haut.

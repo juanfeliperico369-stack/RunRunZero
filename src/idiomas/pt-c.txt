@@ -1,0 +1,154 @@
+#1
+Assim começa todo entregador da EMSAY: tênis, mochila e vontade.
+Parkour: você salta sozinho pedras, cercas e balizas
+Duas rodas na frente e duas atrás: o mais ágil entre pistas.
+Salto duplo no ar
+Quatro rodas em fila: velozes no asfalto.
+Rodas em linha: as poças não te derrubam
+Shape, lixa e atitude. Cada salto é uma manobra.
+Ollie alto e manobras ×{0}
+Shape longo e rodas macias: voa nas descidas.
+Descidas mais rápidas e sem perder o controle
+O clássico de impulso. Estável e nobre.
+Equilíbrio: o cambaleio dura {0} s (não {1} s)
+Uma roda, um selim e muito circo.
+Equilibrista: os raspões laterais não te fazem cambalear
+A rainha da ciclovia, com cesta de revistas.
+O veículo oficial de entregas da EMSAY, com caixa de revistas.
+Entregas ×{0} (pontos e moedas)
+Pedalada assistida para entregar sem suar.
+Assistência: as subidas não te freiam
+Bateria cheia: ímã, turbo e x{0} duram mais.
+#2
+Poderes +{0} % de duração
+Uma só roda e muito equilíbrio. O mais moderno.
+Mini ímã: atrai moedas próximas
+Parece uma mini moto e não faz barulho.
+Bateria grande: +{0} % de energia
+Com baú EMSAY. Olho no limite de velocidade.
+Sai para a rua · entregas +{0} %
+O carro da redação, com letreiro no teto.
+Carroceria: aguenta uma batida a cada {0} s
+Com equipe que te ajuda a entregar toda a edição.
+Equipe: as entregas saem sozinhas e perfeitas
+O invento da Capitã Cometa. Corre em terra, voa com ↑.
+Propulsão: {0} impulsos no ar e queda lenta
+Primeira entrega
+Entregue sua primeira revista
+Carteiro do bairro
+Entregue {0} revistas no total
+Sequência de ouro
+Meio caminho
+Maratona
+#3
+Some {0} m no total
+Bolso cheio
+Junte {0} moedas no total
+Acrobata
+Faça {0} manobras em uma partida
+Rei do caminhão
+Suba em {0} caminhões em uma partida
+Debaixo de chuva
+Chegue a uma edição com chuva
+Toupeira urbana
+Atravesse um túnel
+Colecionador
+Tenha {0} veículos
+Com estilo
+Tenha {0} cosméticos
+Leitor da EMSAY
+Recupere as {0} páginas
+Madrugador
+Sequência de {0} dias de presente
+Desafiante
+#4
+Supere um Desafio do dia
+Lenda
+Chegue à patente Lenda
+Poder total
+Use {0} poderes em uma partida
+Soletrando
+Complete a palavra EMSAY
+Planador
+Voe com o guarda-chuva
+Bom cidadão
+Escorregadio
+Despiste a polícia {0} vezes
+Duelista
+Equilíbrio total
+Deslize {0} m por corrimãos em uma partida
+Leitor voraz
+Recupere {0} páginas
+Hemeroteca
+Recupere todas as páginas
+Em forma
+#5
+Chegue a {0} de capacidade física
+Aprendiz aplicado
+Aprenda {0} habilidades de mentores
+Melhor amigo
+Consiga um mascote
+Velocista
+Toque ⚡ {0} vezes em uma partida
+Deslize ↓ no ar para cair rápido e se abaixar ao tocar o chão.
+Duas batidas leves em {0} segundos te derrubam: cones, poças e raspões contam.
+As pistas da esquerda vêm de frente: use só para ultrapassar.
+Toque no botão de entrega com o aro verde: entrega PERFEITA e pontuação dobrada.
+No vermelho cruzam carros. Segure FREIO, espere o verde e ganhe pontos de bom cidadão.
+Nas descidas fortes freie um pouco ou vai perder o controle.
+O impulso gasta fôlego. Treine a pé ou em veículos de força e seu físico cresce.
+Com motor, não passe do limite: se a polícia te seguir, pé no fundo ou freie e mude de pista.
+Salte sobre os corrimãos para deslizar: dão pontos, estilo e energia.
+Se um bichinho cruzar, freie ou passe por onde ele já cruzou.
+As zonas livres recarregam sua energia e as manobras valem o dobro.
+Os mentores ensinam habilidades: faça um favor ou pague a aula.
+A cada {0} m muda a edição: Orbe tem bairros do mundo inteiro.
+#6
+As páginas perdidas contam a história de Don Gustavo.
+O Desafio do dia é igual para todos: mesma rota, mesma ordem de obstáculos.
+Kiko Parkour
+Parkour
+Salto duplo a pé e em todo veículo de força.
+Percorra {0} m a pé
+Pequena Lagos
+Se há muro, há caminho.
+A pé (e pelas paredes)
+A Patinadora
+Derrapagem
+Você troca de pista {0} % mais rápido.
+Avenida Neon
+Isto não é uma corrida, é uma conversa!
+Doña Correo
+Braço de carteiro
+Entregas perfeitas mais fáceis e de mais longe.
+Centro de Orbe
+Uma carta na hora vale por duas.
+Treinador Tito
+#7
+Pulmão de aço
++{0} % de fôlego e recuperação mais rápida.
+Use o impulso {0} vezes
+Savana Dourada
+Respire, pedale, repita.
+Mestra Freio
+Freio fino
+Você freia {0} % mais rápido e os cachorros não te perseguem.
+Ponte do Rio Mundo
+Frear a tempo também é ganhar.
+Ollie
+Manobras de rua
+Manobras e corrimãos valem o dobro.
+Bairro Sakura
+Cada corrimão é uma página em branco.
+Don Gustavo
+Olho de editor
+Aparecem mais páginas perdidas e letras.
+Quilômetro Zero
+A revista nunca foi minha. É de quem a entrega.
+#8
+Bicicleta antiga
+Capitã Cometa
+Te dá seu Jetpack
+O veículo mais especial de Orbe.
+Porto Nórdico
+Atalho? Melhor por cima.

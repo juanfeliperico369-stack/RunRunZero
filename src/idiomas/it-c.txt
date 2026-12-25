@@ -1,0 +1,154 @@
+#1
+Così inizia ogni corriere di EMSAY: scarpe, borsa e voglia.
+Parkour: salti da solo rocce, recinti e dissuasori
+Due ruote davanti e due dietro: il più agile tra le corsie.
+Doppio salto in aria
+Quattro ruote in fila: veloci sull'asfalto.
+Ruote in linea: le pozzanghere non ti buttano giù
+Tavola, grip e grinta. Ogni salto è un trick.
+Ollie alto e trick ×{0}
+Tavola lunga e ruote morbide: vola in discesa.
+Discese più veloci senza perdere il controllo
+Il classico a spinta. Stabile e nobile.
+Equilibrio: barcolli per {0} s (non {1} s)
+Una ruota, un sellino e tanto circo.
+Equilibrista: gli urti laterali non ti fanno barcollare
+La regina della ciclabile, con il cesto di riviste.
+Il veicolo ufficiale di consegna EMSAY, con la cassa di riviste.
+Consegne ×{0} (punti e monete)
+Pedalata assistita per consegnare senza sudare.
+Assistenza: le salite non ti frenano
+Batteria piena: calamita, turbo e x{0} durano di più.
+#2
+Poteri +{0} % di durata
+Una sola ruota e tanto equilibrio. Il più moderno.
+Mini calamita: attira le monete vicine
+Sembra una mini moto e non fa rumore.
+Batteria grande: +{0} % di energia
+Con bauletto EMSAY. Occhio al limite di velocità.
+Esce in strada · consegne +{0} %
+L'auto della redazione, con l'insegna sul tetto.
+Carrozzeria: regge un colpo ogni {0} s
+Con una squadra che ti aiuta a consegnare tutta l'edizione.
+Squadra: le consegne si fanno da sole e perfette
+L'invenzione della Capitana Cometa. Corre a terra, vola con ↑.
+Propulsione: {0} spinte in aria e caduta lenta
+Prima consegna
+Consegna la tua prima rivista
+Postino del quartiere
+Consegna {0} riviste in totale
+Serie d'oro
+A metà strada
+Maratona
+#3
+Somma {0} m in totale
+Tasche piene
+Metti insieme {0} monete in totale
+Acrobata
+Fai {0} trick in una partita
+Re del camion
+Sali su {0} camion in una partita
+Sotto la pioggia
+Arriva a un'edizione con la pioggia
+Talpa urbana
+Attraversa un tunnel
+Collezionista
+Possiedi {0} veicoli
+Con stile
+Possiedi {0} oggetti di stile
+Lettore di EMSAY
+Recupera le {0} pagine
+Mattiniero
+Serie di {0} giorni di regalo
+Sfidante
+#4
+Supera una Sfida del giorno
+Leggenda
+Arriva al grado Leggenda
+Potere totale
+Usa {0} poteri in una partita
+Compitazione
+Completa la parola EMSAY
+Aliante
+Vola con l'ombrello
+Buon cittadino
+Sfuggente
+Semina la polizia {0} volte
+Duellante
+Equilibrio totale
+Scivola {0} m sui corrimano in una partita
+Lettore vorace
+Recupera {0} pagine
+Emeroteca
+Recupera tutte le pagine
+In forma
+#5
+Arriva a {0} di capacità fisica
+Apprendista diligente
+Impara {0} abilità dei mentori
+Migliore amico
+Ottieni una mascotte
+Velocista
+Tocca ⚡ {0} volte in una partita
+Scorri ↓ in aria per cadere in fretta e abbassarti all'atterraggio.
+Due colpi leggeri in {0} secondi ti buttano giù: coni, pozzanghere e urti contano.
+Le corsie di sinistra arrivano di fronte: usale solo per sorpassare.
+Tocca il pulsante di consegna quando l'anello è verde: consegna PERFETTA e punti doppi.
+Col rosso passano le auto. Tieni FRENO, aspetta il verde e guadagni punti da buon cittadino.
+Nelle discese ripide frena un po' o perderai il controllo.
+La spinta consuma fiato. Allenati a piedi o con veicoli a muscoli e il tuo fisico cresce.
+Col motore non superare il limite: se la polizia ti segue, a tutto gas o frena e cambia corsia.
+Salta sui corrimano per scivolare: danno punti, stile ed energia.
+Se un animaletto attraversa, frena o passa dove è già passato.
+Le zone libere ricaricano la tua energia e i trick valgono doppio.
+I mentori insegnano abilità: fai loro un favore o paga la lezione.
+Ogni {0} m cambia l'edizione: Orbe ha quartieri di tutto il mondo.
+#6
+Le pagine perdute raccontano la storia di Don Gustavo.
+La Sfida del giorno è uguale per tutti: stesso percorso, stesso ordine di ostacoli.
+Kiko Parkour
+Parkour
+Doppio salto a piedi e su ogni veicolo a muscoli.
+Percorri {0} m a piedi
+Piccola Lagos
+Se c'è un muro, c'è una strada.
+A piedi (e sui muri)
+La Pattinatrice
+Derapata
+Cambi corsia il {0} % più in fretta.
+Viale Neon
+Questa non è una gara, è una conversazione!
+Doña Correo
+Braccio da postino
+Consegne perfette più facili e da più lontano.
+Centro di Orbe
+Una lettera puntuale vale per due.
+Allenatore Tito
+#7
+Polmoni d'acciaio
++{0} % di fiato e lo recuperi più in fretta.
+Usa la spinta {0} volte
+Savana Dorata
+Respira, pedala, ripeti.
+Maestra Freno
+Freno fine
+Freni il {0} % più in fretta e i cani non ti inseguono.
+Ponte del Fiume Mondo
+Frenare in tempo è anche vincere.
+Ollie
+Trick di strada
+Trick e corrimano valgono il doppio.
+Quartiere Sakura
+Ogni corrimano è una pagina bianca.
+Don Gustavo
+Occhio da redattore
+Compaiono più pagine perdute e lettere.
+Chilometro Zero
+La rivista non è mai stata mia. È di chi la consegna.
+#8
+Vecchia bicicletta
+Capitana Cometa
+Ti regala il suo Jetpack
+Il veicolo più speciale di Orbe.
+Porto Nordico
+Scorciatoia? Meglio dall'alto.

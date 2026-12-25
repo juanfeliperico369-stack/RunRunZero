@@ -7,11 +7,11 @@ const AU = {
     try { this.ctx = new AC(); } catch (e) { return; }
     const c = this.ctx; this.out = c.createGain(); this.out.gain.value = 0.8; this.out.connect(c.destination);
     this.sg = c.createGain(); this.sg.gain.value = this.sfxOn ? 0.7 : 0; this.sg.connect(this.out);
-    this.mg = c.createGain(); this.mg.gain.value = this.musOn ? 0.3 : 0; this.mg.connect(this.out);
+    this.mg = c.createGain(); this.mg.gain.value = this.musOn ? (this.mv || 0.3) : 0; this.mg.connect(this.out);
     const b = c.createBuffer(1, c.sampleRate, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.nb = b;
     if (this.want) this.music(true);
   },
-  set(sfx, mus) { this.sfxOn = sfx; this.musOn = mus; if (!this.ctx) return; const t = this.ctx.currentTime; this.sg.gain.setTargetAtTime(sfx ? 0.7 : 0, t, 0.03); this.mg.gain.setTargetAtTime(mus ? 0.3 : 0, t, 0.05); },
+  set(sfx, mus) { this.sfxOn = sfx; this.musOn = mus; if (!this.ctx) return; const t = this.ctx.currentTime; this.sg.gain.setTargetAtTime(sfx ? 0.7 : 0, t, 0.03); this.mg.gain.setTargetAtTime(mus ? (this.mv || 0.3) : 0, t, 0.05); },
   tone(f, t, dur, type = 'square', vol = 0.15, f2 = 0, dest = null) {
     const c = this.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type;
     o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);

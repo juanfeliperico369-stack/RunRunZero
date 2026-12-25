@@ -136,6 +136,32 @@ c+=uSunC*0.18*smoothstep(uSun.z*3.5,0.0,sd)*step(0.001,h);
 if(uStars>0.0){vec2 g=floor(p*120.0);float r=fract(sin(dot(g,vec2(12.9898,78.233)))*43758.5453);c+=step(0.993,r)*uStars*h*(0.6+0.4*sin(uTime*3.0+r*40.0));}
 gl_FragColor=vec4(c,1.0);}`;
 
+/* (3.0) Pasada de tinta: dibuja Orbe como novela gráfica. Bordes por profundidad (la profundidad es plana en los planos, así que
+   solo marca siluetas), semitono, achurado, duotono, descalce de imprenta y papel. Si el celular no tiene WEBGL_depth_texture, no se usa. */
+const PFS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 vU;uniform sampler2D uC,uD;uniform vec2 uR;uniform vec4 uA,uB,uG;uniform vec3 uI,uPa;uniform float uT,uInv,uPx;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h1(i),h1(i+vec2(1.0,0.0)),f.x),mix(h1(i+vec2(0.0,1.0)),h1(i+vec2(1.0,1.0)),f.x),f.y);}
+float iz(vec2 u){return (400.1-(texture2D(uD,u).r*2.0-1.0)*399.9)/80.0;}
+float lu(vec3 c){return dot(c,vec3(0.299,0.587,0.114));}
+void main(){vec2 fc=gl_FragCoord.xy,px=1.0/uR;float s=floor(uT*7.0)*3.7;
+vec2 w=(vec2(no(fc/(uPx*17.0)+s),no(fc.yx/(uPx*19.0)-s))-0.5)*uG.x*uPx;vec2 u=vU+w*px*0.5;
+vec3 c=texture2D(uC,vU).rgb;if(uG.z>0.0){vec2 m=vec2(uG.z*uPx,uG.z*uPx*0.6)*px;c.r=texture2D(uC,vU+m).r;c.b=texture2D(uC,vU-m).b;}
+vec2 t=px*uA.y*uPx;float i0=iz(u),il=iz(u-vec2(t.x,0.0)),ir=iz(u+vec2(t.x,0.0)),iu=iz(u+vec2(0.0,t.y)),id=iz(u-vec2(0.0,t.y));
+float e=smoothstep(0.035,0.12,(abs(il+ir-2.0*i0)+abs(iu+id-2.0*i0))/i0)*smoothstep(0.008,0.03,i0);
+float l=lu(c),lx=lu(texture2D(uC,u+vec2(t.x,0.0)).rgb),ly=lu(texture2D(uC,u+vec2(0.0,t.y)).rgb),l0=lu(texture2D(uC,u).rgb);
+e=max(e,smoothstep(0.14,0.4,abs(lx-l0)+abs(ly-l0))*0.55*smoothstep(0.012,0.05,i0));
+float L=floor(l*uB.x+0.5)/uB.x;c*=mix(1.0,clamp(L/max(l,0.03),0.55,1.6),0.8);l=lu(c);
+c=mix(vec3(l),c,uB.y);float k=uB.w*smoothstep(0.18,0.38,c.r-max(c.g,c.b));if(uB.y<0.2){vec3 o=texture2D(uC,vU).rgb;k=uB.w*smoothstep(0.22,0.4,o.r-max(o.g,o.b));}
+float q=uInv>0.5?1.0-l:l;c=mix(c,mix(uI,uPa,smoothstep(0.1,0.82,q)),uB.z*(1.0-k));if(k>0.0)c=mix(c,vec3(0.8,0.07,0.09)*(0.55+0.75*l),k);
+float dk=uG.w*uPx;if(uA.z>0.0){vec2 r=vec2(fc.x*0.7071-fc.y*0.7071,fc.x*0.7071+fc.y*0.7071)/dk;float d=length(fract(r)-0.5),R=sqrt(clamp(0.72-l,0.0,0.72))*0.72;c=mix(c,c*0.5+uI*0.12,(1.0-smoothstep(R-0.09,R+0.09,d))*uA.z);}
+if(uA.w>0.0){float n1=no(fc/(uPx*9.0))*1.6,a=abs(fract((fc.x+fc.y)/(dk*1.25)+n1*0.12)-0.5),b=abs(fract((fc.x-fc.y)/(dk*1.25)-n1*0.12)-0.5);float h=(1.0-smoothstep(0.1,0.2,a))*smoothstep(0.62,0.4,l)+(1.0-smoothstep(0.08,0.18,b))*smoothstep(0.36,0.2,l);c=mix(c,mix(c*0.35,uI,0.6),clamp(h,0.0,1.0)*uA.w*0.8);}
+c=mix(c,uInv>0.5?uPa:uI,clamp(e*uA.x,0.0,1.0));c+=(h1(fc+s)-0.5)*uG.y+(no(fc/(uPx*3.0))-0.5)*uG.y*0.6;gl_FragColor=vec4(c,1.0);}`;
+
 const R = {
   gl: null, cv: null, meshes: [], dpr: 1, w: 1, h: 1, lost: false,
   V: M4.I(), P: M4.I(), _m: new Float32Array(16), last: null, U: {}, SU: {},
@@ -172,7 +198,32 @@ const R = {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    this.last = null;
+    this.last = null; this.fb = null; this.pprog = null; this.dext = gl.getExtension('WEBGL_depth_texture');   /* (3.0) pasada de tinta */
+  },
+  /* ink: { k: [12 números], a: tinta, b: papel, inv } o null. Se enciende desde el juego; quien no lo use (Motor City) dibuja igual que antes */
+  ink: null,
+  _fbo() {
+    const gl = this.gl, F = this.fb; if (F && F.w === this.w && F.h === this.h) return true;
+    if (F) { gl.deleteTexture(F.c); gl.deleteTexture(F.d); gl.deleteFramebuffer(F.f); this.fb = null; }
+    try {
+      if (!this.pprog) { this.pprog = this._prog(SVS, PFS); const PU = this.PU = {}; for (const k of ['uC', 'uD', 'uR', 'uA', 'uB', 'uG', 'uI', 'uPa', 'uT', 'uInv', 'uPx']) PU[k] = gl.getUniformLocation(this.pprog, k); this.pA = gl.getAttribLocation(this.pprog, 'aP'); }
+      const mk = (f, i, t, fl) => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, i, this.w, this.h, 0, f, t, null); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, fl], [gl.TEXTURE_MAG_FILTER, fl], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b); return x; };
+      const c = mk(gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, gl.LINEAR), d = mk(gl.DEPTH_COMPONENT, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, gl.NEAREST), f = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, c, 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, d, 0);
+      const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      if (!ok) { this.dext = null; return false; }
+      this.fb = { f, c, d, w: this.w, h: this.h }; return true;
+    } catch (e) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); this.dext = null; return false; }
+  },
+  end(time) {
+    if (!this._on) return; const gl = this.gl, I = this.ink, k = I.k, U = this.PU; this._on = false;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.w, this.h); gl.useProgram(this.pprog); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(false);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.fb.d); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.fb.c); gl.uniform1i(U.uC, 0); gl.uniform1i(U.uD, 1);
+    gl.uniform2f(U.uR, this.w, this.h); gl.uniform4f(U.uA, k[0], k[1], k[2], k[3]); gl.uniform4f(U.uB, k[4], k[5], k[6], k[7]); gl.uniform4f(U.uG, k[8], k[9], k[10], k[11]);
+    gl.uniform3fv(U.uI, I.a); gl.uniform3fv(U.uPa, I.b); gl.uniform1f(U.uT, I.still ? 0 : time % 60); gl.uniform1f(U.uInv, I.inv ? 1 : 0); gl.uniform1f(U.uPx, Math.max(0.6, this.dpr));
+    for (let i = 1; i < 4; i++) if (this.A[i] >= 0) gl.disableVertexAttribArray(this.A[i]);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.sbuf); gl.enableVertexAttribArray(this.pA); gl.vertexAttribPointer(this.pA, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex); this.last = null;
   },
   texture(canvas) {
     const gl = this.gl; this.atlasCanvas = canvas; gl.bindTexture(gl.TEXTURE_2D, this.tex);
@@ -191,6 +242,7 @@ const R = {
   // env: {top,hor,fog,fogR,sun,sunC,stars,amb,sunI,emit,L,bend}
   begin(cam, env, time) {
     const gl = this.gl; if (!gl || this.lost) return false;
+    this._on = !!(this.ink && this.dext && this._fbo()); gl.bindFramebuffer(gl.FRAMEBUFFER, this._on ? this.fb.f : null);
     gl.viewport(0, 0, this.w, this.h);
     gl.clearColor(env.hor[0], env.hor[1], env.hor[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const asp = this.w / this.h;

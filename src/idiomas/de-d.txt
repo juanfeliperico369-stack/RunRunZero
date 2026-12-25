@@ -1,0 +1,191 @@
+#1
+Links liefern
+Rechts liefern
+Bremse: gedrückt halten
+Schub: schnell tippen zum Beschleunigen
+EMSAY sucht die besten Kuriere von Orbe
+Finde verlorene Seiten und lies die Schlagzeilen
+Tagesrennen auf dem Radweg
+Beenden und mein Können ansehen
+Ton
+Tagesgeschenk
+Jeden Tag verfügbar
+Dein Geschenk!
+Öffnen
+Karte von Orbe
+Profil: {s}
+Mix: jede Saison und jedes Viertel mit eigenem Thema. Oder nur Rock, oder nur Elektro
+Jukebox
+Zwölf eigene Themen. Jede Saison hat ihres: tippe eins an, um es zu hören
+Herausforderungscode
+Streckenrekord
+#2
+Streckenrekord: {0} m
+BRÜCKENLIMONADE
+Eiskalt
+Die Fünf-Minuten-Fontäne war ein Fehler. Der Geschmack nicht.
+CAFÉ CHUCHO
+Offen seit vier
+Da ist Zimt drin. Sag es keinem.
+SALON DIE TINTE
+Magenta in zwanzig Minuten
+Grau gibt es gratis, mit den Jahren.
+SCHUHE PEPA LUZ
+Für schnellen Schlaf
+Vergoldet. Flotte Träume.
+Erste Stunde gratis
+Fünfzig Schüler, null aufgeschürfte Knie.
+DRACHEN ALTO ANDINO
+Fliegt er weg, kommt er wieder
+Ein Jahr Windgarantie.
+AREPAS TAMARINDO
+Auf Rollschuhen serviert
+#3
+Dreimal gestürzt. Die Teller nie.
+UMZÜGE IMMER MIT DER RUHE
+Mit Keksen
+Wir blockieren die Straße, aber wir teilen.
+WERKSTATT DON LUCHO
+Bremsen nach Gehör gestimmt
+Wenn sie quietscht, redet sie. Wenn sie redet, ist sie zu retten.
+ENTE GESUCHT
+Hört auf „Chef“
+Trägt einen Hut. Nicht widersprechen.
+BRIEFKÄSTEN RIQUELME
+Sie sagen danke
+Das Luxusmodell entschuldigt sich auch.
+SCHIRME DER OPTIMIST
+Sie fliegen auch
+Bei Eile geschlossen halten.
+Halte {0} m ohne Sturz durch
+Rutsche {0} m ohne das Gleichgewicht zu verlieren
+Mach {0} Straßentricks
+Bring deinen Stil auf ×{0}, wie ein Gespräch
+#4
+Fahre über {0} Booster und lies den Weg
+Rolle {0} m kontrolliert
+Rolle {0} m ohne Sturz: der Brief kommt heil an
+Springe {0} Mal ohne Pause
+Springe {0} Mal: der Himmel ist die Grenze
+Springe {0} Mal: wo eine Mauer ist, ist ein Weg
+Der Code hat {0} Buchstaben und Zahlen (ohne {1}, {2}, I und O)
+Dieser Code ist ungültig: prüfe die Buchstaben
+Diese Herausforderung war von einem anderen Tag: das Tagesrennen wechselt täglich
+Diese Herausforderung hat keine Strecke: frag nach einem anderen Code
+Angenommen: {0} m
+spiele ★ Tagesrennen
+Herausforderung eines Freundes: erreiche {0} m
+Dein heutiger Geist kam auf {0} m
+überhole ihn!
+SCHUB kostet {s}
+BREMSE für Ampeln, Abfahrten und Tiere
+gleiche Route für alle und Rivalen auf der Strecke
+Erfülle die Aufgaben, um dein Können zu steigern
+in der Pause beendest du die Session
+#5
+Bestellung: bring sie nach {s}
+Neue Bestellung: bring sie nach {s}
+such an den Ecken nach 📦
+Geliefert in {s}! +{0}
+Du hast {s} an der Ecke abgehängt
+Aufgabe {0} geschafft: {s}
+{s}: Stunde geschafft!
+Am Boden! Der Stil fällt auf ×{0}
+Du hast dich ausgeruht: volle Energie
+Du hast dich ausgeruht: volle Energie, und eine Verletzung ist geheilt
+Fertig! Liefere die neuesten Neuigkeiten in ganz Orbe
+Ausweichmanöver! +{0}
+Der Hund hat sich beruhigt
+Abgehängt, den Hund! +{0}
+Der Hund hat dich erwischt!
+Du rutschst … warte
+Sand bremst dich
+EMSAY KOMPLETT!
+Wird durch diesen Erfolg freigeschaltet: {s}
+Das Tutorial kommt im nächsten Lauf
+#6
+Läufe exportiert ✔
+CSV exportiert ✔
+Läufe importiert ✔
+Ungültige Datei
+Fortschritt gelöscht
+Du hast keine Verletzungen
+Postkarte bereit zum Teilen
+Die Postkarte ließ sich nicht erstellen
+Neues Viertel auf deiner Karte: {s}
+Du hast die Herausforderung deines Freundes geschafft!
+Du hast deinen heutigen Geist überholt!
+Dein Fortschritt der Original-Edition ist nach Orbe gereist
+das Eis
+die Fahrbahntrennung
+die Trennung der Gabelung
+der Sand
+jemand anderes
+ein Baugerüst
+ein Schlagloch
+ein Laster beim Ausladen
+#7
+ein Auto
+eine Pfütze
+ein Kegel
+ein Müllcontainer
+ein Kiosk
+ein Fußgänger
+eine Bodenwelle bei vollem Tempo
+ein umgestürzter Stamm
+ein offener Gullydeckel
+ein Geländer
+ein geparktes Rad
+ein Sturz
+ein Häuschen
+ein Riss im Asphalt
+ein tiefer Ast
+eine Rampe
+ein Felsen
+eine Schranke
+ein Bauzaun
+ein paar Müllsäcke
+#8
+ein paar Poller
+Wiederbeleben · ✦ {0}
+Ausgabe
+freie Zone
+Gabelung
+Wähle deine Route
+EMSAY präsentiert
+Eisenwaren
+Die frohe Schraube
+Holz
+Lager Zur Eiche
+Laden
+Snacks und Limo
+Guarapo
+Zuckerrohrsaft
+Arepas
+und Empanadas
+Tricks
+Pause
+EMSAY-Kiosk
+#9
+Die neuesten News
+Buchmesse
+von Orbe
+Karneval
+der tausend Räder
+des Radwegs
+Drachen
+Festival
++{0} Stern für {1} Missionen
+Mission
+Erfolg
+Seite {0} gefunden
+Neues Extra
+Kraft: {s}
+Gestolpert: {s}
+{s} ist mit {0} deiner Lieferungen entkommen
+{s} — gelernt
+{s} in deiner Garage
+den Verbandskasten
+{s} freigeschaltet
+#10
+Mein Rekord

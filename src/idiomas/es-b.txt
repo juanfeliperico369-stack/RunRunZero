@@ -1,0 +1,566 @@
+#1
+La editorial del momento busca a los mejores velocistas de Orbe
+Las nuevas nuevas · cada semana
+¡Reparte las nuevas nuevas!
+Sin fin
+Carrera del día
+Zona libre
+Carretera de la nada
+Hoy
+Garaje
+Mentores
+Páginas
+Misiones
+Ranking
+Logros
+Quiosco
+Compartir
+Ajustes
+Tablero
+Portada
+Titular
+#2
+La revista sobre ruedas más actual
+Edición
+Físico
+Habilidad
+Mejor {0}
+Letras
+Sin lesiones
+lesión
+Pausa
+Seguir
+Seguir ▶
+Reiniciar
+Sonido: sí
+Sonido: no
+Música: sí
+Música: no
+Sí
+No
+¿Seguir?
+¡Al suelo!
+#3
+Te tumbó {s}.
+Revivir
+No, gracias
+Fin de la
+Otra vez
+Postal
+Cancelar
+Confirmar
+Cerrar
+El Tablero
+Tu puesto en el Tablero
+Número Uno de Orbe
+Gana la temporada anterior
+Todavía no llegas a ese puesto
+¡Nivel superado!
+Siguiente ▶
+El final ▶
+El final
+Historieta
+¡A rodar!
+#4
+Volver
+¡Resuelto!
+Lo que ya resolviste queda guardado.
+Ya lo tenías
+¡Le ganaste a {s}!
+{s} llegó primero. ¡Revancha!
+Llega antes que tu guía a los {0} m
+Piel
+Peinado
+Casco
+Cara
+Ropa
+Espalda
+Pintura
+Estela
+Mascota
+Tinta
+Cámara
+Vehículo
+Tinta: cómo se dibuja Orbe
+#5
+Cámara: otra forma de mirar la calle
+Tu personaje · piel
+Pintura del vehículo
+Mascota (atrapa monedas del carril vecino)
+En el garaje
+y la ruta
+Vehículos
+Estilo
+Mejoras
+En uso
+Puesto
+Seleccionado
+Toca para usar
+Fuerza
+Eléctrico
+Motor
+Especial
+Calle
+Vel
+Impulso
+#6
+Salto
+Manejo
+Velocidad
+Máximo
+Tu cuerpo
+sano
+El físico crece a pie y con vehículos de fuerza; la habilidad, con trucos y barandas.
+Botiquín
+Mejoras generales
+Mejoras de tu {s}
+Motor y ruedas: +{0} % de velocidad por nivel
+Más empuje en cada toque de ⚡
+Cambios de carril más rápidos
+Suerte
+Logro: {s}
+¿Comprar {s} por ◉ {0}?
+¿Comprar «{s}» por ◉ {0}?
+¿Comprar «{s}» por ✦ {0}?
+Te faltan ◉ {0} para {s}
+Te faltan ◉ {0}
+#7
+No te alcanza: ◉ {0}
+No te alcanza: ✦ {0}
+Idioma
+Estética de cómic
+Tinta, semitono y papel. Cámbiala en Garaje → Estilo
+Efectos de sonido
+Música
+Vibración
+En celulares compatibles
+Mostrar FPS
+Modo zurdo
+Botón ⚡ IMPULSO a la izquierda
+Hora real
+El cielo de Orbe sigue la hora de tu celular: atardecer y noche
+Calidad gráfica
+Auto ajusta según tu celular
+auto
+alta
+baja
+Banda sonora
+#8
+Rock, electrónica o mezcla según la edición
+Mezcla
+Controles
+Desliza ← → ↑ ↓ · Botones: ⚡ impulso, ■ freno, ✉ entregas · Teclado: flechas/WASD, espacio salta, F o Shift impulso, X freno, Q y E entregan, P pausa
+Reto de un amigo
+Escribe su código de {0} letras (vale solo el mismo día)
+Tutorial
+Volver a ver los gestos básicos
+Ver
+Mis partidas ({0})
+Exportar .json
+Exportar .csv
+Importar
+Zona peligrosa
+Borrar progreso
+¿Borrar TODO tu progreso? No se puede deshacer (exporta antes).
+Ajustes & datos
+Freno
+Aliento
+Batería
+#9
+Gasolina
+Combustible
+Subida {0} %
+Bajada {0} %
+¡Cuidado!
+Edición {0}
+lluvia
+Rojo · frena
+Amarillo
+Verde · sigue
+Animal cruzando
+¡Frena en la bajada!
+Policía a {0} m
+¡Perro! acelera o frena
+Vía angosta
+carril {0}
+carriles {0} y {1}
+Parque
+trucos ×{0}
+frena para descansar
+#10
+Entregas
+Estilo ×{0}
+Sigue
+callejón
+{0} carril
+{0} carriles
+racha ×{0}
+Pedido para
+Periódico
+Revista
+Correo
+Póster
+Paquete
+¡Ya!
+¡Perfecta! +{0}
+Entrega perdida
+Nada que entregar de ese lado
+¡Impulsor! +energía
+Turbo
+{0} puntos
+#11
+Casco protector
+Paraguas planeador: ¡a volar!
+Paraguas
+¡Rozada! +{0}
+¡Baranda! desliza y suma
+Sin aliento
+Sin batería
+Sin gasolina
+Sin combustible
+espera a recuperar
+{s} viene a pasarte: usa ⚡ y no lo dejes
+{s} te pasó
+¡Pasaste a {s}! +{0}
+{s} se escapó
+{s} te quitó una entrega
+{s} detrás
+¡Exceso de velocidad! Acelera a fondo o frena y cambia de carril
+¡Te persigue un perro! Acelera o frena para calmarlo
+¡Lo perdiste! +{0}
+Multa por exceso: −◉ {0}
+#12
+¡Te pasaste el rojo!
+Buen ciudadano +{0}
+¡Hielo! Un momento sin cambiar de carril
+Truco a medias · sin puntos
+Letra {s}
+Página {0} recuperada: {s}
+Página {0}
+Regalo: ◉ {0} monedas
+Regalo: ✦ {0} estrella
+Cosmético nuevo: {s}
+Regalo diario: ◉ {0}
+Regalo diario: ✦ {0}
+Misión: {s}
+Logro: {s} · +✦ {0}
+¡Nuevo récord!
+¡Récord de distancia!
+¡Nuevo rango: {s}!
+Premio: ◉ {0}
+puntos ×{0}
+Puntos
+#13
+Distancia
+Monedas
+Edición alcanzada
+Entregas · perfectas
+Semáforos · duelos · rozadas
+Impulsores
+Caídas
+Recorrido
+Barandas
+Consejo: {s}
+Choque fuerte: lesión leve (−{0} % de aliento). Cúrala con el botiquín del garaje o rodando {1} m sin choques fuertes.
+Te recuperaste de una lesión.
+Rango
+La ciudad
+Mis marcas
+Tú
+tu mejor partida
+Aún no hay partidas. ¡A rodar!
+Las páginas perdidas de EMSAY
+Todas
+#14
+Has recuperado {0} de {1} páginas. Búscalas en la ciclovía: brillan en verde menta.
+¡Hemeroteca completa! Recuperaste todas las páginas. Don Gustavo estaría orgulloso.
+Misiones:
+tipos de reto
+Misiones cumplidas: {0}. Cada {1} misiones ganas ✦ {2} estrella.
+Mejor:
+Medallas de la ciclovía
+Hazles un favor o págales la clase: te enseñan su habilidad para siempre.
+Favor: {s}
+Favor pendiente
+¡Reclamar!
+Ver perfil
+Aprendido
+Enseña
+Favor
+Clase
+Su vehículo
+Pagar ◉ {0}
+Aquí el juego es gratis y completo
+Vehículos, estilos, tintas, cámaras y los cien niveles, abiertos desde el primer día. La historia sigue donde va.
+#15
+Donar
+Pronto
+Run Scooter lo hace una sola persona. Cualquier monto ayuda a que siga rodando.
+Descargar gratis
+Para Windows, Mac y Linux. Sin internet, sin cuentas y con tu partida en tu computador.
+Descargar
+También en tiendas
+Comprarlo ahí es otra forma de apoyarnos.
+Gratis
+Todo abierto
+Apágalo para ganarlo todo jugando, desde cero. No pierdes nada: puedes volver a encenderlo
+Ahora lo ganas todo jugando
+Nada es exclusivo de compra.
+Los cien niveles entregan todo el catálogo. Tu partida vive en tu aparato: expórtala en Ajustes cuando quieras.
+Edición completa
+Todo abierto y sin avisos, para siempre. Tu historia sigue donde la dejaste y puedes saltar a cualquier nivel. Gracias por comprar Run Scooter.
+Es tuyo para siempre, sin avisos y con todas las temporadas. Gracias por apoyar el juego.
+Todos los vehículos, estilos, tintas, cámaras, niveles y temporadas, para siempre. Sin avisos. Un solo pago.
+Una llave
+Abre un solo objeto, el que tú escojas en el garaje.
+#16
+Tienes: {0}
+Propina
+No da nada a cambio, salvo nuestra gratitud y más Run Scooter.
+Restaurar compras
+Compras restauradas ✔
+La tienda no está disponible ahora. Todo se gana jugando
+La compra no se completó
+¡Todo abierto para siempre y sin avisos! Gracias
+¡Gracias por apoyar a Run Scooter!
+Tienes una llave: abre cualquier objeto del garaje
+¿Usar una llave para abrir «{s}»? Te quedan {0}.
+«{s}» se gana jugando. ¿Abrirlo ya con una llave de {s}?
+Aviso
+Avisos
+Sin avisos y todo abierto:
+Run Scooter es gratis. Si te gusta, apóyalo:
+¿Primera vez? En ⚙️ Ajustes → Tutorial lo activas (opcional)
+Apagué la estética de cómic para que ruede fluido. Vuelve a encenderla en Ajustes
+Desliza ↑ para saltar
+Desliza ↓ para agacharte
+#17
+Desliza ← → para esquivar
+Toca el botón ✉ para entregar
+Pisa {0} impulsores
+Desliza {0} m en barandas
+Sube el estilo a ×{0}
+Haz {0} trucos en el parque
+Rueda {0} m sin caerte
+la bajada sin frenar
+un carro del cruce
+un perro bravo
+Noche
+Niebla
+Vehículo prestado
+Rueda Loca
+La Sombra Gris
+Recoge {0} monedas en una partida
+Recorre {0} m en una partida
+Salta {0} veces
+Agáchate bajo {0} ramas o talanqueras
+Abre {0} regalos
+#18
+Usa {0} poderes
+Haz {0} trucos en el aire
+Haz {0} puntos en una partida
+Recorre {0} m sin tambalearte
+Sube a {0} camiones
+Llega a la edición {0}
+Haz {0} entregas
+Haz {0} entregas perfectas
+Pasa rozando a {0} personas
+Respeta {0} semáforos en rojo
+Desliza {0} m por barandas
+Gana {0} duelos a rivales
+Encadena {0} entregas seguidas
+Imán
+Puntos x{0}
+Suerte en regalos
+Aliento y batería
+Ruedas y tenis
+Frenos
+Morral de reparto
+#19
+Teal EMSAY
+Crema portada
+Rojo sesión {0}
+Mostaza final
+Neón morado
+Oro del domingo
+Repartidor
+Tipologías
+Oralidad gris
+Rojo y negro
+Sesión final
+Sakura
+Caribe
+Cafetal
+Doc Element
+Teal
+Crema
+Rojo
+Naranja
+Mostaza
+#20
+Negro mate
+Rosa sakura
+Verde menta
+Neón azul
+Ninguna
+Polvo
+Confeti EMSAY
+Línea neón
+Estrellas ✦
+Canela
+Miel
+Marfil
+Cacao
+Ébano
+Corto negro
+Coleta castaña
+Afro
+Coleta roja
+Rubio corto
+Moño azul
+#21
+Moño morado
+Canas de editor
+Sin mascota
+Perro Bache
+Gata Tinta
+Loro Domingo
+Barco de papel
+Cresta punk
+Buzón andante
+Orejas de gata
+Piña madura
+Hélice loca
+Sombrero de ala
+Astronauta
+Cuernos de tinta
+Corona del Tablero
+Rayas de imprenta
+Overol de taller
+Limonada
+Turno de noche
+#22
+Plano azul
+Magenta de prueba
+Tinta derramada
+Traje de portada
+Cian de imprenta
+Magenta de imprenta
+Amarillo de imprenta
+Gris ceniza
+Oro del Tablero
+Páginas al viento
+Tinta fresca
+Burbujas
+Pétalos
+Fuego de cola
+Arcoíris
+Rayo amarillo
+Afro menta
+Coleta magenta
+Moño de tinta
+Pato Jefe
+#23
+Zorro Titular
+Tortuga Veloz
+Dron de prensa
+Cara lavada
+Gafas de sol
+Bufanda roja
+Antifaz
+Bigote de editor
+Gafas de aviador
+Pico de pato
+Ojos de neón
+Morral EMSAY
+Caja de reparto
+Bandera de Orbe
+Capa de héroe
+Parlante
+Girasol gigante
+Alas de papel
+Cohete de cartón
+Clásica
+#24
+A ras del suelo
+Dron
+Desde el casco
+De película
+La de la temporada
+Semitono de domingo
+Riso de dos tintas
+Neón mojado
+Grabado
+Noir en rojo
+Acuarela
+Fanzine de fotocopia
+Plano de invento
+Tinta Gris
+Portada de oro
+Novato
+Aprendiz
+Ciclista
+Rodador
+Veloz
+#25
+Experto
+Maestro
+Élite
+Historia
+Farándula
+Noticias
+Libros
+Eventos
+Editorial
+SESIÓN {0}
+ESCUCHAR & OÍR
+MALECÓN
+EDICIÓN PLAYA
+ORALIDAD
+FINCA CAFETERA
+DESENTRAÑAR
+BOSQUE NUBLADO
+TIPOLOGÍAS TEXTUALES
+PUENTE SOBRE EL RÍO
+LA RUTA
+#26
+EDICIÓN NEÓN
+CARRETERA
+COSTA
+DESIERTO
+NEVADO
+BOSQUE DE LAGOS
+Edición dominical
+Todas las entregas valen ×{0}
+Feria del Libro de Orbe
+El doble de páginas perdidas
+Maratón de la Ciclovía
+Corredores por todas partes y +{0} % de XP
+Carnaval de las Mil Ruedas
+Monedas ×{0} y confeti para todos
+Jueves de Correo
+El correo vale el doble
+Festival de Cometas
+Muchos más paraguas planeadores
+Mercado de las Pulgas
+Más regalos en la vía
+#27
+A pie
+Patines quad
+Patines en línea
+Skate
+Longboard
+Monopatín
+Monociclo
+Bicicleta
++{0} % de puntos
+Triciclo de carga
+Bicicleta eléctrica
+Monopatín eléctrico
+Monociclo eléctrico
+Scooter eléctrico
+Moto de reparto
+Auto de prensa
+Camión EMSAY
+Jetpack
+Recoge {0} monedas

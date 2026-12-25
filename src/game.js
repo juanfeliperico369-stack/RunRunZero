@@ -67,7 +67,8 @@ const gateY = (o, t) => o.fix || 0.95 + 1.45 * (0.5 + 0.5 * Math.sin(t * 1.7 + (
 /* clima: algunas ediciones llueven (mismo resultado en lógica y render) */
 /* (2.9) llueve más en las temporadas de lluvia de Colombia (abril-mayo y octubre-noviembre): una de cada 3 ediciones, y no una de cada 4 */
 const RAINM = (() => { const m = new Date().getMonth(); return m === 3 || m === 4 || m === 9 || m === 10 ? 3 : 4; })();
-const RAINY = ed => ed > 0 && (Math.imul(ed + 7, 2654435761) >>> 0) % RAINM === 1;
+const LLUEVE = { on: 0 };   /* (3.0) giro de un nivel: 1 = llueve siempre · -1 = nunca */
+const RAINY = ed => LLUEVE.on ? LLUEVE.on > 0 : ed > 0 && (Math.imul(ed + 7, 2654435761) >>> 0) % RAINM === 1;
 const SOFT = [['pothole', 2], ['cone', 1.5], ['barrier', 1.5], ['bollard', 1.2], ['bump', 1.2], ['crack', 1], ['puddle', 0.8]];
 const THRAW = [
   { near: [['tree', 3.5], ['pine', 1], ['bush', 2], ['lamp', 1.5], ['bench', 1], ['bill', 1]], far: [['bld', 3], ['tree', 4], ['hill', 3]] },
@@ -133,7 +134,7 @@ function newGame(o) {
     p: { s: 0, x: LX(2), lane: 2, from: 2, laneT: -9, y: 0, vy: 0, gv: 0, gy: 0, v: 0, air: false, airT: 0, crouch: 0, fastFall: 0, jumps: 0, stumble: 0, slow: 1, inv: 0, alive: true, deadT: 0,
       magnet: 0, turbo: 0, x2: 0, glide: 0, shield: v.id === 'auto' ? 1 : 0, boost: 0, sl: 0, trickHit: 0, phase: 0, brake: 0, en: 0, tapT: 9, over: 0, trN: 0, trT: 9, grind: 0, grT: 0, inPark: 0 },
     obs: [], coins: [], items: [], scen: [], ev: [], lf: [0, 0, 0, 0], resv: [0, 0, 0, 0], sideBusy: [0, 0],
-    zt: [{ s: 0, z: o.ruta ? ZRUTA[0] : 0, ed: 0 }], zseq: o.ruta ? ZRUTA : null, ruta: o.ruta ? 1 : 0, ped: o.ped ? 1 : 0, dest: -1, pedN: 0, pedT: 0, corners: [], turns: 0, free: o.free ? 1 : 0, clase: o.free && o.clase && CLASE[o.clase] ? o.clase : '', drI: 0, drB: 0, drills: 0, drP: 0, drCur: 0, drNeed: 1, falls: 0,
+    zt: [{ s: 0, z: o.zs ? o.zs[0] : o.ruta ? ZRUTA[0] : 0, ed: 0 }], zseq: o.zs || (o.ruta ? ZRUTA : null), ruta: o.ruta ? 1 : 0, ped: o.ped ? 1 : 0, dest: -1, pedN: 0, pedT: 0, corners: [], turns: 0, free: o.free ? 1 : 0, clase: o.free && o.clase && CLASE[o.clase] ? o.clase : '', drI: 0, drB: 0, drills: 0, drP: 0, drCur: 0, drNeed: 1, falls: 0,
     xs: [], crs: [], nars: [], parks: [], shops: [], forks: [], fork: null, evt: o.evt || '', vs: v.spd * (1 + 0.02 * ((o.vup || {}).v || 0)), hk: v.hnd * (1 + 0.05 * ((o.vup || {}).h || 0)), pads: 0, forksN: 0, nar: null, park: null, pol: null, riv: null, _cars: [],
     genS: 42, scenS: -30, nextGate: 1000, nextSeg: o.free ? 30 : 520, segI: 0, nextCrit: 640, nextRiv: o.free ? 1e12 : 850, nextKio: 420,
     dels: [], deliv: 0, perf: 0, dStreak: 0, dBest: 0, nextDel: 105, stolen: 0, tuns: [], pet: !!o.pet, petSide: 1, edition: 0, score: 0, coinsRun: 0, starsRun: 0, clues: 0, gifts: 0, jumps: 0, ducks: 0, tricks: 0, powers: 0, trucks: 0,
@@ -547,7 +548,7 @@ function drillStep(g) {
   if (cur >= need) { g.drills++; g.drI++; const N = drillAt(g, g.drI); g.drB = g[N.D.k] || 0; g.score += 200 * g.mult; g.coinsRun += 25; ev(g, 'drill', { t: drillTxt(D, need), i: g.drills, cl: A.cl }); if (A.cl && !N.cl) { g.claseOk = 1; ev(g, 'clase', g.clase); } }
 }
 const drillTxt = (D, need) => D.t.replace('{n}', D.k === 'combo' ? need.toFixed(1).replace('.', ',') : fmtN(need));
-const fmtN = n => Math.round(n).toLocaleString('es-CO');
+const fmtN = n => Math.round(n).toLocaleString(typeof LOC === 'function' ? LOC() : 'es-CO');
 
 /* rivales: otros repartidores de la historia que te pasan y te quitan entregas */
 function rivalStep(g, dt, base) {

@@ -1,0 +1,566 @@
+#1
+The hottest newsroom in town is looking for Orbe's fastest couriers
+New news · every week
+Deliver the newest news!
+Endless
+Daily race
+Free zone
+Road to nowhere
+Today
+Garage
+Mentors
+Pages
+Missions
+Ranking
+Achievements
+Newsstand
+Share
+Settings
+Board
+Cover
+Headline
+#2
+The freshest magazine on wheels
+Edition
+Fitness
+Skill
+Best {0}
+Letters
+No injuries
+injury
+Pause
+Resume
+Continue ▶
+Restart
+Sound: on
+Sound: off
+Music: on
+Music: off
+On
+Off
+Keep going?
+Down you go!
+#3
+Taken out by {s}.
+Revive
+No, thanks
+End of the
+Again
+Postcard
+Cancel
+Confirm
+Close
+The Board
+Your place on the Board
+Number One of Orbe
+Win the previous season
+You haven't reached that place yet
+Level cleared!
+Next ▶
+The ending ▶
+The ending
+Comic
+Let's roll!
+#4
+Back
+Solved!
+Whatever you've solved stays saved.
+You already had it
+You beat {s}!
+{s} got there first. Rematch!
+Get there before your guide at {0} m
+Skin
+Hair
+Helmet
+Face
+Outfit
+Back
+Paint
+Trail
+Pet
+Ink
+Camera
+Vehicle
+Ink: how Orbe is drawn
+#5
+Camera: another way to see the street
+Your character · skin
+Vehicle paint
+Pet (grabs coins from the next lane)
+In the garage
+and on the road
+Vehicles
+Style
+Upgrades
+In use
+Equipped
+Selected
+Tap to use
+Human
+Electric
+Motor
+Special
+Street
+Spd
+Boost
+#6
+Jump
+Handling
+Speed
+Max
+Your body
+healthy
+Fitness grows on foot and on human-powered vehicles; skill, with tricks and rails.
+First aid kit
+General upgrades
+Upgrades for your {s}
+Motor and wheels: +{0} % speed per level
+More push on every ⚡ tap
+Faster lane changes
+Luck
+Achievement: {s}
+Buy {s} for ◉ {0}?
+Buy “{s}” for ◉ {0}?
+Buy “{s}” for ✦ {0}?
+You need ◉ {0} more for {s}
+You need ◉ {0} more
+#7
+Not enough: ◉ {0}
+Not enough: ✦ {0}
+Language
+Comic look
+Ink, halftone and paper. Change it in Garage → Style
+Sound effects
+Music
+Vibration
+On supported phones
+Show FPS
+Left-handed mode
+⚡ BOOST button on the left
+Real time
+Orbe's sky follows your clock: sunset and night
+Graphics quality
+Auto adapts to your phone
+auto
+high
+low
+Soundtrack
+#8
+Rock, electronic or a mix per edition
+Mix
+Controls
+Swipe ← → ↑ ↓ · Buttons: ⚡ boost, ■ brake, ✉ deliveries · Keyboard: arrows/WASD, space jumps, F or Shift boosts, X brakes, Q and E deliver, P pauses
+A friend's challenge
+Type their {0}-letter code (same day only)
+Tutorial
+See the basic gestures again
+View
+My runs ({0})
+Export .json
+Export .csv
+Import
+Danger zone
+Delete progress
+Delete ALL your progress? This can't be undone (export first).
+Settings & data
+Brake
+Breath
+Battery
+#9
+Gas
+Fuel
+Uphill {0} %
+Downhill {0} %
+Careful!
+Edition {0}
+rain
+Red · brake
+Yellow
+Green · go
+Animal crossing
+Brake on the descent!
+Police at {0} m
+Dog! Speed up or brake
+Narrow road
+lane {0}
+lanes {0} and {1}
+Park
+tricks ×{0}
+brake to rest
+#10
+Deliveries
+Style ×{0}
+Ahead
+alley
+{0} lane
+{0} lanes
+streak ×{0}
+Order for
+Newspaper
+Magazine
+Mail
+Poster
+Package
+Now!
+Perfect! +{0}
+Missed delivery
+Nothing to deliver on that side
+Booster! +energy
+Turbo
+{0} points
+#11
+Safety helmet
+Glider umbrella: fly!
+Umbrella
+Close call! +{0}
+Rail! Slide and score
+Out of breath
+Out of battery
+Out of gas
+Out of fuel
+wait to recover
+{s} is about to pass you: hit ⚡ and don't let them
+{s} passed you
+You passed {s}! +{0}
+{s} got away
+{s} stole one of your deliveries
+{s} behind
+Speeding! Floor it, or brake and change lanes
+A dog is chasing you! Speed up, or brake to calm it
+You lost them! +{0}
+Speeding ticket: −◉ {0}
+#12
+You ran the red light!
+Good citizen +{0}
+Ice! No lane changes for a moment
+Unfinished trick · no points
+Letter {s}
+Page {0} recovered: {s}
+Page {0}
+Gift: ◉ {0} coins
+Gift: ✦ {0} star
+New item: {s}
+Daily gift: ◉ {0}
+Daily gift: ✦ {0}
+Mission: {s}
+Achievement: {s} · +✦ {0}
+New record!
+Distance record!
+New rank: {s}!
+Prize: ◉ {0}
+points ×{0}
+Points
+#13
+Distance
+Coins
+Edition reached
+Deliveries · perfect
+Lights · duels · close calls
+Boosters
+Falls
+Ridden
+Rails
+Tip: {s}
+Hard crash: minor injury (−{0} % breath). Heal it with the garage first aid kit or by riding {1} m without hard crashes.
+You recovered from an injury.
+Rank
+The city
+My marks
+You
+your best run
+No runs yet. Let's roll!
+The lost pages of EMSAY
+All
+#14
+You've recovered {0} of {1} pages. Look for them on the bikeway: they glow mint green.
+Archive complete! You recovered every page. Don Gustavo would be proud.
+Missions:
+kinds of challenge
+Missions done: {0}. Every {1} missions earn ✦ {2} star.
+Best:
+Medals of the bikeway
+Do them a favor or pay for the lesson: they teach you their skill forever.
+Favor: {s}
+Favor pending
+Claim!
+View profile
+Learned
+Teaches
+Favor
+Lesson
+Their vehicle
+Pay ◉ {0}
+Here the game is free and complete
+Vehicles, styles, inks, cameras and all hundred levels, open from day one. The story carries on where it is.
+#15
+Donate
+Soon
+Run Scooter is made by one person. Any amount helps keep it rolling.
+Free download
+For Windows, Mac and Linux. No internet, no accounts, and your save stays on your computer.
+Download
+Also in stores
+Buying it there is another way to support us.
+Free
+Everything open
+Turn it off to earn everything by playing, from zero. You lose nothing: you can turn it back on
+Now you earn everything by playing
+Nothing is purchase-only.
+The hundred levels hand out the whole catalog. Your save lives on your device: export it in Settings anytime.
+Full edition
+Everything open and no ads, forever. Your story continues where you left it and you can jump to any level. Thanks for buying Run Scooter.
+Yours forever, with no ads and every season. Thanks for supporting the game.
+Every vehicle, style, ink, camera, level and season, forever. No ads. One payment.
+One key
+Opens a single item of your choice in the garage.
+#16
+You have: {0}
+Tip
+Gives nothing in return except our gratitude and more Run Scooter.
+Restore purchases
+Purchases restored ✔
+The store isn't available right now. Everything can be earned by playing
+The purchase wasn't completed
+Everything open forever, no ads! Thank you
+Thanks for supporting Run Scooter!
+You have a key: it opens any item in the garage
+Use a key to open “{s}”? You have {0} left.
+“{s}” is earned by playing. Open it now with a {s} key?
+Ad
+Ads
+No ads and everything open:
+Run Scooter is free. If you like it, support it:
+First time? Turn on the tutorial in ⚙️ Settings → Tutorial (optional)
+I turned off the comic look to keep things smooth. You can turn it back on in Settings
+Swipe ↑ to jump
+Swipe ↓ to duck
+#17
+Swipe ← → to dodge
+Tap the ✉ button to deliver
+Hit {0} boosters
+Slide {0} m on rails
+Raise your style to ×{0}
+Do {0} tricks in the park
+Ride {0} m without falling
+the hill you didn't brake on
+a car at the crossing
+an angry dog
+Night
+Fog
+Borrowed vehicle
+Crazy Wheel
+The Gray Shadow
+Collect {0} coins in one run
+Travel {0} m in one run
+Jump {0} times
+Duck under {0} branches or barriers
+Open {0} gifts
+#18
+Use {0} powers
+Do {0} tricks in the air
+Score {0} points in one run
+Travel {0} m without wobbling
+Get on {0} trucks
+Reach edition {0}
+Make {0} deliveries
+Make {0} perfect deliveries
+Graze past {0} people
+Respect {0} red lights
+Slide {0} m on railings
+Win {0} duels against rivals
+Chain {0} deliveries in a row
+Magnet
+Points x{0}
+Gift luck
+Breath and battery
+Wheels and sneakers
+Brakes
+Delivery bag
+#19
+EMSAY teal
+Cover cream
+Session {0} red
+Final mustard
+Purple neon
+Sunday gold
+Courier
+Typologies
+Oral gray
+Red and black
+Final session
+Sakura
+Caribbean
+Coffee field
+Doc Element
+Teal
+Cream
+Red
+Orange
+Mustard
+#20
+Matte black
+Sakura pink
+Mint green
+Blue neon
+None
+Dust
+EMSAY confetti
+Neon line
+Stars ✦
+Cinnamon
+Honey
+Ivory
+Cocoa
+Ebony
+Short black
+Brown ponytail
+Afro
+Red ponytail
+Short blond
+Blue bun
+#21
+Purple bun
+Editor's gray hair
+No pet
+Pothole the Dog
+Ink the Cat
+Sunday the Parrot
+Paper boat
+Punk crest
+Walking mailbox
+Cat ears
+Ripe pineapple
+Crazy propeller
+Brimmed hat
+Astronaut
+Ink horns
+Crown of the Board
+Printing stripes
+Workshop overalls
+Lemonade
+Night shift
+#22
+Blueprint
+Proof magenta
+Spilled ink
+Cover suit
+Press cyan
+Press magenta
+Press yellow
+Ash gray
+Gold of the Board
+Pages in the wind
+Fresh ink
+Bubbles
+Petals
+Tail fire
+Rainbow
+Yellow lightning
+Mint afro
+Magenta ponytail
+Ink bun
+Boss the Duck
+#23
+Headline the Fox
+Speedy Turtle
+Press drone
+Bare face
+Sunglasses
+Red scarf
+Domino mask
+Editor's mustache
+Aviator goggles
+Duck bill
+Neon eyes
+EMSAY backpack
+Delivery box
+Flag of Orbe
+Hero cape
+Loudspeaker
+Giant sunflower
+Paper wings
+Cardboard rocket
+Classic
+#24
+Ground level
+Drone
+From the helmet
+Cinematic
+The season's ink
+Sunday halftone
+Two-ink riso
+Wet neon
+Engraving
+Noir in red
+Watercolor
+Photocopy fanzine
+Inventor's blueprint
+Gray Ink
+Golden cover
+Rookie
+Apprentice
+Cyclist
+Roller
+Swift
+#25
+Expert
+Master
+Elite
+Story
+Showbiz
+News
+Books
+Events
+Editorial
+SESSION {0}
+LISTEN & HEAR
+BOARDWALK
+BEACH EDITION
+ORAL TALES
+COFFEE FARM
+UNRAVEL
+CLOUD FOREST
+KINDS OF TEXT
+BRIDGE OVER THE RIVER
+THE ROUTE
+#26
+NEON EDITION
+ROAD
+COAST
+DESERT
+SNOWY PEAK
+LAKE FOREST
+Sunday edition
+All deliveries are worth ×{0}
+Orbe Book Fair
+Twice as many lost pages
+Bikeway Marathon
+Runners everywhere and +{0} % XP
+Carnival of a Thousand Wheels
+Coins ×{0} and confetti for everyone
+Mail Thursday
+Mail is worth double
+Kite Festival
+Many more glider umbrellas
+Flea Market
+More gifts on the road
+#27
+On foot
+Quad skates
+Inline skates
+Skateboard
+Longboard
+Kick scooter
+Unicycle
+Bicycle
++{0} % points
+Cargo tricycle
+Electric bicycle
+Electric kick scooter
+Electric unicycle
+Electric scooter
+Delivery motorbike
+Press car
+EMSAY truck
+Jetpack
+Collect {0} coins

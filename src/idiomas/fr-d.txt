@@ -1,0 +1,191 @@
+#1
+Livrer à gauche
+Livrer à droite
+Frein : maintiens appuyé
+Élan : touche vite pour accélérer
+EMSAY cherche les meilleurs coursiers d'Orbe
+Retrouve des pages perdues pour lire les gros titres
+course du jour sur la piste
+Terminer et voir mon adresse
+Son
+Cadeau du jour
+Disponible chaque jour
+Ton cadeau !
+Ouvrir
+Carte d'Orbe
+Profil : {s}
+Mélange : chaque saison et chaque quartier a son thème. Ou que du rock, ou que de l'électro
+Juke-box
+Douze thèmes originaux. Chaque saison a le sien : touches-en un pour l'écouter
+Code de défi
+Record de distance
+#2
+Record de distance : {0} m
+LIMONADE DU PONT
+Bien fraîche
+Le jet de cinq minutes était une erreur. Le goût, non.
+CAFÉ CHUCHO
+Ouvert depuis quatre heures
+Il y a de la cannelle. Ne le dites à personne.
+SALON L'ENCRE
+Magenta en vingt minutes
+Le gris est offert, avec les années.
+CHAUSSURES PEPA LUZ
+Pour dormir vite
+Plaquées or. Rêves rapides.
+Premier cours gratuit
+Cinquante élèves, zéro genou écorché.
+CERFS-VOLANTS ALTO ANDINO
+S'il s'échappe, il revient
+Vent garanti un an.
+AREPAS TAMARINDO
+Servies en patins
+#3
+Ils sont tombés trois fois. Les assiettes, jamais.
+DÉMÉNAGEMENTS DOUCEMENT
+Avec biscuits
+On bloque la rue, mais on partage.
+ATELIER DON LUCHO
+Freins accordés à l'oreille
+S'il grince, il parle. S'il parle, il se répare.
+CANARD RECHERCHÉ
+Répond au nom de « Chef »
+Porte un chapeau. Ne le contrariez pas.
+BOÎTES AUX LETTRES RIQUELME
+Elles disent merci
+Le modèle de luxe s'excuse aussi.
+PARAPLUIES L'OPTIMISTE
+Ils volent aussi
+Gardez-le fermé si vous êtes pressé.
+Tiens {0} m sans tomber
+Glisse {0} m sans perdre l'équilibre
+Fais {0} figures de rue
+Monte ton style à ×{0}, comme une conversation
+#4
+Passe sur {0} propulseurs et lis la voie
+Roule {0} m en contrôle
+Roule {0} m sans tomber : la lettre arrive entière
+Saute {0} fois sans t'arrêter
+Saute {0} fois : le ciel est la limite
+Saute {0} fois : s'il y a un mur, il y a un chemin
+Le code a {0} lettres et chiffres (sans {1}, {2}, I ni O)
+Ce code n'est pas valide : vérifie les lettres
+Ce défi était d'un autre jour : la course du jour change chaque jour
+Ce défi n'a pas de distance : demande un autre code
+Défi accepté : {0} m
+joue à ★ Course du jour
+Défi d'un ami : atteins {0} m
+Ton fantôme du jour a atteint {0} m
+dépasse-le !
+ÉLAN consomme : {s}
+FREIN pour les feux, les descentes et les animaux
+même route pour tous et rivaux en piste
+Réussis les défis pour augmenter ton adresse
+en pause, tu termines la séance
+#5
+Commande : apporte-la à {s}
+Nouvelle commande : apporte-la à {s}
+aux coins de rue, cherche 📦
+Commande livrée à {s} ! +{0}
+Tu as semé {s} au coin de la rue
+Défi {0} réussi : {s}
+{s} : cours terminé !
+À terre ! Le style revient à ×{0}
+Tu t'es reposé : énergie au maximum
+Tu t'es reposé : énergie au maximum et une blessure guérie
+Prêt ! Livre les dernières nouvelles dans tout Orbe
+Manœuvre d'évitement ! +{0}
+Le chien s'est calmé
+Tu l'as laissé derrière ! +{0}
+Le chien t'a rattrapé !
+Ça glisse… attends
+Le sable te freine
+EMSAY COMPLET !
+Se débloque avec le succès : {s}
+Le tutoriel apparaîtra à ta prochaine partie
+#6
+Parties exportées ✔
+CSV exporté ✔
+Parties importées ✔
+Fichier non valide
+Progression effacée
+Tu n'as pas de blessure
+Carte postale prête à partager
+Impossible de créer la carte postale
+Nouveau quartier sur ta carte : {s}
+Tu as battu le défi de ton ami !
+Tu as dépassé ton fantôme du jour !
+Ta progression de l'Édition Originale a voyagé à Orbe
+le verglas
+le séparateur de la voie
+le séparateur de la bifurcation
+le sable
+quelqu'un d'autre
+un échafaudage
+un nid-de-poule
+un camion qui décharge
+#7
+une voiture
+une flaque
+un cône
+une benne à ordures
+un kiosque
+un piéton
+un dos-d'âne à toute vitesse
+un tronc tombé
+une bouche d'égout ouverte
+une rampe
+un vélo garé
+une chute
+une guérite
+une fissure de la chaussée
+une branche basse
+un tremplin
+un rocher
+une barrière levante
+une barrière de chantier
+des sacs-poubelle
+#8
+des bornes
+Revivre · ✦ {0}
+édition
+zone libre
+Bifurcation
+Choisis ta route
+EMSAY présente
+Quincaillerie
+La Vis Heureuse
+Bois
+Dépôt Le Chêne
+Boutique
+Snacks et sodas
+Guarapo
+Jus de canne
+Arepas
+et empanadas
+Figures
+Pause
+Kiosque EMSAY
+#9
+Les dernières nouvelles
+Foire du Livre
+d’Orbe
+Carnaval
+des Mille Roues
+de la piste
+Festival
+de cerfs-volants
++{0} étoile pour {1} missions
+Mission
+Succès
+Page {0} retrouvée
+Nouveau cosmétique
+pouvoir {s}
+Tu as trébuché sur {s}
+{s} s’est échappé avec {0} de tes livraisons
+{s} — appris
+{s} dans ton garage
+la trousse de secours
+{s} débloqué
+#10
+Mon record
