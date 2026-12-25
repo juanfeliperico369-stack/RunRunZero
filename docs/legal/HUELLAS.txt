@@ -1,17 +1,17 @@
 Run Scooter · huellas SHA-256 de la obra
 Versión 3.0.0 · generado 2026-12-25
 Titular: el autor, cuenta de GitHub juanfeliperico369-stack (ver AVISO-LEGAL.md)
-Huella del conjunto (sha256 de esta lista): dc282db02eb6035c686d6ae9a37282299dbdbae04225c9dd382261ed955257ee
+Huella del conjunto (sha256 de esta lista): 8eb568ac0251986ab6868a47ecc64b32759cadacea7b4d5b91cd6f587b9d1849
 
 d7fb4280f52f15a955cb49d5961b42a4628ee2180f1b5588a49eaa7da06cd532  AVISO-LEGAL.md
 9366f4f8e53f96612123460183a0a22b926cf80fec2cc9fa172e0c6d4e8a601e  README.md
-b1988012850199a67e33b481afff7c16429f3ac3b363f436a5baa4b7d4f1e2d3  src/atavio.js
+b47f2e3d3fc132f70c163fb223110ab2baa0c9cdc4eff753126315d5313899d9  src/atavio.js
 a4aa282e3b46a6a2739f1b68e3fcdaa0e1cc185e9e9951dd33ec88ed7655f4de  src/audio.js
 d6fd5d926e6bd0066ed62458583800d071535f5e6e3da54d3cc95e279ee8fa74  src/campana.js
 541afd684f2da1536d0f96f6c81c7beeeeb7c39e8f3f988ef40ffaee5203fa16  src/comic.js
 ae03507aea6572014ae66ac3c67160a5971c8e82efa69bdf012d52f21d1481c0  src/data.js
 ecc59ac7fec90380cbadf95d5d08f7c2954939867ac57c3b82599d85e1a71a9b  src/engine.js
-b88f5b1abc740866f5d047cb7c493466d1444eabf8affead4078a5da21b37758  src/esculpe.js
+888bea8a758e07c90557100c46691f0cc72386539778570418b2103d80679b53  src/esculpe.js
 1b1722a809d4dc470bf8f22036c2ee6b73abe0b640b16658933c060274bb5787  src/fonts.css
 c7e62b6cd1add0be772f221a0f59e7da15237e89db8466650033099e3efea22f  src/game.js
 e0b36081b5b199d8d263786468b19f4ac761184d739378228ad11359378126f9  src/i18n.js
@@ -111,9 +111,9 @@ a7c8edfeaf81456cfb1dab118ab776e9ac12d140c5da3942ec9c83ebb86d3c70  versiones/2.8.
 ffe8c20abfcede7889ada2c2319512f93f363081bbd747862bd0d5a6e4aea49d  versiones/2.9.0/RunScooter-orbe-2.9.0.html
 831437ee876bc05bbe80b8ef670534b880a24a8728ccbe2d3840e7b092b920df  versiones/2.9.0/RunScooter-original-2.9.0.html
 62e164253150b824349dc87e706f91ceb563d36efb85ca443702942602af6607  versiones/2.9.0/SHA256SUMS.txt
-3785c00712c1325c7a6ec53d70c8e58cc818c06bb2e9f269b0679211e6281ad9  versiones/3.0.0/RunScooter-orbe-3.0.0.html
-38fa3d80c5753cf565e44ed9e31933eb08bba7935b6b78455a2f8b66317dce8b  versiones/3.0.0/RunScooter-original-3.0.0.html
-ed026d16732937a3db887554b8b21526e92f91eb0455db5a03930d82db52e9aa  versiones/3.0.0/SHA256SUMS.txt
+e402b2e7ce33fa5cb1358f3a54833c586a3c8ce58392004fdcdf2de95392ec7c  versiones/3.0.0/RunScooter-orbe-3.0.0.html
+567dd670565ef5a71f2241021935bcefd5c8992106111b583cde66d571f9412c  versiones/3.0.0/RunScooter-original-3.0.0.html
+8686c62c247ae7a44616919ea1ee6c7a77e07124effa14a305874deff7c233d5  versiones/3.0.0/SHA256SUMS.txt
 14a4136d22b56aaef023032ce4daf15d0871a84fb57e79f4f6cbdd7d2f131feb  versiones/index.html
-38fa3d80c5753cf565e44ed9e31933eb08bba7935b6b78455a2f8b66317dce8b  web/index.html
-3785c00712c1325c7a6ec53d70c8e58cc818c06bb2e9f269b0679211e6281ad9  web/orbe/index.html
+567dd670565ef5a71f2241021935bcefd5c8992106111b583cde66d571f9412c  web/index.html
+e402b2e7ce33fa5cb1358f3a54833c586a3c8ce58392004fdcdf2de95392ec7c  web/orbe/index.html

@@ -13,7 +13,7 @@
 | Un aviso al avanzar de nivel | Uno por nivel terminado; ninguno en la versión de pago | Completado; sin red de anuncios hasta tener cuentas |
 | Web gratis y abierta, descarga para PC y tiendas a la vista | Página oficial en español e inglés, Releases para Windows, Mac y Linux | Completado |
 | Estética de novela gráfica, «alócate» | 12 tintas, cinco cámaras, viñetas y diez portadas | Completado |
-| Mejores gráficos en 3D, vector y pixel | Modelos esculpidos (`esculpe.js`), dibujo plano y pixel nuevos (`trazo.js`), 18 fondos de viñeta, letreros. Quedan con el modelo anterior: carrito, rama, andamio, bandera, parque infantil, estanque, túnel, cometa, turbo y cuatro mascotas | Completado, con esos pendientes menores |
+| Mejores gráficos en 3D, vector y pixel | Modelos esculpidos (`esculpe.js`), dibujo plano y pixel nuevos (`trazo.js`), 18 fondos de viñeta, letreros. Incluye obstáculos altos, parque, carrito y las siete mascotas | Completado |
 | Mejorar la música | Doce temas propios, sintetizados (`musica.js`). Se midió la mezcla; falta que la oiga una persona | Completado |
 | Muchos idiomas | Diez. La revista (223 textos) está solo en español e inglés. Falta la lectura de personas nativas | Completado, con ese pendiente |
 | Documento de la historia | `docs/HISTORIA.md`, con seis preguntas al final | Espera respuesta del autor |

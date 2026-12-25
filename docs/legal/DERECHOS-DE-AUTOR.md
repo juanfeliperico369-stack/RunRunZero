@@ -115,8 +115,9 @@ dirección creativa**. Esto importa:
   comercial.
 - **Personajes y obras citados en las páginas de historia** (Borges, Homero, Austen y otros) se mencionan como referencia
   cultural; no se copian textos protegidos.
-- **Las fuentes tipográficas** incrustadas: confirma la licencia de las fuentes de `src/fonts.css` (por ejemplo, SIL OFL). La
-  OFL permite incrustarlas en un juego comercial.
+- **Las fuentes tipográficas** incrustadas en `src/fonts.css` están identificadas: los textos usan **Inter** (© The Inter
+  Project Authors, SIL Open Font License) y los títulos **TeX Gyre Heros Condensed** (© B. Jackowski y J. M. Nowacki, GUST
+  Font License). Las dos permiten incrustarlas en un juego comercial.
 - **Las marcas de juegos famosos** (Subway Surfers y otros) nunca se usan en el juego ni en la publicidad.
 
 ## 8. Contratos y licencias (cuando lleguen ofertas)

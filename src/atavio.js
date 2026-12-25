@@ -41,12 +41,12 @@
     else if (k === 'm5') { m.box(0, 0.34, 0, 0.2, 0.2, 0.52, c); m.box(0, 0.5, -0.34, 0.2, 0.18, 0.2, c); m.box(0, 0.46, -0.48, 0.09, 0.08, 0.14, W); m.box(0, 0.47, -0.56, 0.04, 0.04, 0.03, N); for (const x of [-0.08, 0.08]) { m.cyl(x, 0.58, -0.3, 0.05, 0.16, 4, c, 0, 0); m.box(x * 0.7, 0.53, -0.445, 0.028, 0.03, 0.02, N); for (const z of [-0.18, 0.18]) m.box(x, 0.13, z, 0.06, 0.26, 0.06, N); } }
     else if (k === 'm6') { m.hemi(0, 0.2, 0, 0.27, 9, 3, c); m.cyl(0, 0.16, 0, 0.29, 0.05, 9, hex('#c49a2c')); m.ico(0, 0.3, -0.33, 0.09, hex('#8cc152')); for (const x of [-1, 1]) { m.box(x * 0.04, 0.33, -0.41, 0.025, 0.03, 0.02, N); for (const z of [-0.16, 0.18]) m.at(x * 0.2, 0.09, z, 0, 0, Math.PI / 2, 1, 1, 1, q => q.cyl(0, -0.03, 0, 0.09, 0.06, 8, N)); } m.box(0, 0.33, 0.24, 0.05, 0.05, 0.2, hex('#ff5a2a'), 1); }
     else { m.box(0, 0, 0, 0.26, 0.1, 0.26, c); m.ico(0, -0.07, -0.08, 0.07, N); m.box(0, -0.07, -0.15, 0.05, 0.05, 0.02, hex('#ff2a2a'), 1); for (const x of [-1, 1]) for (const z of [-1, 1]) { m.box(x * 0.17, 0.03, z * 0.17, 0.12, 0.03, 0.12, N); m.cyl(x * 0.2, 0.06, z * 0.2, 0.12, 0.012, 8, hex('#9ee8ff'), 0.4); } }
-    return m;
+    const n = ESC.masc(k, col); n.lo = m; return n;
   };
   MOD.petTail = function (k, col) {
     if (!/^m[4-7]$/.test(k)) return tail0.call(this, k, col); const m = new MB();
     if (k === 'm5') m.at(0, 0, 0, 0, -0.9, 0, 1, 1, 1, q => { q.box(0, 0.14, 0, 0.13, 0.26, 0.13, hex(col)); q.box(0, 0.32, 0, 0.1, 0.1, 0.1, W); }); else if (k === 'm4') m.box(0, -0.2, -0.02, 0.1, 0.05, 0.12, hex(col)); else m.box(0, -0.22, -0.06, 0.03, 0.03, 0.1, hex(col));
-    return m;
+    const n = ESC.mascCola(k, col); n.lo = m; return n;
   };
   const P1 = ['#ff2a2a', '#ff8a1e', '#ffe600', '#2dbd5a', '#39c8ff', '#a42cff'];
   RN.trail = function (g, dt, id) {
