@@ -1,9 +1,9 @@
 Run Scooter · huellas SHA-256 de la obra
 Versión 3.0.0 · generado 2026-12-25
 Titular: el autor, cuenta de GitHub juanfeliperico369-stack (ver AVISO-LEGAL.md)
-Huella del conjunto (sha256 de esta lista): 9e0b0728e598e59eb992d02ca41e54594b044af394710f510567c2db7406ab04
+Huella del conjunto (sha256 de esta lista): dc282db02eb6035c686d6ae9a37282299dbdbae04225c9dd382261ed955257ee
 
-ab99ee129299ec6945c1fc588e86cb9e62f4b8fc1d11e514681072edb54f37e4  AVISO-LEGAL.md
+d7fb4280f52f15a955cb49d5961b42a4628ee2180f1b5588a49eaa7da06cd532  AVISO-LEGAL.md
 9366f4f8e53f96612123460183a0a22b926cf80fec2cc9fa172e0c6d4e8a601e  README.md
 b1988012850199a67e33b481afff7c16429f3ac3b363f436a5baa4b7d4f1e2d3  src/atavio.js
 a4aa282e3b46a6a2739f1b68e3fcdaa0e1cc185e9e9951dd33ec88ed7655f4de  src/audio.js
