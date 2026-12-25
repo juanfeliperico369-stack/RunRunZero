@@ -1,3 +1,7 @@
 Kiezpixel
 Taschenkonsole
 Bestwert
+Sonderteil · Die Leute von Orbe
+Orbe-Edition · Lieferungen mit Ziel!
+Sitzung {0}:
+Bestwert: {0} / {1}

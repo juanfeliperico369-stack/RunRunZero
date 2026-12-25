@@ -1,3 +1,7 @@
 Píxel de barrio
 Consola de bolsillo
 Mejor
+Sección especial · Gente de Orbe
+Edición Orbe · ¡pedidos con destino!
+Sesión {0}:
+Mejor: {0} / {1}

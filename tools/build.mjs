@@ -11,7 +11,7 @@ const order = ['sonido-guardian', 'engine', 'data', 'story', 'campana', 'game', 
 const CANAL = process.env.CANAL || 'web'; if (!['web', 'movil', 'pago'].includes(CANAL)) throw new Error('CANAL: web, movil o pago');   /* (3.0) movil = Play Store e iOS · pago = tiendas de PC */
 let js = "(()=>{'use strict';\n" + order.map(f => `/* ---- ${f}.js ---- */\n` + fs.readFileSync(src + f + '.js', 'utf8')).join('\n') + '\n})();';
 js = js.replace("const CANAL = 'web';", () => `const CANAL = '${CANAL}';`).replace(/\/\*NEGOCIO\*\/[\s\S]*?\/\*FIN\*\//, () => { const N = JSON.parse(fs.readFileSync(root + 'negocio.json', 'utf8')); delete N._; return JSON.stringify(N); }).replace(/\/\*IDIOMAS\*\/[\s\S]*?\/\*FIN\*\//, () => JSON.stringify(cargaIdiomas(src + 'idiomas/')));
-const tmp = root + 'tools/.bundle.check.js'; fs.writeFileSync(tmp, js);
+const tmp = root + `tools/.bundle.${process.pid}.js`; fs.writeFileSync(tmp, js);
 try { execSync('node --check ' + tmp, { stdio: 'inherit' }); } finally { fs.unlinkSync(tmp); }
 const base = fs.readFileSync(src + 'index.html', 'utf8').replace('/*FONTS*/', () => fs.readFileSync(src + 'fonts.css', 'utf8')).replace('/*CSS*/', () => fs.readFileSync(src + 'style.css', 'utf8'));
 const once = (s, a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error(`build: «${a.slice(0, 60)}» aparece ${n} veces`); return s.replace(a, () => b); };

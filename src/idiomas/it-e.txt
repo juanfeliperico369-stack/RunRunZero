@@ -1,3 +1,7 @@
 Pixel di quartiere
 Console tascabile
 Migliore
+Sezione speciale · Gente di Orbe
+Edizione Orbe · consegne con destinazione!
+Sessione {0}:
+Migliore: {0} / {1}
