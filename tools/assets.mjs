@@ -4,19 +4,19 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url); const { chromium } = require('playwright');
 const root = new URL('../', import.meta.url).pathname, web = root + 'web/', VERSION = (fs.readFileSync(root + 'src/ui.js', 'utf8').match(/VERSION = '([\d.]+)'/) || [])[1];
 const fonts = fs.readFileSync(root + 'src/fonts.css', 'utf8');
-const TH = { original: { bg: '#0e6378', pa: '#f3efe0', ink: '#1d4e79', red: '#c0191c', band: 'EMSAY', k: 'sin fin' }, orbe: { bg: '#3b2377', pa: '#f7f1fb', ink: '#2a1a5e', red: '#d4157f', band: 'ORBE', k: 'edición orbe' } };
+const TH = { original: { bg: '#0e6378', pa: '#f8ebca', am: '#ffc23a', ink: '#1d4e79', red: '#c0191c', band: 'EMSAY', k: 'sin fin' }, orbe: { bg: '#3b2377', pa: '#f7f1fb', am: '#ff9bd2', ink: '#2a1a5e', red: '#d4157f', band: 'ORBE', k: 'edición orbe' } };
 let T = TH.original;
 const icon = (S, kind) => `<!doctype html><html><head><style>${fonts}
 *{margin:0;box-sizing:border-box}html,body{width:${S}px;height:${S}px;overflow:hidden}
 .i{width:${S}px;height:${S}px;background:${kind === 'mask' ? T.bg : T.pa};position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Titulos,Impact,sans-serif;color:${T.ink}}
-.b{position:absolute;left:0;right:0;top:0;height:${S * .2}px;background:${T.bg};color:#fff;font:800 ${S * .075}px Cuerpo,sans-serif;letter-spacing:.38em;display:flex;align-items:center;justify-content:center;padding-left:.38em}
+.b{position:absolute;left:0;right:0;top:0;height:${S * .2}px;background:${T.bg};color:#fff;font:${S * .13}px Titulos,sans-serif;display:flex;align-items:center;justify-content:center}
 .r{position:absolute;left:0;right:0;bottom:${S * .07}px;height:${S * .045}px;background:${T.red}}
-.c{display:flex;flex-direction:column;align-items:center;${kind === 'mask' ? `background:${T.pa};width:${S * .7}px;height:${S * .7}px;border-radius:${S * .08}px;justify-content:center;` : `margin-top:${S * .14}px;`}}
-.t1{font-size:${S * (kind === 'mask' ? .36 : .46)}px;line-height:.82}.t2{font-size:${S * (kind === 'mask' ? .155 : .2)}px;line-height:.9;letter-spacing:.01em}
-.k{font:italic ${S * .06}px Georgia,serif;color:${T.red};margin-top:${S * .01}px}
+.c{display:flex;flex-direction:column;align-items:center;${kind === 'mask' ? `background:${T.pa};width:${S * .7}px;height:${S * .7}px;border-radius:${S * .08}px;justify-content:center;` : `margin-top:${S * .13}px;`}}
+.t1{font-size:${S * (kind === 'mask' ? .36 : .46)}px;line-height:.82}.t1{text-shadow:.035em .03em 0 ${T.am}}.t2{color:${T.red};text-shadow:.04em .034em 0 ${T.ink};font-size:${S * (kind === 'mask' ? .175 : .225)}px;line-height:.95}
+.k{font:italic 800 ${S * .066}px Cuerpo,sans-serif;color:${T.bg};margin-top:${S * .01}px}
 .s{font-size:${S * .62}px;line-height:.8;margin-top:${S * .12}px}
 </style></head><body><div class="i">${kind === 'mask' ? '' : '<div class="b">' + (S > 100 ? T.band : '') + '</div>'}
-${kind === 'fav' ? '<div class="s">RS</div>' : `<div class="c"><div class="t1">RUN</div><div class="t2">SCOOTER</div>${S > 150 ? '<div class="k">' + T.k + '</div>' : ''}</div>`}${kind === 'reg' ? '<div class="r"></div>' : ''}</div></body></html>`;
+${kind === 'fav' ? '<div class="s">RS</div>' : `<div class="c"><div class="t1">RUN</div><div class="t2">SCOOTER</div></div>`}${kind === 'reg' ? '<div class="r"></div>' : ''}</div></body></html>`;
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 async function shot(html, w, h, file) { const p = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }); await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150); await p.screenshot({ path: file }); await p.close(); }
 for (const ed of ['original', 'orbe']) {
@@ -37,16 +37,16 @@ await g.waitForTimeout(300); await g.screenshot({ path: root + 'tools/.shot.png'
 const b64 = fs.readFileSync(root + 'tools/.shot.png').toString('base64');
 for (const ed of ['original', 'orbe']) {
 T = TH[ed]; const W = ed === 'orbe' ? web + 'orbe/' : web;
-await shot(`<!doctype html><html><head><style>${fonts}*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;background:#f3efe0;font-family:Titulos,Impact,sans-serif}
+await shot(`<!doctype html><html><head><style>${fonts}*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;background:#f8ebca;font-family:Titulos,Impact,sans-serif}
 .l{position:absolute;left:0;top:0;width:470px;height:630px;display:flex;flex-direction:column;padding:0 34px;color:#1d4e79}
-.band{position:absolute;left:0;top:0;width:1200px;height:58px;background:${T.bg};display:flex;color:#fff;font:800 18px Cuerpo,sans-serif;letter-spacing:.42em;align-items:center;padding-left:34px;z-index:3}
-.band span{margin-left:auto;background:#e8e4c4;color:#0e6378;height:42px;display:flex;align-items:center;padding:0 26px;letter-spacing:.2em;font-weight:600;margin-right:0}
-.t1{font-size:232px;line-height:.8;margin-top:96px}.t2{font-size:100px;line-height:.88}
-.k{font:italic 30px Georgia,serif;color:#e03a2f;margin:10px 0 14px}.tag{font-size:44px;color:#0e6378;line-height:.9}
-.ph{position:absolute;right:0;top:58px;width:730px;height:572px;background:url(data:image/png;base64,${b64}) center/cover;border-left:8px solid #111}
-.adv{position:absolute;right:26px;bottom:24px;background:#f3efe0;border:3px solid #111;font-size:20px;text-align:center;padding:4px 10px;line-height:.9;color:#111;box-shadow:6px 6px 0 #111}
-.adv b{display:block;font-size:30px;font-weight:400;background:#111;color:#f3efe0;margin:3px -10px;padding:2px}
-.foot{position:absolute;left:0;bottom:0;width:470px;height:46px;background:#e8e4c4;display:flex;align-items:center;padding-left:34px;font-size:24px;color:#1d4e79}</style></head><body>
+.band{position:absolute;left:0;top:0;width:1200px;height:58px;background:${T.bg};display:flex;color:#fff;font:30px Titulos,sans-serif;align-items:center;padding-left:34px;z-index:3}
+.band span{margin-left:auto;background:#efdcae;color:#0e6378;height:58px;display:flex;align-items:center;padding:0 26px;font-size:24px}
+.t1{font-size:232px;line-height:.8;margin-top:96px}.t1{text-shadow:7px 6px 0 #ffc23a}.t2{font-size:112px;line-height:.9;color:#c0191c;text-shadow:4px 3px 0 #1d4e79}
+.k{font:italic 800 32px Cuerpo,sans-serif;color:#15130f;margin:10px 0 14px}.tag{font-size:44px;color:#0e6378;line-height:.9}
+.ph{position:absolute;right:0;top:58px;width:730px;height:572px;background:url(data:image/png;base64,${b64}) center/cover;border-left:8px solid #15130f}
+.adv{position:absolute;right:26px;bottom:24px;background:#ffc23a;border:3px solid #15130f;font-size:20px;text-align:center;padding:4px 10px;line-height:.9;color:#15130f;box-shadow:5px 5px 0 #c0191c}
+.adv b{display:block;font-size:30px;font-weight:400;background:#15130f;color:#f3efe0;margin:3px -10px;padding:2px}
+.foot{position:absolute;left:0;bottom:0;width:470px;height:46px;background:#efdcae;display:flex;align-items:center;padding-left:34px;font-size:24px;color:#1d4e79}</style></head><body>
 <div class="band">${T.band === 'ORBE' ? 'EMSAY · EDICIÓN ORBE' : 'EMSAY'}<span>DISPONIBLE CADA DOMINGO</span></div><div class="ph"></div>
 <div class="l"><div class="t1">RUN</div><div class="t2">SCOOTER</div><div class="k">¿Sabes a dónde lleva?</div><div class="tag">¡RECORRE LA CICLOVÍA SIN FIN!!!</div></div>
 <div class="foot">LA REVISTA SOBRE RUEDAS MÁS ACTUAL</div><div class="adv">JUEGA<b>GRATIS</b>SIN INTERNET</div></body></html>`, 1200, 630, W + 'compartir.png');
@@ -74,7 +74,7 @@ self.addEventListener('fetch', e => {
 });
 `;
 const MAN = {
-  original: { name: 'Run Scooter · la ciclovía sin fin', short_name: 'Run Scooter', description: 'Corredor sin fin en 3D por la ciclovía: scooter, bici, skate, patines y monopatín eléctrico. Funciona sin internet.', bg: '#f3efe0', th: '#0e6378', pre: 'run-scooter-v' },
+  original: { name: 'Run Scooter · la ciclovía sin fin', short_name: 'Run Scooter', description: 'Corredor sin fin en 3D por la ciclovía: scooter, bici, skate, patines y monopatín eléctrico. Funciona sin internet.', bg: '#f8ebca', th: '#0e6378', pre: 'run-scooter-v' },
   orbe: { name: 'Run Scooter · Edición Orbe', short_name: 'Run Orbe', description: 'Run Scooter, Edición Orbe: el mismo corredor sin fin con pedidos con destino y el mapa de los barrios de Orbe. Funciona sin internet.', bg: '#f7f1fb', th: '#2a1a5e', pre: 'run-scooter-orbe-v' }
 };
 for (const [ed, M] of Object.entries(MAN)) {

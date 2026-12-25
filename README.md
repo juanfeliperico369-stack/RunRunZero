@@ -4,17 +4,23 @@ Novela gráfica jugable: la revista **EMSAY** salió en blanco, las palabras se 
 Corredor en 3D con 100 niveles en 10 temporadas, una carrera sin fin, 16 vehículos (de los tenis al jetpack) y 101 estilos.
 Funciona **sin internet**, en un solo `index.html`, sin librerías externas (motor WebGL propio y audio sintetizado).
 
-## Descargas (versión 3.0.1)
+## Descargas (versión 3.1.0)
 
 | Edición | Web | APK Android |
 |---|---|---|
 | **Original** (la idea del autor) | https://juanfeliperico369-stack.github.io/RunRunZero/ | https://juanfeliperico369-stack.github.io/RunRunZero/RunScooter.apk |
 | **Orbe** (pedidos con destino y mapa) | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/ | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/RunScooter-Orbe.apk |
 | **PC** (Windows, Mac y Linux) | https://juanfeliperico369-stack.github.io/RunRunZero/oficial/ | [Releases](https://github.com/juanfeliperico369-stack/RunRunZero/releases) |
-| **Anteriores** (3.0.0, 2.9.0, 2.8.0, 2.7.0, 2.6.0 y 2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
+| **Anteriores** (3.0.1, 3.0.0, 2.9.0, 2.8.0, 2.7.0, 2.6.0 y 2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
 
 Las dos ediciones son el mismo videojuego con firmas distintas, así que se instalan juntas en el teléfono. Detalles en
 `docs/proyecto/BIBLIA.md`. Derechos: `AVISO-LEGAL.md` y `docs/legal/`. Seguridad: `SECURITY.md`.
+
+## Novedades 3.1.0 «La Gubia» (25‑dic‑2026)
+- **Letra propia:** los títulos usan Gubia, dibujada para este juego como tipo de madera. Cada signo tiene tres versiones que se turnan, así que dos letras iguales seguidas no salen idénticas. Los textos usan Alegreya Sans, con licencia libre.
+- **Dibujos con otra mano:** retratos tallados y asimétricos, íconos y viñetas de línea que pesa del lado de la sombra, cajas con filetes de plomo que no cierran en la esquina y cortes de gubia en las sombras del mundo 3D.
+- **Más liviano:** el juego ya no dibuja lo que queda fuera de la cámara (entre 17 y 22 % menos triángulos por cuadro en la medición).
+- **Traducción más completa:** el mensaje de fin de carrera, los consejos y los créditos salen en los diez idiomas.
 
 ## Novedades 3.0.1 (25‑dic‑2026)
 - **La revista en los diez idiomas:** las 112 páginas y las fichas de los mentores, en español, inglés, portugués, francés, alemán, italiano, ruso, japonés, chino y coreano.

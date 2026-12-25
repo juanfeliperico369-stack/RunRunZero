@@ -37,19 +37,19 @@ COS.espalda = [
 /* cámaras: otra forma de mirar la misma calle */
 COS.camara = [
   { id: 'c0', name: 'Clásica', p: 0 }, { id: 'c1', name: 'A ras del suelo', p: 2000, c: '#ff5a2a' }, { id: 'c2', name: 'Dron', p: 3000, c: '#39c8ff' }, { id: 'c3', name: 'Desde el casco', p: 5000, c: '#ffc23a' }, { id: 'c4', name: 'De película', p: 4000, c: '#a42cff' }];
-/* tintas: cada una es una forma de dibujar todo Orbe. k = [borde, grosor, semitono, achurado, niveles, saturación, duotono, rojo que se salva, temblor, grano, descalce, punto] · a = tinta · b = papel */
+/* tintas: cada una es una forma de dibujar todo Orbe. k = [borde, grosor, semitono (negativo = cortes de gubia), achurado, niveles, saturación, duotono, rojo que se salva, temblor, grano, descalce, punto] · a = tinta · b = papel */
 COS.tinta = [
   { id: 'x0', name: 'La de la temporada', p: 0 },
-  { id: 'x1', name: 'Semitono de domingo', p: 1500, c: '#0e6378', k: [1, 1.3, 0.5, 0, 6, 1.12, 0, 0, 1.6, 0.05, 0, 5], a: '#16130f', b: '#f3efe0' },
+  { id: 'x1', name: 'Gubia de domingo', p: 1500, c: '#0e6378', k: [1, 1.3, -0.5, 0, 6, 1.12, 0, 0, 1.6, 0.05, 0, 5], a: '#16130f', b: '#f3efe0' },
   { id: 'x2', name: 'Riso de dos tintas', p: 2000, c: '#ff5a2a', k: [0.85, 1.5, 0.55, 0, 4, 1.25, 0.42, 0, 2.4, 0.13, 2.2, 6], a: '#1d3f8f', b: '#ffe9c2' },
   { id: 'x3', name: 'Neón mojado', p: 2500, c: '#a42cff', k: [1, 1.4, 0.2, 0, 5, 1.5, 0, 0, 1.2, 0.04, 1.6, 4], a: '#0b0418', b: '#39c8ff' },
   { id: 'x4', name: 'Grabado', p: 3000, c: '#6b4226', k: [0.9, 1.2, 0, 0.95, 5, 0.75, 0.35, 0, 1.2, 0.07, 0, 5], a: '#2a1a0c', b: '#f6e6c0' },
-  { id: 'x5', name: 'Noir en rojo', p: 3500, c: '#c0191c', k: [1, 1.7, 0.25, 0.4, 3, 0, 1, 1, 2, 0.1, 0, 5], a: '#08080a', b: '#f4f1ea' },
+  { id: 'x5', name: 'Noir en rojo', p: 3500, c: '#c0191c', k: [1, 1.7, -0.6, 0.25, 3, 0, 1, 1, 2, 0.1, 0, 5], a: '#08080a', b: '#f4f1ea' },
   { id: 'x6', name: 'Acuarela', p: 4000, c: '#f4a6c0', k: [0.55, 1.1, 0, 0, 9, 1.18, 0.12, 0, 4.5, 0.1, 0.8, 5], a: '#3b2a4a', b: '#fff6ee' },
   { id: 'x7', name: 'Fanzine de fotocopia', p: 4500, c: '#8a8f96', k: [1, 1.9, 0.85, 0, 3, 0.1, 0.8, 0.5, 3.2, 0.22, 0, 4], a: '#141414', b: '#efe9d8' },
   { id: 'x8', name: 'Plano de invento', p: 5000, c: '#1746a2', k: [1, 1.2, 0, 0.35, 4, 0, 0.92, 0, 1, 0.05, 0, 5], a: '#0d2f7a', b: '#eaf2ff', inv: 1 },
-  { id: 'x9', name: 'Tinta Gris', p: 5500, c: '#5c6068', k: [0.95, 1.6, 0.3, 0.6, 4, 0.18, 0.55, 0.6, 3.6, 0.16, 0, 6], a: '#1c1d22', b: '#c9ccd2' },
-  { id: 'x10', name: 'Portada de oro', p: 9000, c: '#ffc23a', k: [1, 1.6, 0.4, 0.15, 6, 1.35, 0, 0, 1.8, 0.05, 1, 5], a: '#2a1505', b: '#ffe9a8' },
+  { id: 'x9', name: 'Tinta Gris', p: 5500, c: '#5c6068', k: [0.95, 1.6, -0.4, 0.5, 4, 0.18, 0.55, 0.6, 3.6, 0.16, 0, 6], a: '#1c1d22', b: '#c9ccd2' },
+  { id: 'x10', name: 'Portada de oro', p: 9000, c: '#ffc23a', k: [1, 1.6, -0.5, 0.1, 6, 1.35, 0, 0, 1.8, 0.05, 1, 5], a: '#2a1505', b: '#ffe9a8' },
   /* pixel art: pix = 1 a color con tramado, 2 cuatro tonos; k conserva los valores del dibujo por si se usa en otra parte */
   { id: 'x11', name: 'Píxel de barrio', p: 4000, c: '#2dbd5a', pix: 1, k: [1, 1, 0, 0, 6, 1.28, 0, 0, 0, 0, 0, 5], a: '#15130f', b: '#fff6d8' },
   { id: 'x12', name: 'Consola de bolsillo', p: 5500, c: '#8bac0f', pix: 2, k: [1, 1, 0, 0, 4, 0, 1, 0, 0, 0, 0, 5], a: '#12331c', b: '#d3e29a' }];

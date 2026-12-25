@@ -226,7 +226,7 @@ function endRun(gano) {
   $('oBadge').innerHTML = rec ? '<span class="badge">★ ¡NUEVO RÉCORD!</span>' : recD ? '<span class="badge">★ ¡RÉCORD DE DISTANCIA!</span>' : '';
   $('oStats').innerHTML = `<div class="kv"><span>Puntos</span><b>${fmt(g.score)}</b><span>Distancia</span><b>${fmt(g.p.s)} m</b><span>Monedas</span><b>◉ ${fmt(g.coinsRun)}</b><span>Edición alcanzada</span><b>Nº ${g.edition + 1}</b><span>Entregas · perfectas</span><b>✉ ${g.deliv} · ${g.perf}</b><span>Semáforos · duelos · rozadas</span><b>${g.civic} · ${g.duels} · ${g.near}</b><span>Trucos · Furgones</span><b>${g.tricks} · ${g.trucks}</b><span>XP ganada</span><b>+${fmt(xp)}</b><span>Mejor</span><b>${fmt(S.best)}</b></div>`;
   const tip = TIPS[Math.floor(Math.random() * TIPS.length)];
-  extra += (g.clues ? `<p><b>📰 ${g.clues} página(s) nueva(s).</b> Léelas en Historia.</p>` : '') + `<p style="font-family:var(--fs);font-style:italic">Te tumbó ${esc(g.cause || 'el destino')}. Consejo: ${esc(tip)}</p>`;
+  extra += (g.clues ? `<p><b>📰 ${g.clues} página(s) nueva(s).</b> Léelas en Historia.</p>` : '') + `<p style="font-family:var(--fs);font-style:italic"><span>Te tumbó ${esc(g.cause || 'el destino')}.</span> <span>Consejo: ${esc(tip)}</span></p>`;
   extra += `<p><b>Físico</b> ${f0.toFixed(1)} → ${S.fit.toFixed(1)} · <b>Habilidad</b> ${k0.toFixed(1)} → ${S.skill.toFixed(1)}${hum ? '' : ' <small>(el físico solo crece a pie o con vehículos de fuerza)</small>'}</p>`;
   if (S.inj > inj0) extra += '<p class="inj">🩹 Choque fuerte: lesión leve (−12 % de aliento). Cúrala con el botiquín del garaje o rodando 1.500 m sin choques fuertes.</p>'; else if (S.inj < inj0) extra += '<p>💪 Te recuperaste de una lesión.</p>';
   const ach = checkAch(g); if (ach.length) extra += '<p><b>🏆 Logros nuevos:</b> ' + ach.map(a => esc(a[1])).join(', ') + '</p>';
@@ -507,5 +507,5 @@ function boot() {
   requestAnimationFrame(loop);
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !window.Capacitor && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(e => ERR.push('sw: ' + e.message));
 }
-window.__RS = { AU, simulate, aiThink, ERR, get G() { return G; }, get mode() { return mode; }, get S() { return SV.S; }, start: startRun, menu: toMenu, act, key, set autoplay(v) { autoplay = !!v; }, R, RN, UI, SV, exportJSON, exportCSV, importJSON, VERSION, NIV, REW, CANAL, startNivel: n => startRun(false, false, false, n), nivTick, TIENDA, AVISO };
+window.__RS = { AU, simulate, aiThink, ERR, get G() { return G; }, get mode() { return mode; }, get S() { return SV.S; }, start: startRun, menu: toMenu, act, key, set autoplay(v) { autoplay = !!v; }, R, RN, UI, SV, exportJSON, exportCSV, importJSON, VERSION, NIV, REW, CANAL, startNivel: n => startRun(false, false, false, n), nivTick, TIENDA, AVISO, dib: { vin: () => TEMP.flatMap(T => T.comic.slice(0, 2).map((v, i) => COMIC.vin(v, T.col, i))), guias: () => Object.keys(CARA2).filter(k => k === 'loca' || k === 'sombra').map(k => avatar(guiaDe(k))), ico: () => Object.values(ICO.V).map((d, i) => ICO.svg(Object.keys(ICO.V)[i])) } };
 boot();

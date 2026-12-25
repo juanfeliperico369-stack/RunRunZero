@@ -1,0 +1,18 @@
+PAGE {0} · Panthéon
+PROFIL · GENS D’ORBE
+RUN SCOOTER v{0} · jeu sans internet
+Ville d’Orbe · éditions EMSAY
+Moteur {0}D maison · sans bibliothèques · sans internet
+Parties : {0} · Distance totale : {1} m
+Pièces au total : {0} · Temps : {1} min
+{s} · Chance +{0} %
+PAGE {0}
+un cycliste
+un coureur
+une patineuse
+un accélérateur
+le destin
+Fourgons
+XP gagnés
+Figures · au parc
+temps

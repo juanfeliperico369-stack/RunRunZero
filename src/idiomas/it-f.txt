@@ -1,0 +1,18 @@
+PAG. {0} · Albo d’oro
+PROFILO · GENTE DI ORBE
+RUN SCOOTER v{0} · gioco senza internet
+Città di Orbe · casa editrice EMSAY
+Motore {0}D proprio · senza librerie · senza internet
+Partite: {0} · Distanza totale: {1} m
+Monete totali: {0} · Tempo: {1} min
+{s} · Fortuna +{0}%
+PAG. {0}
+un ciclista
+un corridore
+una pattinatrice
+un acceleratore
+il destino
+Furgoni
+XP ottenuti
+Acrobazie · nel parco
+tempo

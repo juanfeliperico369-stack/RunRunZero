@@ -137,7 +137,7 @@ if(uStars>0.0){vec2 g=floor(p*120.0);float r=fract(sin(dot(g,vec2(12.9898,78.233
 gl_FragColor=vec4(c,1.0);}`;
 
 /* (3.0) Pasada de tinta: dibuja Orbe como novela gráfica. Bordes por profundidad (la profundidad es plana en los planos, así que
-   solo marca siluetas), semitono, achurado, duotono, descalce de imprenta y papel. Si el celular no tiene WEBGL_depth_texture, no se usa. */
+   solo marca siluetas), semitono, cortes de gubia (3.1: semitono negativo), achurado, duotono, descalce de imprenta y papel. Si el celular no tiene WEBGL_depth_texture, no se usa. */
 const PFS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
@@ -167,6 +167,8 @@ float L=floor(l*uB.x+0.5)/uB.x;c*=mix(1.0,clamp(L/max(l,0.03),0.55,1.6),0.8);l=l
 c=mix(vec3(l),c,uB.y);float k=uB.w*smoothstep(0.18,0.38,c.r-max(c.g,c.b));if(uB.y<0.2){vec3 o=texture2D(uC,vU).rgb;k=uB.w*smoothstep(0.22,0.4,o.r-max(o.g,o.b));}
 float q=uInv>0.5?1.0-l:l;c=mix(c,mix(uI,uPa,smoothstep(0.1,0.82,q)),uB.z*(1.0-k));if(k>0.0)c=mix(c,vec3(0.8,0.07,0.09)*(0.55+0.75*l),k);
 float dk=uG.w*uPx;if(uA.z>0.0){vec2 r=vec2(fc.x*0.7071-fc.y*0.7071,fc.x*0.7071+fc.y*0.7071)/dk;float d=length(fract(r)-0.5),R=sqrt(clamp(0.72-l,0.0,0.72))*0.72;c=mix(c,c*0.5+uI*0.12,(1.0-smoothstep(R-0.09,R+0.09,d))*uA.z);}
+if(uA.z<0.0){vec2 r=vec2(fc.x*0.94+fc.y*0.34,fc.y*0.94-fc.x*0.34)/dk;r.y+=(no(fc/(uPx*46.0))-0.5)*1.5;float y=floor(r.y);r.x=r.x*0.2+h1(vec2(y,7.0))*9.0;float x=fract(r.x),j=h1(vec2(floor(r.x),y)),R=clamp(0.55-l,0.0,0.55)*(0.62+0.5*j)*sqrt(4.0*x*(1.0-x));
+c=mix(c,c*0.45+uI*0.16,(1.0-smoothstep(R-0.08,R+0.08,abs(fract(r.y)-0.5+(j-0.5)*0.24)+0.05))*-uA.z);}
 if(uA.w>0.0){float n1=no(fc/(uPx*9.0))*1.6,a=abs(fract((fc.x+fc.y)/(dk*1.25)+n1*0.12)-0.5),b=abs(fract((fc.x-fc.y)/(dk*1.25)-n1*0.12)-0.5);float h=(1.0-smoothstep(0.1,0.2,a))*smoothstep(0.62,0.4,l)+(1.0-smoothstep(0.08,0.18,b))*smoothstep(0.36,0.2,l);c=mix(c,mix(c*0.35,uI,0.6),clamp(h,0.0,1.0)*uA.w*0.8);}
 c=mix(c,uInv>0.5?uPa:uI,clamp(e*uA.x,0.0,1.0));c+=(h1(fc+s)-0.5)*uG.y+(no(fc/(uPx*3.0))-0.5)*uG.y*0.6;gl_FragColor=vec4(c,1.0);}`;
 
@@ -242,9 +244,9 @@ const R = {
   _up(m) { const gl = this.gl; m.b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.b); gl.bufferData(gl.ARRAY_BUFFER, m.data, gl.STATIC_DRAW); },
   mesh(mb) { const m = { data: new Float32Array(mb.d), n: mb.d.length / 12, b: null }; this._up(m); this.meshes.push(m); if (mb.lo) { m.lo = this.mesh(mb.lo); m.lk = mb.lk || 1; } return m; },
   /* (3.0) versión lejana: junta los vértices que caen en la misma celda y suelta los triángulos que desaparecen (no abre huecos) */
-  lejos(m) {
+  lejos(m, g = 1) {
     const d = m.data, N = 12, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (let i = 0; i < d.length; i += N) for (let k = 0; k < 3; k++) { const v = d[i + k]; if (v < a[k]) a[k] = v; if (v > b[k]) b[k] = v; }
-    const c = Math.min(0.26, Math.max(0.045, Math.max(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 55)), K = new Map(), id = new Int32Array(d.length / N), P = [];
+    const c = g * Math.min(0.26, Math.max(0.045, Math.max(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 55)), K = new Map(), id = new Int32Array(d.length / N), P = [];
     for (let i = 0, j = 0; i < d.length; i += N, j++) { const k = Math.round((d[i] - a[0]) / c) * 4194304 + Math.round((d[i + 1] - a[1]) / c) * 2048 + Math.round((d[i + 2] - a[2]) / c); let q = K.get(k); if (q === undefined) { q = P.length; K.set(k, q); P.push([0, 0, 0, 0]); } const o = P[q]; o[0] += d[i]; o[1] += d[i + 1]; o[2] += d[i + 2]; o[3]++; id[j] = q; }
     const o = []; for (let t = 0; t < id.length; t += 3) { if (id[t] === id[t + 1] || id[t + 1] === id[t + 2] || id[t] === id[t + 2]) continue; for (let j = t; j < t + 3; j++) { const q = P[id[j]], i = j * N; o.push(q[0] / q[3], q[1] / q[3], q[2] / q[3]); for (let k = 3; k < N; k++) o.push(d[i + k]); } }
     return o.length && o.length < d.length * 0.8 ? this.mesh({ d: o }) : m;
@@ -278,7 +280,7 @@ const R = {
     // mundo
     gl.useProgram(this.prog); const U = this.U;
     gl.uniformMatrix4fv(U.uP, false, this.P); gl.uniformMatrix4fv(U.uV, false, this.V);
-    gl.uniform2f(U.uBend, env.bend[0], env.bend[1]); gl.uniform4f(U.uHill, env.hill[0], env.hill[1], env.hill[2], env.hill[3]); gl.uniform1f(U.uH0, env.h0);
+    gl.uniform2f(U.uBend, env.bend[0], env.bend[1]); this.bx = env.bend[0]; this.hm = env.hr ? 80 : 12; gl.uniform4f(U.uHill, env.hill[0], env.hill[1], env.hill[2], env.hill[3]); gl.uniform1f(U.uH0, env.h0);
     gl.uniform3fv(U.uFog, env.hor); gl.uniform2f(U.uFogR, env.fogR[0], env.fogR[1]);
     gl.uniform3fv(U.uL, env.L); gl.uniform1f(U.uAmb, env.amb); gl.uniform1f(U.uSun, env.sunI);
     gl.uniform1f(U.uEmit, env.emit); this.emit = env.emit; this._e = env.emit;
@@ -297,8 +299,18 @@ const R = {
     if (k) { gl.uniform3fv(U.uK0, k[0]); gl.uniform3fv(U.uK1, k[1]); gl.uniform3fv(U.uK2, k[2]); gl.uniform3fv(U.uK3, k[3]); gl.uniform3fv(U.uK4, k[4]); }
   },
   lodZ: -55, lkMax: 9, tris: 0, _ff: false,   /* (3.0) más allá de esta distancia se dibuja la versión simple del modelo */
+  /* (3.1) ¿se puede saltar? Esfera del modelo contra los dos costados y la espalda de la cámara, con la curva de la vía incluida. Arriba y abajo no se recorta (hay cerros). */
+  fuera(m, M) {
+    if (m.R === undefined) { const d = m.data, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (let i = 0; i < d.length; i += 12) for (let k = 0; k < 3; k++) { const v = d[i + k]; if (v < a[k]) a[k] = v; if (v > b[k]) b[k] = v; } m.C = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]; let q = 0; for (let i = 0; i < d.length; i += 12) q = Math.max(q, (d[i] - m.C[0]) ** 2 + (d[i + 1] - m.C[1]) ** 2 + (d[i + 2] - m.C[2]) ** 2); m.R = Math.sqrt(q); }
+    const V = this.V, C = m.C, x = M[0] * C[0] + M[4] * C[1] + M[8] * C[2] + M[12], y = M[1] * C[0] + M[5] * C[1] + M[9] * C[2] + M[13], z = M[2] * C[0] + M[6] * C[1] + M[10] * C[2] + M[14];
+    const r = m.R * Math.sqrt(Math.max(M[0] * M[0] + M[1] * M[1] + M[2] * M[2], M[4] * M[4] + M[5] * M[5] + M[6] * M[6], M[8] * M[8] + M[9] * M[9] + M[10] * M[10])) * 1.05 + 0.4 + this.hm * (Math.abs(V[4]) + Math.abs(V[6]));
+    const vz = V[2] * x + V[6] * y + V[10] * z + V[14]; if (vz - r > 0) return true;
+    const vx = V[0] * x + V[4] * y + V[8] * z + V[12], z1 = vz - r, z2 = Math.min(vz + r, 0), b1 = this.bx * z1 * z1, b2 = this.bx * z2 * z2, p = this.P[0], n = r * Math.sqrt(p * p + 1);
+    return p * (vx + Math.min(b1, b2)) + vz > n || vz - p * (vx + Math.max(b1, b2)) > n;
+  },
+  bx: 0, hm: 12,
   draw(m, M, tint = ONE, tintE = ONE, emit = -1) {
-    const gl = this.gl, U = this.U; if (m.lo && M[14] < this.lodZ * Math.min(m.lk, this.lkMax)) m = m.lo; if (m.n > 700 && M[14] < this.lodZ * 2.3) m = m.lq || (m.lq = this.lejos(m));
+    if (this.fuera(m, M)) return; const gl = this.gl, U = this.U; if (m.lo && M[14] < this.lodZ * Math.min(m.lk, this.lkMax)) m = m.lo; const bj = this.lodZ > -20; if (m.n > (bj ? 240 : 700) && M[14] < this.lodZ * (bj ? 1.8 : 2.3)) m = m.lq || (m.lq = this.lejos(m, bj ? 1.9 : 1));
     const ff = M[0] * (M[5] * M[10] - M[6] * M[9]) - M[4] * (M[1] * M[10] - M[2] * M[9]) + M[8] * (M[1] * M[6] - M[2] * M[5]) < 0; if (ff !== this._ff) { gl.frontFace(ff ? gl.CW : gl.CCW); this._ff = ff; }   /* los modelos en espejo también reciben bien la luz */
     if (this.last !== m) {
       gl.bindBuffer(gl.ARRAY_BUFFER, m.b);

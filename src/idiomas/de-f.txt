@@ -1,0 +1,18 @@
+SEITE {0} · Ruhmeshalle
+PROFIL · LEUTE AUS ORBE
+RUN SCOOTER v{0} · spielbar ohne Internet
+Stadt Orbe · Verlag EMSAY
+Eigene {0}D-Engine · keine Bibliotheken · kein Internet
+Läufe: {0} · Gesamtstrecke: {1} m
+Münzen gesamt: {0} · Zeit: {1} Min.
+{s} · Glück +{0} %
+SEITE {0}
+ein Radfahrer
+ein Läufer
+eine Skaterin
+ein Beschleuniger
+das Schicksal
+Lieferwagen
+Verdiente XP
+Tricks · im Park
+Zeit

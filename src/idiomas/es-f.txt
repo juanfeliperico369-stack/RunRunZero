@@ -1,0 +1,18 @@
+PAG {0} · Salón de la fama
+PERFIL · GENTE DE ORBE
+RUN SCOOTER v{0} · juego sin internet
+Ciudad de Orbe · editorial EMSAY
+Motor {0}D propio · sin librerías · sin internet
+Partidas: {0} · Distancia total: {1} m
+Monedas totales: {0} · Tiempo: {1} min
+{s} · Suerte +{0}%
+PAG {0}
+un ciclista
+un corredor
+una patinadora
+un impulsor
+el destino
+Furgones
+XP ganada
+Trucos · en el parque
+tiempo

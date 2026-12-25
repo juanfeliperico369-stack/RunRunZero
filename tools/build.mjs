@@ -35,6 +35,6 @@ for (const [name, E] of Object.entries(ED)) {
   html = once(html, '/*JS*/', E.js).replaceAll('%URL%', E.url);
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]; if (scripts.length !== 1) throw new Error('build: se esperaba un solo <script>');
   html = once(html, '<!--CSP-->', csp(scripts[0][1]));
-  fs.mkdirSync(E.dir, { recursive: true }); fs.writeFileSync(E.dir + 'index.html', html);
+  fs.mkdirSync(E.dir, { recursive: true }); fs.writeFileSync(E.dir + 'index.html', html); fs.copyFileSync(root + 'docs/legal/OFL-Alegreya-Sans.txt', E.dir + 'letra-OFL.txt');   /* la licencia de la letra viaja con cada copia */
   console.log(name.padEnd(9), E.dir.replace(root, '') + 'index.html', (html.length / 1024).toFixed(1) + ' KB');
 }
