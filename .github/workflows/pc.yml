@@ -4,7 +4,7 @@ name: Programas de PC (Windows, Mac y Linux)
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'escritorio/**', 'negocio.json', 'tools/build.mjs', 'tools/escritorio.mjs', '.github/workflows/pc.yml']
+    paths: ['src/**', 'escritorio/**', 'negocio.json', 'tools/build.mjs', 'tools/escritorio.mjs', '.gitattributes', '.github/workflows/pc.yml']
   workflow_dispatch:
     inputs:
       canal: { description: 'gratis o pago', type: choice, options: [gratis, pago], default: gratis }
