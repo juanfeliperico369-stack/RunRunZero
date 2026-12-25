@@ -4,7 +4,7 @@
 const NEG = /*NEGOCIO*/{ precioTodo: 'US$3', precioLlave: 'US$0.49', productos: {}, admob: {}, donar: '', tiendas: [], descargas: '', pagina: '' }/*FIN*/;
 const plugin = n => { const P = window.Capacitor && window.Capacitor.Plugins; return P && P[n] || null; };
 const plataforma = () => window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : 'web';
-const enlace = u => { if (!/^https:\/\//.test(u || '')) { UI.toast('Pronto', 'g'); return; } window.open(u, '_blank', 'noopener'); };
+const enlace = u => { if (String(u || '').indexOf('https:') !== 0) { UI.toast('Pronto', 'g'); return; } window.open(u, '_blank', 'noopener'); };
 
 /* Todo abierto es un interruptor (S.abierto): no toca lo que el jugador ya ganó. En la página oficial y en las tiendas de PC viene puesto;
    en el celular lo enciende la compra. Si lo apagas, juegas la historia ganándolo todo y puedes volver a encenderlo. */

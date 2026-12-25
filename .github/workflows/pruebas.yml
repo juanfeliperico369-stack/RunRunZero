@@ -19,7 +19,11 @@ jobs:
       - name: Ningún comentario de línea se traga código
         run: node tools/comentarios-tragados.mjs
       - name: La web publicada sale exactamente de src/ (las dos ediciones)
-        run: node tools/build.mjs && git diff --exit-code -- web/index.html web/orbe/index.html
+        run: node tools/build.mjs && node tools/pagina.mjs && git diff --exit-code -- web/index.html web/orbe/index.html web/oficial web/privacidad
+      - name: Historia de 100 niveles, premios e idiomas completos
+        run: node tools/campana.mjs && node tools/idiomas.mjs
+      - name: Los canales del celular y de las tiendas de PC también compilan
+        run: for C in movil pago; do CANAL=$C SALIDA="$RUNNER_TEMP/$C/" node tools/build.mjs; done
       - name: Bot de lógica (0 errores y 0 filas imposibles)
         run: |
           node tools/sim.mjs 100 240 | tee sim.json

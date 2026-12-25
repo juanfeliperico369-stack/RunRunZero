@@ -5,7 +5,7 @@
 // nada de fuera puede cargarse ni ejecutarse.
 import fs from 'node:fs'; import crypto from 'node:crypto'; import { execSync } from 'node:child_process';
 import { cargaIdiomas } from './idiomas.mjs';
-const root = new URL('../', import.meta.url).pathname, src = root + 'src/', out = process.env.SALIDA || root + 'web/';
+const root = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'), src = root + 'src/', out = process.env.SALIDA || root + 'web/';
 const URL_PUB = process.env.PUB_URL || 'https://juanfeliperico369-stack.github.io/RunRunZero/';
 const order = ['sonido-guardian', 'engine', 'data', 'story', 'campana', 'game', 'models', 'models2', 'render', 'atavio', 'audio', 'musica', 'i18n', 'ui', 'comic', 'tienda', 'tablero', 'main'];
 const CANAL = process.env.CANAL || 'web'; if (!['web', 'movil', 'pago'].includes(CANAL)) throw new Error('CANAL: web, movil o pago');   /* (3.0) movil = Play Store e iOS · pago = tiendas de PC */

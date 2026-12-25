@@ -28,3 +28,8 @@ google-services.json
 .env
 .env.*
 !.env.example
+
+# (3.0) programas de PC: se arman en la publicación
+escritorio/juego/
+escritorio/salida/
+movil/

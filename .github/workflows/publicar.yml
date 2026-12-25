@@ -30,15 +30,26 @@ jobs:
       - name: "Ningún comentario de línea se traga código"
         run: node tools/comentarios-tragados.mjs
       - name: Proyecto Capacitor (versiones exactas)
-        env: { WWW: "${{ matrix.www }}", APPID: "${{ matrix.id }}", NOMBRE: "${{ matrix.nombre }}", COLOR: "${{ matrix.color }}" }
+        env: { WWW: "${{ matrix.www }}", APPID: "${{ matrix.id }}", NOMBRE: "${{ matrix.nombre }}", COLOR: "${{ matrix.color }}", COMPRAS: "${{ vars.COMPRAS_PLAY }}", ADMOB: "${{ vars.ADMOB_APP_ANDROID }}" }
         run: |
+          # (3.0) la APK lleva el canal del celular (se empieza de cero y todo se gana jugando); la web queda como está en el repositorio
+          mkdir -p movil && CANAL=movil SALIDA="$PWD/movil/" node tools/build.mjs
           mkdir -p cap/www && cp "$WWW"/*.* cap/www/ && rm -f cap/www/sw.js cap/www/*.apk
+          cp "movil/${WWW#web}/index.html" cap/www/index.html
           # en la APK el puente nativo de Capacitor inyecta su propio script: la CSP con huella es solo para la web
           sed -i '/http-equiv="Content-Security-Policy"/d' cap/www/index.html
           cd cap && npm init -y >/dev/null
           npm i --no-audit --no-fund --save-exact @capacitor/core@7.6.11 @capacitor/cli@7.6.11 @capacitor/android@7.6.11 @capacitor/filesystem@7.1.9 @capacitor/share@7.0.4
           node -e 'require("fs").writeFileSync("capacitor.config.json", JSON.stringify({ appId: process.env.APPID, appName: process.env.NOMBRE, webDir: "www", android: { backgroundColor: process.env.COLOR, allowMixedContent: false, webContentsDebuggingEnabled: false } }))'
+          # (3.0) compras de Play: solo si el autor activó la variable COMPRAS_PLAY=si · avisos de AdMob: solo con ADMOB_APP_ANDROID
+          # (sin el identificador de la aplicación en el manifiesto, el complemento de AdMob cierra el juego al abrirlo)
+          if [ "$COMPRAS" = si ]; then npm i --no-audit --no-fund --save-exact cordova-plugin-purchase@13.20.1; fi
+          if [ -n "$ADMOB" ]; then npm i --no-audit --no-fund --save-exact @capacitor-community/admob@7; fi
           npx cap add android && npx cap sync android
+          if [ -n "$ADMOB" ]; then
+            echo "$ADMOB" | grep -qE '^ca-app-pub-[0-9]{16}~[0-9]{10}$' || { echo "::error::ADMOB_APP_ANDROID no tiene la forma ca-app-pub-…~…"; exit 1; }
+            sed -i "s#</application>#<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB\"/></application>#" android/app/src/main/AndroidManifest.xml
+          fi
       - name: Íconos, orientación y endurecimiento del manifiesto
         env: { ICONOS: "${{ matrix.iconos }}", COLOR: "${{ matrix.color }}", FONDO: "${{ matrix.fondo }}" }
         run: |
@@ -55,7 +66,7 @@ jobs:
         # (2.8) Maven Central a veces responde 429: se reintenta dos veces con espera antes de fallar
         run: |
           cd cap/android && chmod +x gradlew
-          for n in 1 2 3; do ./gradlew assembleRelease --no-daemon -q && exit 0; echo "::warning::intento $n de compilar falló; se espera y se reintenta"; sleep $((n * 60)); done; exit 1
+          for n in 1 2 3; do ./gradlew assembleRelease bundleRelease --no-daemon -q && exit 0; echo "::warning::intento $n de compilar falló; se espera y se reintenta"; sleep $((n * 60)); done; exit 1
       - name: Alinear y firmar
         env:
           ED: ${{ matrix.ed }}
@@ -71,6 +82,9 @@ jobs:
           if [ -n "$CLAVE" ] && [ -f "firma/runscooter-$ED.jks.enc" ]; then
             openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "firma/runscooter-$ED.jks.enc" -out "$RUNNER_TEMP/llave.jks" -pass env:CLAVE
             "$BT/apksigner" sign --ks "$RUNNER_TEMP/llave.jks" --ks-key-alias "runscooter-$ED" --ks-pass env:CLAVE --key-pass env:CLAVE --out "out/$APK" "$RUNNER_TEMP/alineada.apk"
+            # (3.0) paquete .aab para subir a Google Play, firmado con la misma llave
+            cp cap/android/app/build/outputs/bundle/release/app-release.aab "out/${APK%.apk}.aab"
+            jarsigner -keystore "$RUNNER_TEMP/llave.jks" -storepass:env CLAVE -keypass:env CLAVE "out/${APK%.apk}.aab" "runscooter-$ED" >/dev/null
             echo estable > out/firma.txt
           else
             echo "::warning::Sin el Secret de firma de la edición $ED: se firma con una llave temporal. Ver SECURITY.md (paso 1)."
@@ -102,6 +116,7 @@ jobs:
           mkdir site && cp -r web/. site/ && touch site/.nojekyll && echo "${{ github.sha }}" > site/version.txt
           [ -d versiones ] && cp -r versiones site/versiones
           mkdir -p site/sin-firmar
+          PRU=''
           for ED in original orbe; do
             A=$([ $ED = orbe ] && echo RunScooter-Orbe.apk || echo RunScooter.apk); D=$([ $ED = orbe ] && echo site/orbe || echo site)
             FIJA="versiones/$VER/RunScooter-$ED-$VER.apk"
@@ -114,12 +129,18 @@ jobs:
               mkdir -p site/prueba && cp "apk-$ED/$A" "site/prueba/$A"
               ULT=$(ls versiones/*/RunScooter-$ED-*.apk 2>/dev/null | sort -V | tail -1)
               if [ -n "$ULT" ]; then cp "$ULT" "$D/$A"; F="estable-anterior:$ULT"; else cp "apk-$ED/$A" "$D/$A"; F=temporal; fi
+              [ $ED = orbe ] && PRU=si
               echo "::warning::$ED: sin firma estable para $VER; la descarga principal es $F y la nueva está en /prueba/$A"
             fi
             echo "$ED $VER $F" >> site/firma.txt
             cp "apk-$ED/sin-firmar-$A" site/sin-firmar/
             echo "$ED: firma $(cat apk-$ED/firma.txt) · $(ls -la "$D/$A")"
           done
+          # la página oficial dice la verdad: si la APK nueva solo tiene firma temporal, aparece aparte como versión de prueba
+          if [ -n "$PRU" ]; then
+            sed -i "s#<!--PRUEBA-->#<li><a href=\"../prueba/RunScooter-Orbe.apk\"><span>Android $VER</span><small>de prueba: se instala aparte de la estable</small></a></li>#" site/oficial/index.html
+            sed -i "s#<!--PRUEBA-->#<li><a href=\"../../prueba/RunScooter-Orbe.apk\"><span>Android $VER</span><small>test build</small></a></li>#" site/oficial/en/index.html
+          fi
       - name: Subir a la rama gh-pages
         env: { TOKEN: "${{ secrets.GITHUB_TOKEN }}", REPO: "${{ github.repository }}", SHA: "${{ github.sha }}" }
         run: |
