@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let fmtL = '', fmtF = null; const fmt = n => { const l = LOC(); if (l !== fmtL) { fmtL = l; fmtF = new Intl.NumberFormat(l); } return fmtF.format(Math.round(n)); };   /* (3.1) el formateador se guarda: se usa en cada cuadro */
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const VERSION = '3.1.0', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
+const VERSION = '3.1.1', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
 const MREW = [100, 200, 350, 550, 800], MXP = [150, 300, 500, 800, 1200], DAILY = [100, 150, 200, 's1', 300, 400, 's3'];
 
 const SV = {

@@ -1,6 +1,6 @@
 # Run Scooter · Biblia del proyecto
 
-> Documento maestro del videojuego, versión **3.1.0** (25‑dic‑2026). Reúne la visión, el mundo, las reglas, el arte, la técnica,
+> Documento maestro del videojuego, versión **3.1.1** (25‑dic‑2026). Reúne la visión, el mundo, las reglas, el arte, la técnica,
 > la publicación y la historia del proyecto, para el autor, para quien se sume y para la IA que tome el relevo.
 > © 2026 el autor (cuenta de GitHub `juanfeliperico369-stack`). Todos los derechos reservados: ver `AVISO-LEGAL.md`.
 
@@ -238,6 +238,7 @@ eran opcionales desde el motor 3.0 (⚙️ Ajustes → Tutorial). El orden suger
 - **3.0.0 «La Tinta» (25‑dic‑2026):** el juego completo. Campaña de 100 niveles, tintas, gráficos esculpidos, pixel, doce temas, diez idiomas, Quiosco y programas de PC (§ 11).
 - **3.0.1 (25‑dic‑2026):** la revista entera en los diez idiomas y la hemeroteca más legible.
 - **3.1.0 «La Gubia» (25‑dic‑2026):** letra propia, dibujos tallados, cajas de imprenta, menos triángulos por cuadro y traducción más completa.
+- **3.1.1 (25‑dic‑2026):** los modelos se dibujan con índices y ocupan menos de la mitad en la tarjeta gráfica.
 - Desde la 2.8 lo que sigue vive en **`docs/PLAN-VIVO.md`**, por fases y con su estado.
 
 ## 10. Glosario

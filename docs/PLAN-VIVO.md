@@ -27,6 +27,7 @@
 | Que los diseños no parezcan hechos por IA, con tipografías nuevas | Letra propia Gubia para títulos y Alegreya Sans para textos. Cajas con filetes de imprenta, segunda tinta corrida y marcas de gubia, en el juego, la página oficial, los íconos y la página de versiones | Completado |
 | Dibujos más originales, sin cambiarlo todo | Retratos, íconos, viñetas y sombras del 3D con el mismo gesto de talla | Completado |
 | Optimización | No se dibuja lo que está fuera de cámara: 17 % menos triángulos en automática y 22 % en baja. Se comprobó que no quita nada visible | Completado; sin medir en un celular real |
+| Ver si sirven diez repositorios de un video (Jolt, Terrain3D, Effekseer, godot_voxel, Recast, Material Maker, ozz‑animation, meshoptimizer, FastNoise2, The Forge) | Ninguno entra como librería: el juego no usa dependencias y casi todos son para C++ o Godot. De meshoptimizer se tomó la idea de dibujar con índices, con código propio: 1,11 millones de vértices quedaron en 382 mil (3.1.1) | Completado |
 | Terminar lo que falte | Lo que se puede hacer sin el autor está hecho. Quedan las filas «Del autor» y «Pendiente» de este plan | Completado |
 
 **Sin tocar:** el PR #25, de otra sesión, choca con lo publicado. No se debe unir a ciegas.
