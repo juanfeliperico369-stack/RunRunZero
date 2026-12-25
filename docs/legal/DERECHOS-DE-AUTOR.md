@@ -115,9 +115,11 @@ dirección creativa**. Esto importa:
   comercial.
 - **Personajes y obras citados en las páginas de historia** (Borges, Homero, Austen y otros) se mencionan como referencia
   cultural; no se copian textos protegidos.
-- **Las fuentes tipográficas** incrustadas en `src/fonts.css` están identificadas: los textos usan **Inter** (© The Inter
-  Project Authors, SIL Open Font License) y los títulos **TeX Gyre Heros Condensed** (© B. Jackowski y J. M. Nowacki, GUST
-  Font License). Las dos permiten incrustarlas en un juego comercial.
+- **Las fuentes tipográficas** incrustadas en `src/fonts.css` están identificadas: los títulos usan **Gubia**, letra
+  propia de Run Scooter que dibuja `tools/letra/gubia.py`, y los textos **Alegreya Sans** (© The Alegreya Sans Project
+  Authors, SIL Open Font License 1.1), que se puede incrustar en un juego comercial. Su licencia va en
+  `docs/legal/OFL-Alegreya-Sans.txt` y en cada copia del juego (`letra-OFL.txt`). Hasta la 3.0.1 se usaron Inter y TeX
+  Gyre Heros Condensed.
 - **Las marcas de juegos famosos** (Subway Surfers y otros) nunca se usan en el juego ni en la publicidad.
 
 ## 8. Contratos y licencias (cuando lleguen ofertas)

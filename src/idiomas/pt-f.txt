@@ -1,0 +1,18 @@
+PÁG. {0} · Hall da fama
+PERFIL · GENTE DE ORBE
+RUN SCOOTER v{0} · jogo sem internet
+Cidade de Orbe · editora EMSAY
+Motor {0}D próprio · sem bibliotecas · sem internet
+Partidas: {0} · Distância total: {1} m
+Moedas no total: {0} · Tempo: {1} min
+{s} · Sorte +{0}%
+PÁG. {0}
+um ciclista
+um corredor
+uma patinadora
+um impulsor
+o destino
+Furgões
+XP ganho
+Manobras · no parque
+tempo

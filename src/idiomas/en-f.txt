@@ -1,0 +1,18 @@
+PAGE {0} · Hall of Fame
+PROFILE · PEOPLE OF ORBE
+RUN SCOOTER v{0} · plays offline
+City of Orbe · EMSAY publishing
+Own {0}D engine · no libraries · no internet
+Runs: {0} · Total distance: {1} m
+Total coins: {0} · Time: {1} min
+{s} · Luck +{0}%
+PAGE {0}
+a cyclist
+a runner
+a skater
+a boost pad
+fate
+Vans
+XP earned
+Tricks · in the park
+time

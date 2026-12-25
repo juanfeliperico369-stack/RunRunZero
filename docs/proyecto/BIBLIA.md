@@ -1,6 +1,6 @@
 # Run Scooter · Biblia del proyecto
 
-> Documento maestro del videojuego, versión **3.0.1** (25‑dic‑2026). Reúne la visión, el mundo, las reglas, el arte, la técnica,
+> Documento maestro del videojuego, versión **3.1.0** (25‑dic‑2026). Reúne la visión, el mundo, las reglas, el arte, la técnica,
 > la publicación y la historia del proyecto, para el autor, para quien se sume y para la IA que tome el relevo.
 > © 2026 el autor (cuenta de GitHub `juanfeliperico369-stack`). Todos los derechos reservados: ver `AVISO-LEGAL.md`.
 
@@ -237,6 +237,7 @@ eran opcionales desde el motor 3.0 (⚙️ Ajustes → Tutorial). El orden suger
 - **2.9.0 «La hora de Orbe» (22‑dic‑2026):** cielo con la hora real, lluvia por temporada, clases de mentores en la Zona libre y el tramo angosto aclarado.
 - **3.0.0 «La Tinta» (25‑dic‑2026):** el juego completo. Campaña de 100 niveles, tintas, gráficos esculpidos, pixel, doce temas, diez idiomas, Quiosco y programas de PC (§ 11).
 - **3.0.1 (25‑dic‑2026):** la revista entera en los diez idiomas y la hemeroteca más legible.
+- **3.1.0 «La Gubia» (25‑dic‑2026):** letra propia, dibujos tallados, cajas de imprenta, menos triángulos por cuadro y traducción más completa.
 - Desde la 2.8 lo que sigue vive en **`docs/PLAN-VIVO.md`**, por fases y con su estado.
 
 ## 10. Glosario
@@ -265,9 +266,11 @@ eran opcionales desde el motor 3.0 (⚙️ Ajustes → Tutorial). El orden suger
 | Dibujo | Cómo se hace |
 |---|---|
 | 3D | Modelos esculpidos por torneado y cajas redondeadas, con tres niveles de detalle según la distancia |
-| Tinta | Un sombreador pone borde, semitono, achurado, papel y descalce. Doce tintas; la de cada temporada sale sola |
+| Tinta | Un sombreador pone borde, cortes de gubia, achurado, papel y descalce. Doce tintas; la de cada temporada sale sola |
 | Vector | Retratos, unos 66 íconos, 18 fondos de viñeta y los letreros de la ciudad |
 | Pixel | Dos tintas (a color y de cuatro tonos) que además cambian retratos, íconos, miniaturas y viñetas |
+
+La dirección de arte desde la 3.1 es el **cartel de imprenta popular**: tipos de madera, filetes de plomo que no cierran, segunda tinta corrida y marcas de gubia en la sombra.
 
 ### 11.4 Sonido e idiomas
 - Doce temas compuestos para el juego y sintetizados en el momento; no hay archivos de audio.

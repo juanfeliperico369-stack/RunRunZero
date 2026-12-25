@@ -1,9 +1,9 @@
 /* ===== INTERFAZ · progreso, guardado, pantallas ===== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const fmt = n => Math.round(n).toLocaleString(LOC());
+let fmtL = '', fmtF = null; const fmt = n => { const l = LOC(); if (l !== fmtL) { fmtL = l; fmtF = new Intl.NumberFormat(l); } return fmtF.format(Math.round(n)); };   /* (3.1) el formateador se guarda: se usa en cada cuadro */
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const VERSION = '3.0.1', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
+const VERSION = '3.1.0', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
 const MREW = [100, 200, 350, 550, 800], MXP = [150, 300, 500, 800, 1200], DAILY = [100, 150, 200, 's1', 300, 400, 's3'];
 
 const SV = {
@@ -85,7 +85,7 @@ const UI = {
   cover() {
     this.nivCard(); const S = SV.S, rk = rankOf(S.xp), wg = S.word.day === dayKey() ? S.word.got : '';
     $('cCard').innerHTML = `<div class="rk">${rk + 1}</div><div class="nm">${esc(RANKS[rk])} · ${esc(VEHI[S.veh].name)}<span>◉ ${fmt(S.coins)} · ✦ ${S.stars}</span></div>${this.bars(S)}<div style="grid-column:span 2;display:flex;justify-content:space-between;gap:8px"><span>${tr('Mejor ' + fmt(S.best))} · ${tr('Letras')} ${'EMSAY'.split('').map((c, i) => i < wg.length ? c : '·').join('')}</span><span class="${S.inj ? 'inj' : ''}">${S.inj ? '🩹'.repeat(S.inj) + ' lesión' : 'Sin lesiones'}</span></div>`;
-    const E = evToday(); $('cEvt').innerHTML = `<b>HOY</b> ${esc(E.name)} · <span>${esc(E.desc)}</span>`;
+    const E = evToday(); $('cEvt').innerHTML = `<b>HOY</b> ${esc(E.name)}<span>${esc(E.desc)}</span>`;
     const news = STORY.filter((p, i) => i < S.clues && (p[2] === 'n' || p[2] === 'e' || p[2] === 'f')).map(p => p[0]);
     $('cTick').textContent = (news.length ? news.slice(-6) : ['EMSAY busca a los mejores velocistas de Orbe', 'Recupera páginas perdidas para leer los titulares', 'Hoy: carrera del día en la ciclovía']).join('  ✦  ');
     $('dCh').hidden = S.ch.day === dayKey();
@@ -166,7 +166,7 @@ const UI = {
     const S = SV.S, tb = this.stab, nC = pagsDe();
     $('stLede').textContent = nC >= STORY.length ? '¡Hemeroteca completa! Recuperaste todas las páginas. Don Gustavo estaría orgulloso.' : `Has recuperado ${S.clues} de ${STORY.length} páginas. Búscalas en la ciclovía: brillan en verde menta.`;
     $('stTabs').innerHTML = [['all', 'Todas']].concat(Object.entries(SECT)).map(x => `<button class="${tb === x[0] ? 'on' : ''}" data-act="stab" data-arg="${x[0]}">${x[1]}</button>`).join('');
-    $('stGrid').innerHTML = STORY.map((p, i) => tb !== 'all' && p[2] !== tb ? '' : i < nC ? `<button class="ptile" data-act="read" data-arg="${i}"><span class="sc">${SECT[p[2]]}</span><span class="k">Nº${i + 1}</span><span class="t">${esc(p[0])}</span></button>` : `<div class="ptile lock"><span class="sc">${SECT[p[2]]}</span><span class="k">?</span><span class="t">Página ${i + 1}</span></div>`).join('');
+    $('stGrid').innerHTML = STORY.map((p, i) => tb !== 'all' && p[2] !== tb ? '' : i < nC ? `<button class="ptile" data-act="read" data-arg="${i}"><span class="sc">${SECT[p[2]]}</span><span class="k">Nº${i + 1}</span><span class="g" data-nt>${ICO.svg({ h: 'mundo', f: 'corona', n: 'diario', l: 'revista', e: 'bandera', d: 'poster' }[p[2]])}</span><span class="t">${esc(p[0])}</span></button>` : `<div class="ptile lock"><span class="sc">${SECT[p[2]]}</span><span class="k">?</span><span class="t">Página ${i + 1}</span></div>`).join('');
   },
   read(i) {
     const p = STORY[i]; if (!p) return; $('rdN').textContent = SECT[p[2]].toUpperCase() + ' · ' + (i + 1) + ' / ' + STORY.length; $('rdT').textContent = p[0]; $('rdX').textContent = p[1];
@@ -197,7 +197,7 @@ const UI = {
       <div class="cat" style="color:#2b2112">Mis partidas (${S.runs.length})</div>
       <div class="row"><button class="btn" data-act="exp">Exportar .json</button><button class="btn" data-act="csv">Exportar .csv</button><button class="btn gh" data-act="imp">Importar</button></div>
       <div class="cat" style="color:#2b2112">Zona peligrosa</div><button class="btn red" data-act="reset">Borrar progreso</button>
-      <div class="film" style="margin-top:16px;--fc:#a42cff">RUN SCOOTER v${VERSION} · juego offline<br>Ciudad de Orbe · editorial EMSAY<br>Motor 3D propio · sin librerías · sin internet</div>`;
+      <div class="film" style="margin-top:16px;--fc:#a42cff">RUN SCOOTER v${VERSION} · juego sin internet<br>Ciudad de Orbe · editorial EMSAY<br>Motor 3D propio · sin librerías · sin internet<br>Alegreya Sans © The Alegreya Sans Project Authors · SIL OFL 1.1</div>`;
   },
   hud: { s: -1, c: -1, d: -1, m: '', pk: '', b: -1, sl: 99, dl: '', en: -1, top: '' },
   updHud(g) {

@@ -21,6 +21,14 @@
 | Cuentas, firma, DNDA y marca | Lista en `docs/LANZAMIENTO-3.0.md`, etapa 0 | Del autor |
 | Prueba en celulares reales | Solo se probó en navegador de escritorio con tamaño de celular | Pendiente |
 
+### Pedido del 25‑dic (tarde) · 3.1.0 «La Gubia»
+| Pedido | Qué se hizo | Estado |
+|---|---|---|
+| Que los diseños no parezcan hechos por IA, con tipografías nuevas | Letra propia Gubia para títulos y Alegreya Sans para textos. Cajas con filetes de imprenta, segunda tinta corrida y marcas de gubia, en el juego, la página oficial, los íconos y la página de versiones | Completado |
+| Dibujos más originales, sin cambiarlo todo | Retratos, íconos, viñetas y sombras del 3D con el mismo gesto de talla | Completado |
+| Optimización | No se dibuja lo que está fuera de cámara: 17 % menos triángulos en automática y 22 % en baja. Se comprobó que no quita nada visible | Completado; sin medir en un celular real |
+| Terminar lo que falte | Lo que se puede hacer sin el autor está hecho. Quedan las filas «Del autor» y «Pendiente» de este plan | Completado |
+
 **Sin tocar:** el PR #25, de otra sesión, choca con lo publicado. No se debe unir a ciegas.
 
 ## Fase A · Estabilizar (20‑dic‑2026, versión 2.8.0) · cerrada
