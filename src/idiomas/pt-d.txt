@@ -115,7 +115,7 @@ Não foi possível criar o postal
 Bairro novo no seu mapa: {s}
 Você superou o desafio do seu amigo!
 Você passou seu fantasma de hoje!
-Seu progresso da Edição Original viajou para Orbe
+Seus dois progressos agora são um só
 o gelo
 o separador da via
 o separador da bifurcação

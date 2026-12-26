@@ -1,11 +1,10 @@
-// Genera íconos, imagen para compartir, manifest y service worker de las dos ediciones: web/ (Original) y web/orbe/ (Orbe)
+// Genera íconos, imagen para compartir, manifest y service worker en web/
 import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url); const { chromium } = require('playwright');
 const root = new URL('../', import.meta.url).pathname, web = root + 'web/', VERSION = (fs.readFileSync(root + 'src/ui.js', 'utf8').match(/VERSION = '([\d.]+)'/) || [])[1];
 const fonts = fs.readFileSync(root + 'src/fonts.css', 'utf8');
-const TH = { original: { bg: '#0e6378', pa: '#f8ebca', am: '#d9a52f', ink: '#1d4e79', red: '#c0191c', band: 'EMSAY', k: 'sin fin' }, orbe: { bg: '#3b2377', pa: '#f7f1fb', am: '#ff9bd2', ink: '#2a1a5e', red: '#d4157f', band: 'ORBE', k: 'edición orbe' } };
-let T = TH.original;
+const T = { bg: '#0e6378', pa: '#f8ebca', am: '#d9a52f', ink: '#1d4e79', red: '#c0191c', band: 'EMSAY', k: 'sin fin' };
 const icon = (S, kind) => `<!doctype html><html><head><style>${fonts}
 *{margin:0;box-sizing:border-box}html,body{width:${S}px;height:${S}px;overflow:hidden}
 .i{width:${S}px;height:${S}px;background:${kind === 'mask' ? T.bg : T.pa};position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Titulos,Impact,sans-serif;color:${T.ink}}
@@ -19,12 +18,11 @@ const icon = (S, kind) => `<!doctype html><html><head><style>${fonts}
 ${kind === 'fav' ? '<div class="s">RS</div>' : `<div class="c"><div class="t1">RUN</div><div class="t2">SCOOTER</div></div>`}${kind === 'reg' ? '<div class="r"></div>' : ''}</div></body></html>`;
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 async function shot(html, w, h, file) { const p = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }); await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150); await p.screenshot({ path: file }); await p.close(); }
-for (const ed of ['original', 'orbe']) {
-  T = TH[ed]; const W = ed === 'orbe' ? web + 'orbe/' : web, A = ed === 'orbe' ? root + 'apk/orbe/' : root + 'apk/'; fs.mkdirSync(W, { recursive: true }); fs.mkdirSync(A, { recursive: true });
+{
+  const W = web, A = root + 'apk/'; fs.mkdirSync(A, { recursive: true });
   for (const [S, kind, f] of [[192, 'reg', 'icon-192.png'], [512, 'reg', 'icon-512.png'], [512, 'mask', 'icon-maskable-512.png'], [180, 'reg', 'apple-touch-icon.png'], [48, 'fav', 'favicon.png']]) await shot(icon(S, kind), S, S, W + f);
   await shot(icon(1024, 'reg'), 1024, 1024, A + 'icon-only.png'); await shot(icon(1024, 'mask'), 1024, 1024, A + 'icon-foreground.png'); await shot(`<body style="margin:0;background:${T.bg}"></body>`, 1024, 1024, A + 'icon-background.png');
 }
-T = TH.original;
 // captura del juego en horizontal para la imagen de compartir
 const srv = http.createServer((q, r) => { const f = path.join(web, q.url.split('?')[0] === '/' ? 'index.html' : q.url.split('?')[0]); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200); fs.createReadStream(f).pipe(r); });
 await new Promise(r => srv.listen(0, r));
@@ -35,8 +33,6 @@ for (let i = 0; i < 400; i++) { const st = await g.evaluate(() => { const R = wi
 await g.evaluate(() => { document.getElementById('hud').hidden = true; document.getElementById('toasts').innerHTML = ''; window.__RS.act('pause'); document.getElementById('oPause').classList.remove('on'); });
 await g.waitForTimeout(300); await g.screenshot({ path: root + 'tools/.shot.png' }); await g.close(); srv.close();
 const b64 = fs.readFileSync(root + 'tools/.shot.png').toString('base64');
-for (const ed of ['original', 'orbe']) {
-T = TH[ed]; const W = ed === 'orbe' ? web + 'orbe/' : web;
 await shot(`<!doctype html><html><head><style>${fonts}*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;background:#f8ebca;font-family:Titulos,Impact,sans-serif}
 .l{position:absolute;left:0;top:0;width:470px;height:630px;display:flex;flex-direction:column;padding:0 34px;color:#1d4e79}
 .band{position:absolute;left:0;top:0;width:1200px;height:58px;background:${T.bg};display:flex;color:#fff;font:30px Titulos,sans-serif;align-items:center;padding-left:34px;z-index:3}
@@ -47,15 +43,13 @@ await shot(`<!doctype html><html><head><style>${fonts}*{margin:0;box-sizing:bord
 .adv{position:absolute;right:26px;bottom:24px;background:#d9a52f;border:3px solid #15130f;font-size:20px;text-align:center;padding:4px 10px;line-height:.9;color:#15130f;box-shadow:5px 5px 0 #c0191c}
 .adv b{display:block;font-size:30px;font-weight:400;background:#15130f;color:#f3efe0;margin:3px -10px;padding:2px}
 .foot{position:absolute;left:0;bottom:0;width:470px;height:46px;background:#efdcae;display:flex;align-items:center;padding-left:34px;font-size:24px;color:#1d4e79}</style></head><body>
-<div class="band">${T.band === 'ORBE' ? 'EMSAY · EDICIÓN ORBE' : 'EMSAY'}<span>DISPONIBLE CADA DOMINGO</span></div><div class="ph"></div>
+<div class="band">EMSAY<span>DISPONIBLE CADA DOMINGO</span></div><div class="ph"></div>
 <div class="l"><div class="t1">RUN</div><div class="t2">SCOOTER</div><div class="k">¿Sabes a dónde lleva?</div><div class="tag">¡RECORRE LA CICLOVÍA SIN FIN!!!</div></div>
-<div class="foot">LA REVISTA SOBRE RUEDAS MÁS ACTUAL</div><div class="adv">JUEGA<b>GRATIS</b>SIN INTERNET</div></body></html>`, 1200, 630, W + 'compartir.png');
-}
+<div class="foot">LA REVISTA SOBRE RUEDAS MÁS ACTUAL</div><div class="adv">JUEGA<b>GRATIS</b>SIN INTERNET</div></body></html>`, 1200, 630, web + 'compartir.png');
 await browser.close(); fs.unlinkSync(root + 'tools/.shot.png');
 // quitar transparencia (RGB puro)
 const PNG = ['icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'favicon.png', 'compartir.png'], APNG = ['icon-only.png', 'icon-foreground.png', 'icon-background.png'];
-execFileSync('python3', ['-I', '-c', `import sys\nfrom PIL import Image\nfor f in sys.argv[1:]:\n  im=Image.open(f).convert('RGB'); im.save(f, optimize=True)`, ...PNG.map(f => web + f), ...PNG.map(f => web + 'orbe/' + f), ...APNG.map(f => root + 'apk/' + f), ...APNG.map(f => root + 'apk/orbe/' + f)]);
-// (2.6) cada edición tiene su manifest y su service worker; las cachés no se pisan y cada una solo guarda sus propios archivos
+execFileSync('python3', ['-I', '-c', `import sys\nfrom PIL import Image\nfor f in sys.argv[1:]:\n  im=Image.open(f).convert('RGB'); im.save(f, optimize=True)`, ...PNG.map(f => web + f), ...APNG.map(f => root + 'apk/' + f)]);
 const sw = pre => `/* Service worker de Run Scooter: guarda el juego para jugar sin internet */
 const CACHE = '${pre}${VERSION}';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon.png', './compartir.png'];
@@ -73,18 +67,10 @@ self.addEventListener('fetch', e => {
   e.respondWith(caches.match(r, { ignoreSearch: true }).then(m => m || fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); } return res; })));
 });
 `;
-const MAN = {
-  original: { name: 'Run Scooter · la ciclovía sin fin', short_name: 'Run Scooter', description: 'Corredor sin fin en 3D por la ciclovía: scooter, bici, skate, patines y monopatín eléctrico. Funciona sin internet.', bg: '#f8ebca', th: '#0e6378', pre: 'run-scooter-v' },
-  orbe: { name: 'Run Scooter · Edición Orbe', short_name: 'Run Orbe', description: 'Run Scooter, Edición Orbe: el mismo corredor sin fin con pedidos con destino y el mapa de los barrios de Orbe. Funciona sin internet.', bg: '#f7f1fb', th: '#2a1a5e', pre: 'run-scooter-orbe-v' }
-};
-for (const [ed, M] of Object.entries(MAN)) {
-  const W = ed === 'orbe' ? web + 'orbe/' : web;
-  fs.writeFileSync(W + 'manifest.webmanifest', JSON.stringify({
-    id: './', name: M.name, short_name: M.short_name, description: M.description,
-    lang: 'es', dir: 'ltr', start_url: './', scope: './', display: 'standalone', orientation: 'portrait', background_color: M.bg, theme_color: M.th, categories: ['games', 'entertainment'],
-    icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]
-  }, null, 1));
-  fs.writeFileSync(W + 'sw.js', sw(M.pre));
-}
-fs.writeFileSync(web + '.nojekyll', '');
-console.log('assets OK', VERSION, fs.readdirSync(web).join(' '), '| orbe:', fs.readdirSync(web + 'orbe').join(' '));
+fs.writeFileSync(web + 'manifest.webmanifest', JSON.stringify({
+  id: './', name: 'Run Scooter · la ciclovía sin fin', short_name: 'Run Scooter', description: 'Corredor sin fin en 3D por la ciclovía: scooter, bici, skate, patines y monopatín eléctrico. Funciona sin internet.',
+  lang: 'es', dir: 'ltr', start_url: './', scope: './', display: 'standalone', orientation: 'portrait', background_color: '#f8ebca', theme_color: '#0e6378', categories: ['games', 'entertainment'],
+  icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]
+}, null, 1));
+fs.writeFileSync(web + 'sw.js', sw('run-scooter-v')); fs.writeFileSync(web + '.nojekyll', '');
+console.log('assets OK', VERSION, fs.readdirSync(web).join(' '));

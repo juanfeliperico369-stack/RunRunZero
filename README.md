@@ -4,20 +4,25 @@ Novela gráfica jugable: la revista **EMSAY** salió en blanco, las palabras se 
 Corredor en 3D con 100 niveles en 10 temporadas, una carrera sin fin, 16 vehículos (de los tenis al jetpack) y 101 estilos.
 Funciona **sin internet**, en un solo `index.html`, sin librerías externas (motor WebGL propio y audio sintetizado).
 
-## Descargas (versión 3.2.1)
+## Descargas (versión 3.3.0)
 
-| Edición | Web | APK Android |
+| | Web | Descarga |
 |---|---|---|
-| **Original** (la idea del autor) | https://juanfeliperico369-stack.github.io/RunRunZero/ | https://juanfeliperico369-stack.github.io/RunRunZero/RunScooter.apk |
-| **Orbe** (pedidos con destino y mapa) | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/ | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/RunScooter-Orbe.apk |
+| **Celular y navegador** | https://juanfeliperico369-stack.github.io/RunRunZero/ | https://juanfeliperico369-stack.github.io/RunRunZero/RunScooter.apk |
 | **PC** (Windows, Mac y Linux) | https://juanfeliperico369-stack.github.io/RunRunZero/oficial/ | [Releases](https://github.com/juanfeliperico369-stack/RunRunZero/releases) |
-| **Anteriores** (3.2.0, 3.1.1, 3.1.0, 3.0.1, 3.0.0, 2.9.0, 2.8.0, 2.7.0, 2.6.0 y 2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
+| **Anteriores** (3.2.1, 3.2.0, 3.1.1, 3.1.0, 3.0.1, 3.0.0, 2.9.0, 2.8.0, 2.7.0, 2.6.0 y 2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
 
-Las dos ediciones son el mismo videojuego con firmas distintas, así que se instalan juntas en el teléfono. Detalles en
+Es un solo juego: la misma partida completa en el navegador, en Android y en el computador. Detalles en
 `docs/proyecto/BIBLIA.md`. Derechos: `AVISO-LEGAL.md` y `docs/legal/`. Seguridad: `SECURITY.md`.
 
+## Novedades 3.3.0 «Un solo juego» (26‑dic‑2026)
+- **Se acaban las dos ediciones.** Hay un juego, una app y una página, en los colores de la revista.
+- **Lo que era de la Edición Orbe ahora es de todos:** pedidos con destino, mapa de 15 barrios y el ancho real de cada vehículo.
+- **Nadie pierde nada:** si jugaste las dos en la web, las partidas se juntan y queda lo mejor de cada una. Los enlaces de Orbe llevan al juego.
+- **Idiomas:** resultados, mapa, regalos, postal y mensaje de compartir ya salen en los diez. Antes tenían frases en español.
+
 ## Novedades 3.2.1 (26‑dic‑2026)
-- El aviso del casco sale en el idioma elegido. Era el único texto del juego que se quedaba en español.
+- El aviso del casco sale en el idioma elegido.
 - Material listo para la ficha de Google Play (`docs/FICHA-GOOGLE-PLAY.md` y `tienda/`).
 
 ## Novedades 3.2.0 «La Prensa» (26‑dic‑2026)

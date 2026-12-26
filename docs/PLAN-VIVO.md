@@ -31,9 +31,10 @@
 | Listo para el lanzamiento | Android 16 (API 36), Capacitor 8, pantalla completa nativa, paquete `.aab` | Completado en el código; faltan los pasos del autor |
 | Planes de lanzamiento, negocio y ganancias | `docs/LANZAMIENTO-3.0.md` y `docs/NEGOCIO-3.0.md`, con un tercer escenario de comunidad pequeña | Completado |
 | Ficha de Google Play (26‑dic) | Ocho capturas, cabecera, ícono, textos en español e inglés y respuestas de los formularios: `docs/FICHA-GOOGLE-PLAY.md` y `tienda/` | Completado |
-| Decidir qué edición va a Google Play | La Original lleva los colores de la revista; la Orbe, morado y magenta. **Recomendada: la Original.** No se puede cambiar después | Del autor |
+| **«Es solo una app con todo», «un solo juego» (26‑dic)** | 3.3.0: las dos ediciones se juntan en una web, una app y una llave. Pedidos, mapa de barrios y ancho por vehículo para todos; las partidas se unen | Completado |
+| Frases sin traducir (26‑dic) | Unas 45 en resultados, mapa, regalos, postal y compartir, corregidas en la 3.3.0. Se encontraron pasando los textos del código por el traductor | Completado; falta la lectura de personas nativas |
 | APK 3.2.0 con firma estable (26‑dic) | Firmada con las llaves nuevas y puesta como descarga principal. El `.aab` de Google Play se entregó al autor | Completado |
-| Llaves de firma nuevas (26‑dic) | Dos llaves RSA 4096, probadas firmando la 3.2.0. Las claves solo las tiene el autor; aquí quedan cifradas (`firma/`) | Completado; crear los dos Secrets es del autor |
+| Llaves de firma nuevas (26‑dic) | Dos llaves RSA 4096, probadas firmando la 3.2.0. Las claves solo las tiene el autor; aquí quedan cifradas (`firma/`) | Completado; crear el Secret `FIRMA_ORIGINAL` es del autor |
 | Auditoría total por otra IA (26‑dic) | `docs/PROMPT-AUDITORIA.md`: código, juego, idiomas, arte, crítica cruda, destino y negocio | Prompt listo; falta que otra IA la haga |
 | Repositorio privado y lo público, público (26‑dic) | `docs/DOS-REPOSITORIOS.md` | Pendiente: el autor decidió hacerlo después de la auditoría |
 | **Plan de comunidad sin contar con nadie** | `docs/COMUNIDAD.md`: de dónde salen los 12 probadores, mensajes, 14 días y videos. El juego muestra el grupo si se llena `comunidad` en `negocio.json` | Completado; ejecutarlo es del autor |

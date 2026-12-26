@@ -1,6 +1,6 @@
 # Plan de lanzamiento de Run Scooter
 
-*26‑dic‑2026, versión 3.2.1. Cada etapa se abre cuando la anterior cumple su meta. Las fechas son la opción más rápida si empiezas esta semana.*
+*26‑dic‑2026, versión 3.3.0. Cada etapa se abre cuando la anterior cumple su meta. Las fechas son la opción más rápida si empiezas esta semana.*
 
 | Etapa | Cuándo | Qué sale | Pasa a la siguiente si… |
 |---|---|---|---|
@@ -19,7 +19,7 @@ En este orden. Lo primero desbloquea lo demás.
 1. **La firma (10 minutos, gratis).** En GitHub, repositorio RunRunZero: *Settings → Secrets and variables → Actions → New repository secret*. Crea `FIRMA_ORIGINAL` y `FIRMA_ORBE` con las dos líneas del archivo privado `CLAVES-SECRETAS.txt`. Guarda copia en dos lugares.
    - **Hazlo antes de subir nada a Play.** Sin eso cada archivo sale con una firma distinta y Play rechaza la segunda versión.
    - Las llaves se renovaron el 26‑dic‑2026: usa solo el archivo de ese día.
-2. **Volver a publicar.** *Actions → Publicar Run Scooter → Run workflow*. Al terminar, abre esa ejecución y baja el artefacto de la edición que vas a subir. Adentro está el archivo `.aab`, que es el que recibe Play.
+2. **Volver a publicar.** *Actions → Publicar Run Scooter → Run workflow*. Al terminar, abre esa ejecución y baja el artefacto `apk-original`. Adentro está el archivo `.aab`, que es el que recibe Play.
 3. **Probar 20 minutos en tu celular**, con la lista de abajo.
 4. **Cuenta de Google Play** en [play.google.com/console](https://play.google.com/console): 25 USD una sola vez, documento y 18 años cumplidos. Elige **personal**.
 5. **Registrar la obra** en la DNDA, en línea y gratis (`docs/legal/DERECHOS-DE-AUTOR.md`).
@@ -38,7 +38,7 @@ En este orden. Lo primero desbloquea lo demás.
 
 ## Etapa 2 · Abrir la prueba en Play, paso a paso
 1. **Crear aplicación:** nombre «Run Scooter», español (Latinoamérica), juego, gratis. *Gratis no se puede cambiar a pago después.*
-2. **Una sola app.** Dos casi iguales pueden pasar por contenido repetido y se quitan reseñas. Recomiendo **la Original** (`com.juanfeliperico.runscooter`), porque lleva los colores de la revista. La Orbe, con mapa de pedidos, sigue en la página. Una vez publicada no se puede cambiar.
+2. **La app** es una sola: `com.juanfeliperico.runscooter`. Ese identificador queda para siempre.
 3. **Contenido de la aplicación:**
    - política de privacidad: `https://juanfeliperico369-stack.github.io/RunRunZero/privacidad/`;
    - anuncios: el juego muestra avisos propios de EMSAY al terminar un nivel. Declara que **sí** contiene anuncios: es lo prudente y ya quedas listo para AdMob;

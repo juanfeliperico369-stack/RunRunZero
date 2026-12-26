@@ -25,6 +25,8 @@ function tr(s, prof = 0) {
     let w; if (r == null && prof < 4) {
       if ((w = /^«([^«»]+)»$/.exec(q))) { const v = tr(w[1], prof + 1); if (v !== w[1]) r = '“' + v + '”'; }
       else if ((w = /^(.+?)(\s*\([\d\s.,/]+\)|\s[+−×]\s?[◉✦]?\s?[\d.,]+)$/u.exec(q))) { const v = tr(w[1], prof + 1); if (v !== w[1]) r = v + w[2]; }
+      else if ((w = /^([^:]+?)(\s◉?\s?[\d.,]+)$/u.exec(q))) { const v = tr(w[1], prof + 1); if (v !== w[1]) r = v + w[2]; }
+      else if ((w = /^¡([^¡!]+)!$/u.exec(q))) { const v = tr(w[1], prof + 1); if (v !== w[1]) r = v + '!'; }
       else if (!q.includes(' · ') && (w = /^([^:]{2,40}): (.+)$/u.exec(q))) { const x = tr(w[1], prof + 1), v = tr(w[2], prof + 1); if (x !== w[1] || v !== w[2]) r = x + ': ' + v; }
     }
     if (r == null && prof < 3 && q.includes('  ✦  ')) r = s.split('  ✦  ').map(x => tr(x, prof + 1)).join('  ✦  ');

@@ -7,7 +7,7 @@
 > propiedad intelectual en Colombia. Las tarifas y los formularios cambian: verifica siempre en la página oficial.
 
 ## 1. Qué es la obra y quién es el titular
-- **Título:** «Run Scooter» (videojuego), con sus ediciones «Original» y «Orbe».
+- **Título:** «Run Scooter» (videojuego).
 - **Titular:** el autor y director creativo, dueño de la cuenta de GitHub `juanfeliperico369-stack` (en los formularios:
   **[NOMBRE LEGAL COMPLETO]** y **[N.º DE DOCUMENTO]**).
   - Esos datos van solo en el formulario, nunca en el repositorio.
@@ -22,7 +22,7 @@
   | Documentos del proyecto: biblia, informes | Obra literaria | `docs/` |
 
 - **Lo nuevo de la 2.7.0 que también es obra tuya:** el diseño de la postal (composición, colores y textos), la silueta del
-  fantasma, el asfalto con parches y las juntas del andén, y la tabla de anchos por vehículo de la Edición Orbe. Si ya
+  fantasma, el asfalto con parches y las juntas del andén, y la tabla de anchos por vehículo. Si ya
   registraste la 2.6.0, registra la 2.7.0 como **obra derivada** (versión nueva) y adjunta `docs/legal/HUELLAS.txt`, que ya trae
   las huellas de la 2.7.0.
 - **Primera publicación comprobable:** 5‑nov‑2026, el primer commit público y la web en GitHub Pages. Sirve para probar la
@@ -49,7 +49,7 @@ La Dirección Nacional de Derecho de Autor (DNDA) registra en línea y **sin cos
 2. **Registro 1 · Soporte lógico (software):** «Run Scooter 2.6.0».
    - **Autor y titular:** tú.
    - **Descripción:** «Videojuego de corredor sin fin en 3D para web y Android, en un solo archivo HTML con motor WebGL
-     propio; ediciones Original y Orbe».
+     propio».
    - **Lenguaje:** JavaScript, HTML y CSS.
    - **Adjunta:**
      - el archivo `web/index.html` (o un ZIP de `src/`);

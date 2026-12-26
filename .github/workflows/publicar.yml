@@ -1,6 +1,6 @@
 name: Publicar Run Scooter (APK + GitHub Pages)
 # (2.6, seguridad) solo main publica · token de solo lectura · acciones fijadas por SHA de 40 caracteres ·
-# las llaves de firma van cifradas en firma/ y su clave vive solo en los Secrets FIRMA_ORIGINAL y FIRMA_ORBE.
+# las llaves de firma van cifradas en firma/ y su clave vive solo en el Secret FIRMA_ORIGINAL. (3.3) un solo juego: una web y una app.
 on:
   push:
     branches: [main]
@@ -20,7 +20,6 @@ jobs:
       matrix:
         include:
           - { ed: original, www: web, id: com.juanfeliperico.runscooter, nombre: Run Scooter, color: '#0e6378', fondo: '#f3efe0', iconos: apk, apk: RunScooter.apk }
-          - { ed: orbe, www: web/orbe, id: com.juanfeliperico.runscooter.orbe, nombre: Run Scooter Orbe, color: '#2a1a5e', fondo: '#f7f1fb', iconos: apk/orbe, apk: RunScooter-Orbe.apk }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -76,10 +75,8 @@ jobs:
         env:
           ED: ${{ matrix.ed }}
           APK: ${{ matrix.apk }}
-          F_ORIGINAL: ${{ secrets.FIRMA_ORIGINAL }}
-          F_ORBE: ${{ secrets.FIRMA_ORBE }}
+          CLAVE: ${{ secrets.FIRMA_ORIGINAL }}
         run: |
-          if [ "$ED" = orbe ]; then CLAVE="$F_ORBE"; else CLAVE="$F_ORIGINAL"; fi; export CLAVE; unset F_ORIGINAL F_ORBE
           BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
           mkdir -p out && U=cap/android/app/build/outputs/apk/release/app-release-unsigned.apk
           cp "$U" "out/sin-firmar-$APK"
@@ -113,18 +110,16 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: apk-original, path: apk-original }
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with: { name: apk-orbe, path: apk-orbe }
-      - name: Armar el sitio (Original en /, Orbe en /orbe/, versiones anteriores en /versiones/)
+      - name: Armar el sitio (el juego en /, versiones anteriores en /versiones/)
         run: |
           VER=$(grep -oE "VERSION = '[0-9.]+'" src/ui.js | grep -oE '[0-9.]+')
           mkdir site && cp -r web/. site/ && touch site/.nojekyll && echo "${{ github.sha }}" > site/version.txt
           [ -d versiones ] && cp -r versiones site/versiones
           mkdir -p site/sin-firmar
           PRU=''
-          for ED in original orbe; do
-            A=$([ $ED = orbe ] && echo RunScooter-Orbe.apk || echo RunScooter.apk); D=$([ $ED = orbe ] && echo site/orbe || echo site)
-            FIJA="versiones/$VER/RunScooter-$ED-$VER.apk"
+          for ED in original; do
+            A=RunScooter.apk; D=site
+            FIJA="versiones/$VER/RunScooter-$VER.apk"
             # la APK firmada con la llave estable manda: la del Secret, o la que el autor dejó firmada en versiones/
             # (2.7, seguridad) una APK con firma temporal NUNCA reemplaza la descarga principal: no actualizaría la que ya está instalada.
             # Sin el Secret, la descarga principal sigue siendo la última APK firmada con la llave estable y la nueva queda en /prueba/.
@@ -132,9 +127,9 @@ jobs:
             elif [ -f "$FIJA" ]; then cp "$FIJA" "$D/$A"; F=estable-versionada
             else
               mkdir -p site/prueba && cp "apk-$ED/$A" "site/prueba/$A"
-              ULT=$(ls versiones/*/RunScooter-$ED-*.apk 2>/dev/null | sort -V | tail -1)
+              ULT=$(ls versiones/*/RunScooter-original-*.apk versiones/*/RunScooter-[0-9]*.apk 2>/dev/null | sort -V | tail -1)
               if [ -n "$ULT" ]; then cp "$ULT" "$D/$A"; F="estable-anterior:$ULT"; else cp "apk-$ED/$A" "$D/$A"; F=temporal; fi
-              [ $ED = orbe ] && PRU=si
+              PRU=si
               echo "::warning::$ED: sin firma estable para $VER; la descarga principal es $F y la nueva está en /prueba/$A"
             fi
             echo "$ED $VER $F" >> site/firma.txt
@@ -143,8 +138,8 @@ jobs:
           done
           # la página oficial dice la verdad: si la APK nueva solo tiene firma temporal, aparece aparte como versión de prueba
           if [ -n "$PRU" ]; then
-            sed -i "s#<!--PRUEBA-->#<li><a href=\"../prueba/RunScooter-Orbe.apk\"><span>Android $VER</span><small>de prueba: se instala aparte de la estable</small></a></li>#" site/oficial/index.html
-            sed -i "s#<!--PRUEBA-->#<li><a href=\"../../prueba/RunScooter-Orbe.apk\"><span>Android $VER</span><small>test build</small></a></li>#" site/oficial/en/index.html
+            sed -i "s#<!--PRUEBA-->#<li><a href=\"../prueba/RunScooter.apk\"><span>Android $VER</span><small>de prueba: se instala aparte de la estable</small></a></li>#" site/oficial/index.html
+            sed -i "s#<!--PRUEBA-->#<li><a href=\"../../prueba/RunScooter.apk\"><span>Android $VER</span><small>test build</small></a></li>#" site/oficial/en/index.html
           fi
       - name: Subir a la rama gh-pages
         env: { TOKEN: "${{ secrets.GITHUB_TOKEN }}", REPO: "${{ github.repository }}", SHA: "${{ github.sha }}" }
@@ -184,11 +179,12 @@ jobs:
             fi
             sleep 10
           done; echo "no publicó a tiempo"; exit 1
-      - name: Verificar las dos ediciones (carga, service worker, sin conexión e instalable)
+      - name: Verificar el juego (carga, service worker, sin conexión e instalable)
         env: { OWNER: "${{ github.repository_owner }}", NAME: "${{ github.event.repository.name }}" }
         run: |
-          for P in "" "orbe/"; do
+          for P in ""; do
             URL="https://$OWNER.github.io/$NAME/$P"
             node tools/verify.mjs "$URL" | tee resultado.json
             { echo '### Verificación de '"$URL"; echo '```json'; cat resultado.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done
+          curl -fsS "https://$OWNER.github.io/$NAME/orbe/" | grep -q "location.replace('../'"   # los enlaces viejos llevan al juego

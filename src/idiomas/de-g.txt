@@ -4,3 +4,47 @@ Blendet beim Spielen die Browserleiste aus
 Die EMSAY-Leser
 Dort erscheinen die Sonntagsrennen und die Seiten, die Leute schreiben. Sag uns auch, was schiefging.
 Zur Gruppe
+{0} von {1} Vierteln entdeckt
+{0} Aufträge
+{0} Besuch
+{0} Besuche
+an einer Ecke abbiegen
+Jedes neue Viertel bringt ◉ {0}. Der Auftrag nennt das Ziel: Achte an den Ecken auf die markierte Straße.
+Geschenk
+Neue Erfolge:
+Power-up
+Ich habe {0} m im Tagesrennen von Run Scooter geschafft! Schlägst du mich heute? Mein Herausforderungscode:
+Ich habe {0} Punkte, {1} m und {2} Lieferungen in Run Scooter geschafft! Schlägst du mich?
+Spiel Run Scooter, den endlosen Radweg!
+Der endlose Radweg
+Ende der Ausgabe Nr. {0}
+Viertel-Aufträge
+Rennen geschafft
+Herausforderung geschafft! {0} m
+Die Herausforderung war {0} m: Dir fehlten {1} m.
+Dein Herausforderungscode heute:
+teile ihn und deine Freunde fahren gegen deine {0} m
+Gewonnene Duelle: {0}
+neue Bestleistung!
+Ziel: {0} m
+Neue Seiten: {0}.
+Lies sie unter „Seiten“.
+Geschaffte Aufgaben: {0}
+deine beste Runde!
+dein maximaler Stil erreicht ×{0}
+In der Freizone gibt es keine Polizei, keine Rivalen und keine Lieferungen: nur dich, die Rampen, die Geländer und die Beschleuniger.
+Keine Polizei, keine Rivalen, keine Lieferungen
+Schlägst du mich?
+Dein heutiger Geist ist jetzt diese Fahrt: Fahr das Tagesrennen noch einmal, um ihn zu schlagen.
+Fitness wächst nur zu Fuß oder mit muskelbetriebenen Fahrzeugen.
+Fähigkeit bereits gelernt
+−{0} % Atem
+dein Mentor
+◉ {0} an {s} für „{s}“ zahlen?
+Tag
+Serie
+Bezahlen
+Abholen
+Gefallen einlösen
+Postkarte teilen
+Läufe speichern

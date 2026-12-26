@@ -9,7 +9,7 @@
 No hiciste este juego, no le debes nada a nadie y tu nombre va en el informe. El autor es una sola persona, sin equipo ni presupuesto, y está a punto de lanzarlo. Te pide la verdad completa, aunque duela. Un elogio que no puedas demostrar le hace daño; una crítica que no puedas demostrar, también.
 
 **Repositorio:** `juanfeliperico369-stack/RunRunZero`, rama `main`. **Es público: lo que escribas lo puede leer cualquiera.**
-**Juego publicado:** https://juanfeliperico369-stack.github.io/RunRunZero/orbe/ (Edición Orbe) y https://juanfeliperico369-stack.github.io/RunRunZero/ (Original).
+**Juego publicado:** https://juanfeliperico369-stack.github.io/RunRunZero/
 **Escribe todo en español de Colombia, claro y sin tecnicismos innecesarios.** El autor no es programador de oficio.
 
 ## 1. Reglas

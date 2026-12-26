@@ -8,7 +8,7 @@ const N = +(process.argv[2] || 100), maxT = +(process.argv[3] || 240);
 const vehs = ctx.__sim.VEH.map(v => v.id); const res = []; let errs = 0, bad = 0; const causes = {};
 const t0 = Date.now();
 for (let i = 0; i < N; i++) {
-  let r; try { r = ctx.__sim.simulate({ seed: 1000 + i * 7919, veh: vehs[i % vehs.length], maxT, skill: 1, boost: i % 2 === 0, pet: i % 3 === 0, fit: 20 + (i * 13) % 80, ruta: i % 4 === 3, ped: i % 4 === 1, hb: i % 2 === 1 }); }   /* 1 de cada 4: la carretera de la nada (C-R40); 1 de cada 4 con pedidos (Orbe); la mitad con hitbox por vehículo (Orbe, 2.7) */
+  let r; try { r = ctx.__sim.simulate({ seed: 1000 + i * 7919, veh: vehs[i % vehs.length], maxT, skill: 1, boost: i % 2 === 0, pet: i % 3 === 0, fit: 20 + (i * 13) % 80, ruta: i % 4 === 3, ped: i % 4 !== 0, hb: 1 }); }   /* 1 de cada 4: la carretera de la nada (C-R40); 1 de cada 4 sin pedidos, como la carrera del día */
   catch (e) { console.log('EXCEPCIÓN seed', i, e.stack); errs++; continue; }
   res.push(r); errs += r.errs.length; bad += r.bad; causes[r.cause] = (causes[r.cause] || 0) + 1;
   if (r.errs.length) console.log('ERR', r.seed, r.errs);

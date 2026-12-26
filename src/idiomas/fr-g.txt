@@ -4,3 +4,47 @@ Cache la barre du navigateur pendant la partie
 Les lecteurs d’EMSAY
 C’est là que sortent les défis du dimanche et les pages écrites par les gens. Dis-nous aussi ce qui a raté.
 Rejoindre le groupe
+Tu as découvert {0} quartiers sur {1}
+{0} commandes
+{0} visite
+{0} visites
+tourne à un carrefour
+Chaque nouveau quartier rapporte ◉ {0}. La commande indique où aller : aux carrefours, cherche la rue marquée.
+Cadeau
+Nouveaux succès :
+Pouvoir
+J'ai atteint {0} m dans la course du jour de Run Scooter ! Tu me bats aujourd'hui ? Mon code de défi :
+J'ai fait {0} points, {1} m et {2} livraisons dans Run Scooter ! Tu me bats ?
+Joue à Run Scooter, la piste cyclable sans fin !
+La piste cyclable sans fin
+Fin de l'édition nº {0}
+Commandes de quartier
+Course réussie
+Défi relevé ! {0} m
+Le défi était de {0} m : il te manquait {1} m.
+Ton code de défi du jour :
+partage-le et tes amis courront contre tes {0} m
+Duels gagnés : {0}
+nouveau record !
+objectif : {0} m
+Nouvelles pages : {0}.
+Lis-les dans Pages.
+Défis réussis : {0}
+ta meilleure session !
+ton style maximal atteint ×{0}
+Dans la zone libre, pas de police, de rivaux ni de livraisons : juste toi, les rampes, les barres et les accélérateurs.
+Ni police, ni rivaux, ni livraisons
+Tu me bats ?
+Ton fantôme du jour est maintenant ce parcours : refais la course du jour pour le battre.
+La forme ne progresse qu'à pied ou avec des véhicules à force humaine.
+Tu as déjà appris sa compétence
+−{0} % de souffle
+ton mentor
+Payer ◉ {0} à {s} pour « {s} » ?
+Jour
+Série
+Payer
+Récupérer
+Récupérer la faveur
+Partager la carte
+Enregistrer les parties
