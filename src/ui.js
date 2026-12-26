@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let fmtL = '', fmtF = null; const fmt = n => { const l = LOC(); if (l !== fmtL) { fmtL = l; fmtF = new Intl.NumberFormat(l); } return fmtF.format(Math.round(n)); };   /* (3.1) el formateador se guarda: se usa en cada cuadro */
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const VERSION = '3.2.0', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
+const VERSION = '3.2.1', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
 const MREW = [100, 200, 350, 550, 800], MXP = [150, 300, 500, 800, 1200], DAILY = [100, 150, 200, 's1', 300, 400, 's3'];
 
 const SV = {
@@ -244,7 +244,7 @@ const UI = {
     if (m !== H.m) { H.m = m; $('hMult').textContent = m; }
     const pw = [['magnet', 'IMÁN', '#cf5a2e'], ['turbo', 'TURBO', '#d9a52f'], ['x2', '×2', '#b5402f'], ['glide', 'PARAGUAS', '#8fae7d']].filter(p => P[p[0]] > 0);
     const pk = pw.map(p => p[0]).join() + (P.shield ? 'S' : '');
-    if (pk !== H.pk) { H.pk = pk; $('hPow').innerHTML = pw.map(p => `<div class="pw" style="--c:${p[2]}"><span>${p[1]}</span><i><b id="pb-${p[0]}"></b></i></div>`).join('') + (P.shield ? '<div class="pw" style="--c:#6f9fa8"><span>CASCO ✔</span></div>' : ''); }
+    if (pk !== H.pk) { H.pk = pk; $('hPow').innerHTML = pw.map(p => `<div class="pw" style="--c:${p[2]}"><span>${p[1]}</span><i><b id="pb-${p[0]}"></b></i></div>`).join('') + (P.shield ? '<div class="pw" style="--c:#6f9fa8"><span>✔ CASCO</span></div>' : ''); }
     for (const p of pw) { const el = $('pb-' + p[0]); if (el) el.style.width = (P[p[0]] / g.dur[p[0]] * 100).toFixed(1) + '%'; }
     $('hStum').hidden = !(P.stumble > 0 && P.alive);
   },

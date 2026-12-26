@@ -1,6 +1,6 @@
 # Plan de lanzamiento de Run Scooter
 
-*26‑dic‑2026, versión 3.2.0. Cada etapa se abre cuando la anterior cumple su meta. Las fechas son la opción más rápida si empiezas esta semana.*
+*26‑dic‑2026, versión 3.2.1. Cada etapa se abre cuando la anterior cumple su meta. Las fechas son la opción más rápida si empiezas esta semana.*
 
 | Etapa | Cuándo | Qué sale | Pasa a la siguiente si… |
 |---|---|---|---|
@@ -19,7 +19,7 @@ En este orden. Lo primero desbloquea lo demás.
 1. **La firma (10 minutos, gratis).** En GitHub, repositorio RunRunZero: *Settings → Secrets and variables → Actions → New repository secret*. Crea `FIRMA_ORIGINAL` y `FIRMA_ORBE` con las dos líneas del archivo privado `CLAVES-SECRETAS.txt`. Guarda copia en dos lugares.
    - **Hazlo antes de subir nada a Play.** Sin eso cada archivo sale con una firma distinta y Play rechaza la segunda versión.
    - Las llaves se renovaron el 26‑dic‑2026: usa solo el archivo de ese día.
-2. **Volver a publicar.** *Actions → Publicar Run Scooter → Run workflow*. Al terminar, abre esa ejecución y baja `apk-orbe`. Adentro está el archivo `.aab`, que es el que recibe Play.
+2. **Volver a publicar.** *Actions → Publicar Run Scooter → Run workflow*. Al terminar, abre esa ejecución y baja el artefacto de la edición que vas a subir. Adentro está el archivo `.aab`, que es el que recibe Play.
 3. **Probar 20 minutos en tu celular**, con la lista de abajo.
 4. **Cuenta de Google Play** en [play.google.com/console](https://play.google.com/console): 25 USD una sola vez, documento y 18 años cumplidos. Elige **personal**.
 5. **Registrar la obra** en la DNDA, en línea y gratis (`docs/legal/DERECHOS-DE-AUTOR.md`).
@@ -38,14 +38,14 @@ En este orden. Lo primero desbloquea lo demás.
 
 ## Etapa 2 · Abrir la prueba en Play, paso a paso
 1. **Crear aplicación:** nombre «Run Scooter», español (Latinoamérica), juego, gratis. *Gratis no se puede cambiar a pago después.*
-2. **Una sola app, la Edición Orbe** (`com.juanfeliperico.runscooter.orbe`). Dos casi iguales pueden pasar por contenido repetido y se quitan reseñas. La Original sigue en la web.
+2. **Una sola app.** Dos casi iguales pueden pasar por contenido repetido y se quitan reseñas. Recomiendo **la Original** (`com.juanfeliperico.runscooter`), porque lleva los colores de la revista. La Orbe, con mapa de pedidos, sigue en la página. Una vez publicada no se puede cambiar.
 3. **Contenido de la aplicación:**
    - política de privacidad: `https://juanfeliperico369-stack.github.io/RunRunZero/privacidad/`;
    - anuncios: el juego muestra avisos propios de EMSAY al terminar un nivel. Declara que **sí** contiene anuncios: es lo prudente y ya quedas listo para AdMob;
    - público: **13 años en adelante**;
    - seguridad de los datos: hoy no recoge nada. Al conectar AdMob hay que cambiarlo;
    - clasificación: responde el cuestionario con la verdad. Hay choques de caricatura, sin sangre.
-4. **Ficha:** ícono, imagen de cabecera, al menos cuatro capturas y los textos.
+4. **Ficha:** todo está en `docs/FICHA-GOOGLE-PLAY.md` y `tienda/`: imágenes, textos y respuestas de los formularios.
 5. **Pruebas → Prueba cerrada → Crear versión.** Sube el `.aab`, acepta la firma de Google y elige Colombia más los países de tus probadores.
 6. **Probadores → Grupos de Google.** Pega el correo del grupo. Copia el enlace de participación y mándalo.
 7. **Espera la revisión**, que puede tardar días. **Los 14 días cuentan desde que cada persona se inscribe**, no desde que subes el archivo.
@@ -77,4 +77,5 @@ Google hace tres grupos de preguntas ([lista oficial](https://support.google.com
 - **Lo que se conoce:** hay que juntar listas de deseados antes de vender.
 - **Lo poco conocido:** esa lista se llena sobre todo con una demo en Next Fest, y a cada juego le toca **una sola vez**. Hay que llegar con la página lista y la demo pulida.
 - La página debe estar publicada al menos dos semanas antes de vender. Confirma los plazos al abrir la cuenta.
+- Steam pregunta si se usó inteligencia artificial para hacer el juego. Responde la verdad: se usó.
 - **Idiomas:** inglés 36,8 %, chino simplificado 23,4 %, ruso 10,1 % y español 4,2 % ([Steam, abril de 2026](https://ixbt.games/en/news/2026/05/03/valve-nazvala-samye-populiarnye-videokarty-steam-v-aprele-2026-goda-i-podtverdila-vazhnost-russkoi-lokalizatsii.html)). El juego trae los cuatro, pero **ninguna persona nativa ha leído el chino ni el ruso**.
