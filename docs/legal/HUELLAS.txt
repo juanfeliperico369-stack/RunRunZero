@@ -1,7 +1,7 @@
 Run Scooter · huellas SHA-256 de la obra
 Versión 3.2.0 · generado 2026-12-26
 Titular: el autor, cuenta de GitHub juanfeliperico369-stack (ver AVISO-LEGAL.md)
-Huella del conjunto (sha256 de esta lista): 872720ba7d6d1776b78eb5fd7e16fc4c82b1220999687e40b3d9e774bccdc5ef
+Huella del conjunto (sha256 de esta lista): f311ffffd23e14843b2122e4400e6c5431168797792533ec357c676c9afa5285
 
 d7fb4280f52f15a955cb49d5961b42a4628ee2180f1b5588a49eaa7da06cd532  AVISO-LEGAL.md
 41297f3aed4f84aa08de5daa0ecefea17ca398566ca794b351db061f2bb52df6  README.md
@@ -110,7 +110,7 @@ dbfeded9fee101f16f31f9893f3550f0bf48b079e48167f0052581e73dc00530  src/tienda.js
 10a04a8fe092214093628351136c9b9604785fd455987b93189bbf1849c7e3db  src/trazo.js
 d327339c9a7b8bb641404396c67e4f21f8e6a6217c109e9ac43482ac8ad295f8  src/ui.js
 f0cff4fbd2efa02a3b09666c161390fe0ccd4175a4aa2acb15581a6a58db60ae  tools/android/MainActivity.java
-813f2654b4ddeaeaf2dde56b76f07e32b26136c9622b1e1cf137fb188b90ef5f  tools/assets.mjs
+92d1bc2d7b1b100d77c68a4e5b909e81817467c6853a6eec30aaf751fed9bba1  tools/assets.mjs
 7ec86a96762a899c4ef26c13b1d9193ef87657f86be8883d83f5797d92809043  tools/bot.mjs
 883e741455979c48c510b6840da4b69bb3abd50e1208e7fb8d438fd29ca08fcc  tools/build.mjs
 c4192fe5c65c4a1c33acde5d266f5859ffc363cc92757f73b4a627b8e79bfb8b  tools/campana.mjs
@@ -124,7 +124,7 @@ aa4633daa5c745721af6b9f5a9c8bab8982271f91af3dbf515b46c5545c509a6  tools/letra/fu
 60613fdb3cf2942664145d0961abb4acef254ce2aec9b29127dc2d02dac7bd06  tools/letra/gubia.py
 5b5574e9b5437b38b81f3b868a6a7ba11f5b5f98e049aa628e49a749e2ff2273  tools/mercado-sim.mjs
 7e7997f1cbae2a2500a2705726e99a9b73293339b6d947a7bd66a6eb8ab79b28  tools/negocio-sim.mjs
-bed0ef10a6d2a5f4e9c12e6f5c652cd7942d20ecb8ce9eec9860b4290b6521b2  tools/pagina.mjs
+ae3f6dfab954bddf772f77060cb78f9867c1a66c95003622d958b52a6c586f8e  tools/pagina.mjs
 748260e3c0159b340659e7723b214fa510a00f2d4e6fb52fc0e60ec68eadf825  tools/sim.mjs
 b2803aab12b4be5b1db026062ba8fe0decb245cf6a79d17d55ab98e8fb9b2bae  tools/verify.mjs
 a061a5a6de7da5af733b838093ea61f0a4c9048f910042f2ea8517d27604956c  versiones/2.5.1/RunScooter-2.5.1.apk
@@ -159,6 +159,6 @@ a25667082bba699629d13ac27585c0dd8da67abdc128a67434bc1478b54ba866  versiones/3.1.
 85ed0243f0f972c7adf16416e42323363659b04b8c34c88b0f2d4e69cada75a6  versiones/3.2.0/RunScooter-orbe-3.2.0.html
 9e3bf175c4e22de3b44c7bb5785bb31f659a38ef968d96083cc142fc235297c8  versiones/3.2.0/RunScooter-original-3.2.0.html
 be3c7a2b184943254bda6b7642a504015c33ffdb49dbeea3ed63d56d617bc6e6  versiones/3.2.0/SHA256SUMS.txt
-dbd28c4e3b84535a3aa655ca21e81fbbdba5444e2eff912e481191337fa257b2  versiones/index.html
+327733f82ae9bd0c2a21407355d2b3bcbc91407a5265a83c0f6fc18285b8315d  versiones/index.html
 9e3bf175c4e22de3b44c7bb5785bb31f659a38ef968d96083cc142fc235297c8  web/index.html
 85ed0243f0f972c7adf16416e42323363659b04b8c34c88b0f2d4e69cada75a6  web/orbe/index.html
