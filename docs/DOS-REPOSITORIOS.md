@@ -9,9 +9,11 @@
 | Publica | No: sus flujos de publicación están apagados | Sí: web, APK y programas de PC |
 | Secrets de firma | No los necesita | `FIRMA_ORBE` y `FIRMA_ORIGINAL` |
 
+> **Orden decidido por el autor (26‑dic): primero la auditoría completa, después la mudanza.** El privado todavía no existe.
+
 ## Pasos
-1. **Copia completa al privado.** No toca nada del público.
-2. **La auditoría** se hace en el privado (`docs/PROMPT-AUDITORIA.md`).
+1. **La auditoría** se hace en RunRunZero (`docs/PROMPT-AUDITORIA.md`).
+2. **Copia completa al privado.** No toca nada del público.
 3. **Limpiar el público:** sacar de `main` el código fuente, los planes, la historia por escribir y lo heredado de otros proyectos. **Espera el sí del autor**, porque cambia lo que ve todo el mundo y cómo se arman los programas de PC. Antes hay que:
    - hacer que `pc.yml` arme los programas con el juego ya compilado;
    - hacer que Motor City importe Run Scooter desde el repositorio privado;

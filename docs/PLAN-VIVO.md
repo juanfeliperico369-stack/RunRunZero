@@ -33,7 +33,7 @@
 | APK 3.2.0 con firma estable (26‑dic) | Firmada con las llaves nuevas y puesta como descarga principal. El `.aab` de Google Play se entregó al autor | Completado |
 | Llaves de firma nuevas (26‑dic) | Dos llaves RSA 4096, probadas firmando la 3.2.0. Las claves solo las tiene el autor; aquí quedan cifradas (`firma/`) | Completado; crear los dos Secrets es del autor |
 | Auditoría total por otra IA (26‑dic) | `docs/PROMPT-AUDITORIA.md`: código, juego, idiomas, arte, crítica cruda, destino y negocio | Prompt listo; falta que otra IA la haga |
-| Repositorio privado y lo público, público (26‑dic) | `docs/DOS-REPOSITORIOS.md`. Copia completa en `RunScooter-Privado` | En proceso: limpiar el público espera el sí del autor |
+| Repositorio privado y lo público, público (26‑dic) | `docs/DOS-REPOSITORIOS.md` | Pendiente: el autor decidió hacerlo después de la auditoría |
 | **Plan de comunidad sin contar con nadie** | `docs/COMUNIDAD.md`: de dónde salen los 12 probadores, mensajes, 14 días y videos. El juego muestra el grupo si se llena `comunidad` en `negocio.json` | Completado; ejecutarlo es del autor |
 
 ### Pedido del 25‑dic (tarde) · 3.1.0 «La Gubia»
