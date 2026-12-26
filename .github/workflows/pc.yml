@@ -13,6 +13,7 @@ permissions:
 concurrency: { group: "pc-${{ inputs.canal || 'gratis' }}", cancel-in-progress: false }
 jobs:
   armar:
+    if: github.repository == 'juanfeliperico369-stack/RunRunZero'   # la copia privada no publica ni gasta minutos
     name: ${{ matrix.so }}
     runs-on: ${{ matrix.so }}
     timeout-minutes: 30
