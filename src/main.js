@@ -34,23 +34,23 @@ function ghostAt(gh, t) { const f = t / GH.dt, i = Math.floor(f); if (i < 0 || i
 const RETO_A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 const dayNum = (k = dayKey()) => { const [y, m, d] = k.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
 const retoChk = v => { let h = 2166136261; for (let i = 0; i < 3; i++) h = Math.imul(h ^ ((v >>> (i * 8)) & 255), 16777619); return (h ^ (h >>> 13)) & 127; };
-function retoCode(dist, ed) {
-  const v = ((dayNum() & 511) << 14) | (clamp(Math.floor(dist / 10), 0, 8191) << 1) | (ed ? 1 : 0); let n = v * 128 + retoChk(v), s = '';
+function retoCode(dist) {
+  const v = ((dayNum() & 511) << 14) | (clamp(Math.floor(dist / 10), 0, 8191) << 1); let n = v * 128 + retoChk(v), s = '';
   for (let i = 0; i < 6; i++) { s = RETO_A[n & 31] + s; n = Math.floor(n / 32); } return s;
 }
-function retoRead(txt) {   /* devuelve { d, ed } si el código es de hoy, o { err } con el motivo */
+function retoRead(txt) {   /* devuelve { d } si el código es de hoy, o { err } con el motivo */
   const c = String(txt || '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 12);
   if (!/^[2-9A-HJ-NP-Z]{6}$/.test(c)) return { err: 'El código tiene 6 letras y números (sin 0, 1, I ni O)' };
   let n = 0; for (const ch of c) n = n * 32 + RETO_A.indexOf(ch);
   const v = Math.floor(n / 128); if (retoChk(v) !== n % 128) return { err: 'Ese código no es válido: revisa las letras' };
   if ((v >>> 14) !== (dayNum() & 511)) return { err: 'Ese reto era de otro día: la carrera del día cambia cada día' };
   const d = ((v >>> 1) & 8191) * 10; if (d < 10) return { err: 'Ese reto no tiene distancia: pide otro código' };
-  return { d, ed: v & 1 };
+  return { d };
 }
 function retoAccept(txt) {
   const r = retoRead(txt); if (r.err) { UI.toast(r.err, 'm'); return false; }
-  SV.S.reto = { day: dayKey(), d: r.d, ed: r.ed }; SV.save();
-  UI.toast('🎯 Reto aceptado: ' + fmt(r.d) + ' m' + (r.ed !== (EDICION === 'orbe' ? 1 : 0) ? ' (de la ' + (r.ed ? 'Edición Orbe' : 'Edición Original') + ')' : '') + ' · juega ★ Carrera del día', 'g'); return true;
+  SV.S.reto = { day: dayKey(), d: r.d }; SV.save();
+  UI.toast('🎯 Reto aceptado: ' + fmt(r.d) + ' m · juega ★ Carrera del día', 'g'); return true;
 }
 const daySeed = () => { let h = 2166136261; for (const c of 'RS' + dayKey()) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 function startRun(ch, free, ruta, niv) {
@@ -62,10 +62,10 @@ function startRun(ch, free, ruta, niv) {
   const NO = ({ seed: ch ? daySeed() : (Math.random() * 4294967295) >>> 0, veh: S.veh, up: upDe(), mult: 1 + 0.25 * rankOf(S.xp), cluesLeft: S.abierto ? 0 : STORY.length - S.clues, letters: (S.word.day !== dayKey() ? (S.word = { day: dayKey(), got: '', done: S.word.done || 0, doneDay: S.word.doneDay || '' }, 'EMSAY') : S.word.doneDay === dayKey() ? '' : 'EMSAY'.slice(S.word.got.length)), tut: S.tut === 1, pet: S.cos.mascota && S.cos.mascota !== 'm0', fit: S.fit, inj: S.inj, perks: perksOf(S), skill: S.skill, rivLv: rankOf(S.xp), evt: evToday().id, vup: vupDe(S.veh) });
   if (lastFree) { const nx = MENT.find(m => CLASE[m.id] && !S.clases[m.id]), cl = nx ? nx.id : MENT[dayNum() % MENT.length].id; Object.assign(NO, { free: 1, tut: false, letters: '', cluesLeft: 0, clase: cl }); }   /* (2.9) clase del mentor */
   if (lastRuta) NO.ruta = 1;
-  if (EDICION === 'orbe') NO.hb = 1;   /* (2.7) Edición Orbe: cada vehículo con su ancho */
-  if (EDICION === 'orbe' && !lastCh && !lastFree) NO.ped = 1;   /* Edición Orbe: pedidos con destino */   /* C‑R40: la carretera de la nada (costa, desierto, nevado y bosque de lagos) */
+  NO.hb = 1;   /* cada vehículo choca con su ancho real */
+  if (!lastCh && !lastFree) NO.ped = 1;   /* pedidos con destino */   /* C‑R40: la carretera de la nada (costa, desierto, nevado y bosque de lagos) */
   const LV = lastNiv ? nivOpts(lastNiv, NO) : null; nivClima(LV);
-  G = newGame(NO); if (LV) { nivArranca(G, LV); if (LV.giro.pr) RN.setPlayer(cosCfg(S), LV.giro.pr); } if (EDICION === 'orbe' && !lastFree) mapVisit(G.zt[0].z); $('pEnd').hidden = !lastFree; $('hDrill').hidden = true; $('hCorner').hidden = true;
+  G = newGame(NO); if (LV) { nivArranca(G, LV); if (LV.giro.pr) RN.setPlayer(cosCfg(S), LV.giro.pr); } if (!lastFree) mapVisit(G.zt[0].z); $('pEnd').hidden = !lastFree; $('hDrill').hidden = true; $('hCorner').hidden = true;
   if (!LV || LV.giro.ev) setTimeout(() => { if (mode === 'play') { const E = LV ? EVT.find(e => e.id === LV.giro.ev) : evToday(); UI.toast('📅 ' + (LV ? '' : 'HOY: ') + E.name + ' · ' + E.desc, 'g'); } }, 900);
   if (ch) { G.race = 1; G.nextRiv = 260; G.rec = { a: [], n: 0 }; G.ghost = ghostLoad(); const RT = S.reto; if (RT && RT.day === dayKey() && RT.d > 0) { G.reto = { d: clamp(+RT.d || 0, 0, 81910), ok: 0 }; setTimeout(() => { if (mode === 'play' && G && G.reto) UI.toast('🎯 Reto de un amigo: llega a ' + fmt(G.reto.d) + ' m', 'g'); }, 6200); } if (G.ghost) setTimeout(() => { if (mode === 'play') UI.toast('👻 Tu fantasma de hoy llegó a ' + fmt(G.ghost.d) + ' m · ¡pásalo!', 'g'); }, 4200); }
   $('enL').textContent = ENL[G.veh.kind]; $('bBrake').classList.remove('hit');
@@ -108,7 +108,7 @@ function events(g) {
       case 'stumble': AU.sfx('stumble'); vib(40); break;
       case 'crash': AU.sfx('crash'); vib([60, 40, 90]); break;
       case 'power': AU.sfx('power'); UI.toast({ magnet: '∩ IMÁN', turbo: '⚡ TURBO', x2: '×2 PUNTOS', shield: '⛑ CASCO PROTECTOR', glide: '☂ PARAGUAS PLANEADOR: ¡a volar!' }[e.a] || 'PODER', 'g'); break;
-      case 'zone': UI.banner(e.a.ed, e.a.z); AU.sfx('zone'); AU.zone = e.a.ed; if (play && EDICION === 'orbe' && !g.free) mapVisit(e.a.z); break;
+      case 'zone': UI.banner(e.a.ed, e.a.z); AU.sfx('zone'); AU.zone = e.a.ed; if (play && !g.free) mapVisit(e.a.z); break;
       case 'dest': if (g.t > 1) UI.toast('📦 Nuevo pedido: llévalo a ' + ZONES[e.a].name, 'g'); else setTimeout(() => { if (mode === 'play') UI.toast('📦 Pedido: llévalo a ' + ZONES[e.a].name + ' · en las esquinas busca 📦', 'g'); }, 1800); break;
       case 'pedido': AU.sfx('rank'); vib(30); S.orbe.ped++; UI.pop('📦 ¡Pedido entregado en ' + zShort(ZONES[e.a.z]) + '! +' + fmt(e.a.pts) + ' · ◉ +30'); break;
       case 'turn': AU.sfx('near'); vib(25); UI.bsub = (e.a.dir < 0 ? '↰ ' : '↱ ') + (e.a.n === 1 ? 'callejón de 1 carril' : 'calle de 2 carriles'); break;
@@ -124,7 +124,7 @@ function events(g) {
         AU.sfx('gift'); const a = e.a;
         if (a.k === 'coins' || a.k === 'big') UI.toast('🎁 REGALO: ◉ ' + a.a + ' monedas', 'm');
         else if (a.k === 'star') UI.toast('🎁 REGALO: ✦ 1 estrella', 'm');
-        else if (a.k === 'power') UI.toast('🎁 REGALO: poder ' + a.a.toUpperCase(), 'm');
+        else if (a.k === 'power') UI.toast('🎁 REGALO: ' + ({ magnet: 'Imán', turbo: 'Turbo', x2: '×2 puntos', shield: 'Casco protector', glide: 'Paraguas' }[a.a] || 'Poder'), 'm');
         else if (a.k === 'cos') {
           const pool = Object.values(COSI).filter(c => !S.ownedCos[c.id] && !c.st && !c.e && (c.p || 0) <= 3000);
           if (pool.length) { const c = pool[Math.floor(Math.random() * pool.length)]; S.ownedCos[c.id] = 1; UI.toast('🎁 COSMÉTICO NUEVO: ' + c.name, 'm'); }
@@ -211,11 +211,11 @@ function endRun(gano) {
   if (g.ch) {
     const d = dayKey(); if (S.ch.day !== d) { S.ch.day = d; S.ch.best = 0; }
     const nb = g.p.s > S.ch.best; S.ch.best = Math.max(S.ch.best, Math.floor(g.p.s));
-    if (g.p.s >= 1500 && S.ch.rew !== d) { S.ch.rew = d; S.stars += 2; extra += '<div class="badge">★ CARRERA SUPERADA: +✦ 2</div>'; }
-    const code = g.p.s >= 10 ? retoCode(g.p.s, EDICION === 'orbe') : ''; g.retoCode = code;
+    if (g.p.s >= 1500 && S.ch.rew !== d) { S.ch.rew = d; S.stars += 2; extra += '<div class="badge">★ CARRERA SUPERADA · +✦ 2</div>'; }
+    const code = g.p.s >= 10 ? retoCode(g.p.s) : ''; g.retoCode = code;
     if (g.reto) extra += g.reto.ok ? `<div class="badge">🎯 ¡RETO SUPERADO! ${fmt(g.reto.d)} m</div>` : `<p>🎯 El reto era ${fmt(g.reto.d)} m: te faltaron ${fmt(g.reto.d - g.p.s)} m.</p>`;
     if (code) extra += `<p class="reto">🎯 Tu código de reto de hoy: <b>${code}</b> · compártelo y tus amigos corren contra tus ${fmt(Math.floor(g.p.s / 10) * 10)} m</p>`;
-    extra += `<p><b>Carrera del día:</b> ${g.duels} duelo(s) ganado(s) · ${nb ? '¡nuevo mejor! ' : ''}${fmt(S.ch.best)} m · meta 1.500 m</p>`;
+    extra += `<p><b>Carrera del día</b> · Duelos ganados: ${g.duels} · ${nb ? '¡nuevo mejor! · ' : ''}${fmt(S.ch.best)} m · meta: 1.500 m</p>`;
     if (g.rec && g.rec.n > 2 && g.p.s > (S.ghost.day === d ? S.ghost.d : 0)) { ghostRec(g); S.ghost = { day: d, d: Math.floor(g.p.s), p: g.rec.a.join(',') }; extra += '<p>👻 Tu fantasma de hoy ya es este recorrido: vuelve a correr la carrera del día para ganarle.</p>'; }
   }
   if (rk1 > rk0) { S.coins += 250 * rk1; S.stars += 1 + Math.floor(rk1 / 3); extra += `<div class="badge">¡NUEVO RANGO: ${esc(RANKS[rk1])}!</div><p>Premio: ◉ ${250 * rk1} · ✦ ${1 + Math.floor(rk1 / 3)} · puntos ×${(1 + 0.25 * rk1).toFixed(2)}</p>`; AU.sfx('rank'); }
@@ -226,10 +226,10 @@ function endRun(gano) {
   $('oBadge').innerHTML = rec ? '<span class="badge">★ ¡NUEVO RÉCORD!</span>' : recD ? '<span class="badge">★ ¡RÉCORD DE DISTANCIA!</span>' : '';
   $('oStats').innerHTML = `<div class="kv"><span>Puntos</span><b>${fmt(g.score)}</b><span>Distancia</span><b>${fmt(g.p.s)} m</b><span>Monedas</span><b>◉ ${fmt(g.coinsRun)}</b><span>Edición alcanzada</span><b>Nº ${g.edition + 1}</b><span>Entregas · perfectas</span><b>✉ ${g.deliv} · ${g.perf}</b><span>Semáforos · duelos · rozadas</span><b>${g.civic} · ${g.duels} · ${g.near}</b><span>Trucos · Furgones</span><b>${g.tricks} · ${g.trucks}</b><span>XP ganada</span><b>+${fmt(xp)}</b><span>Mejor</span><b>${fmt(S.best)}</b></div>`;
   const tip = TIPS[Math.floor(Math.random() * TIPS.length)];
-  extra += (g.clues ? `<p><b>📰 ${g.clues} página(s) nueva(s).</b> Léelas en Historia.</p>` : '') + `<p style="font-family:var(--fs);font-style:italic"><span>Te tumbó ${esc(g.cause || 'el destino')}.</span> <span>Consejo: ${esc(tip)}</span></p>`;
-  extra += `<p><b>Físico</b> ${f0.toFixed(1)} → ${S.fit.toFixed(1)} · <b>Habilidad</b> ${k0.toFixed(1)} → ${S.skill.toFixed(1)}${hum ? '' : ' <small>(el físico solo crece a pie o con vehículos de fuerza)</small>'}</p>`;
+  extra += (g.clues ? `<p><b>📰 Páginas nuevas: ${g.clues}.</b> Léelas en Páginas.</p>` : '') + `<p style="font-family:var(--fs);font-style:italic"><span>Te tumbó ${esc(g.cause || 'el destino')}.</span> <span>Consejo: ${esc(tip)}</span></p>`;
+  extra += `<p><b>Físico</b> ${f0.toFixed(1)} → ${S.fit.toFixed(1)} · <b>Habilidad</b> ${k0.toFixed(1)} → ${S.skill.toFixed(1)}${hum ? '' : ' <small>El físico solo crece a pie o con vehículos de fuerza.</small>'}</p>`;
   if (S.inj > inj0) extra += '<p class="inj">🩹 Choque fuerte: lesión leve (−12 % de aliento). Cúrala con el botiquín del garaje o rodando 1.500 m sin choques fuertes.</p>'; else if (S.inj < inj0) extra += '<p>💪 Te recuperaste de una lesión.</p>';
-  const ach = checkAch(g); if (ach.length) extra += '<p><b>🏆 Logros nuevos:</b> ' + ach.map(a => esc(a[1])).join(', ') + '</p>';
+  const ach = checkAch(g); if (ach.length) extra += '<p><b>🏆 Logros nuevos:</b> ' + ach.map(a => esc(tr(a[1]))).join(', ') + '</p>';
   $('oExtra').innerHTML = extra; if (!gano) UI.ov('oOver', 1);
 }
 function endFree() {
@@ -238,7 +238,7 @@ function endFree() {
   S.coins += g.coinsRun; S.stars += g.starsRun; S.cnt.grind += Math.floor(g.grindM); S.tot.coins += g.coinsRun; S.tot.time += Math.round(g.t); S.freeBest = Math.max(S.freeBest || 0, g.drills);
   checkAch(null); SV.save();
   $('oDate').textContent = new Date().toLocaleDateString(LOC()); $('oT').innerHTML = 'Fin de la <span>zona libre</span>';
-  $('oBadge').innerHTML = g.drills ? `<span class="badge">🎯 ${g.drills} reto(s) cumplido(s)${g.drills >= (S.freeBest || 0) && g.drills > 0 ? ' · ¡tu mejor sesión!' : ''}</span>` : '';
+  $('oBadge').innerHTML = g.drills ? `<span class="badge">🎯 Retos cumplidos: ${g.drills}${g.drills >= (S.freeBest || 0) && g.drills > 0 ? ' · ¡tu mejor sesión!' : ''}</span>` : '';
   $('oStats').innerHTML = `<div class="kv"><span>Recorrido</span><b>${fmt(g.p.s)} m</b><span>Trucos · en el parque</span><b>${g.tricks} · ${g.parkTr}</b><span>Barandas</span><b>${fmt(g.grindM)} m</b><span>Impulsores</span><b>${g.pads}</b><span>Caídas</span><b>${g.falls}</b><span>Monedas</span><b>◉ ${fmt(g.coinsRun)}</b></div>`;
   $('oExtra').innerHTML = `<p><b>Habilidad</b> ${k0.toFixed(1)} → ${S.skill.toFixed(1)} · tu estilo máximo llega a ×${(2 + 0.03 * S.skill).toFixed(2).replace('.', ',')}</p><p style="font-family:var(--fs);font-style:italic">En la zona libre no hay policía, rivales ni entregas: solo tú, las rampas, las barandas y los impulsores.</p>`;
   UI.ov('oOver', 1);
@@ -253,7 +253,7 @@ function claimDaily() {
 function askDaily() {
   const S = SV.S; if (S.daily.last === dayKey()) return;
   const y = dayKey(new Date(Date.now() - 864e5)), st = S.daily.last === y ? S.daily.streak + 1 : 1;
-  $('dlBody').innerHTML = '<div class="row" style="justify-content:center">' + DAILY.map((r, i) => `<span class="chip" style="${i === (st - 1) % 7 ? 'background:var(--amb)' : ''}">Día ${i + 1}<br><b>${typeof r === 'string' ? '✦ ' + r.slice(1) : '◉ ' + r}</b></span>`).join('') + `</div><p class="pag" style="margin-top:8px">Racha: ${st} día(s)</p>`;
+  $('dlBody').innerHTML = '<div class="row" style="justify-content:center">' + DAILY.map((r, i) => `<span class="chip" style="${i === (st - 1) % 7 ? 'background:var(--amb)' : ''}">Día ${i + 1}<br><b>${typeof r === 'string' ? '✦ ' + r.slice(1) : '◉ ' + r}</b></span>`).join('') + `</div><p class="pag" style="margin-top:8px">Racha: ${st}</p>`;
   UI.ov('oDaily', 1);
 }
 function confirmBox(txt, fn) { $('cfT').textContent = txt; confirmFn = fn; UI.ov('oConf', 1); }
@@ -359,7 +359,7 @@ function act(a, arg, el) {
     case 'postal': if (G) postal(G).then(ok => { if (ok) UI.toast('🖼️ Postal lista para compartir', 'g'); }).catch(() => UI.toast('No se pudo crear la postal')); break;
     case 'share': {
       const g = G, base = (document.querySelector('meta[property="og:url"]') || {}).content || location.href.split('#')[0], url = g && g.retoCode ? base + '#reto=' + g.retoCode : base;
-      const txt = g && g.retoCode ? `¡Llegué a ${fmt(g.p.s)} m en la carrera del día de Run Scooter! 🛴 Mi código de reto: ${g.retoCode} · ¿Me ganas hoy?` : g ? `¡Hice ${fmt(g.score)} puntos, ${fmt(g.p.s)} m y ${g.deliv} entregas en Run Scooter! 🛴 ¿Me ganas?` : '¡Juega Run Scooter, la ciclovía sin fin! 🛴';
+      const txt = g && g.retoCode ? tr(`¡Llegué a ${fmt(g.p.s)} m en la carrera del día de Run Scooter! ¿Me ganas hoy? Mi código de reto:`) + ' ' + g.retoCode + ' 🛴' : g ? tr(`¡Hice ${fmt(g.score)} puntos, ${fmt(g.p.s)} m y ${g.deliv} entregas en Run Scooter! ¿Me ganas?`) + ' 🛴' : tr('¡Juega Run Scooter, la ciclovía sin fin!') + ' 🛴';
       const P = window.Capacitor && window.Capacitor.Plugins;
       const wa = () => { window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url), '_blank'); };
       if (P && P.Share) P.Share.share({ title: 'Run Scooter', text: txt, url }).catch(wa);
@@ -372,8 +372,9 @@ function act(a, arg, el) {
 
 /* (2.7) Postal de la partida: una imagen de 1080 × 1350 para compartir en redes (sin datos personales, sin internet) */
 function postalCanvas(g) {
-  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'), orbe = EDICION === 'orbe';
-  const bg = orbe ? '#2a1a5e' : '#0e6378', ac = orbe ? '#c0191c' : '#d9a52f', paper = '#f3efe0', ink = '#151515', T = '"Titulos", "Arial Black", sans-serif', B = '"Cuerpo", Georgia, serif';
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d');
+  const bg = '#0e6378', ac = '#d9a52f', paper = '#f3efe0', ink = '#151515', T = '"Titulos", "Arial Black", sans-serif', B = '"Cuerpo", Georgia, serif';
+  const dib = x.fillText.bind(x); x.fillText = (s, a, b) => dib(tr(s), a, b, x.textAlign === 'center' ? 960 : x.textAlign === 'left' ? 440 : 230);   /* en el idioma elegido y sin salirse del papel */
   x.fillStyle = bg; x.fillRect(0, 0, 1080, 1350);
   for (let i = 0; i < 26; i++) { x.fillStyle = i % 2 ? 'rgba(255,255,255,.04)' : 'rgba(0,0,0,.05)'; x.fillRect(0, i * 52, 1080, 26); }
   x.fillStyle = '#2b2d33'; x.beginPath(); x.moveTo(110, 1350); x.lineTo(470, 610); x.lineTo(610, 610); x.lineTo(970, 1350); x.fill();
@@ -381,7 +382,7 @@ function postalCanvas(g) {
   for (const k of [-1, 0, 1]) { x.beginPath(); x.moveTo(540 + k * 35, 620); x.lineTo(540 + k * 215, 1350); x.stroke(); }
   x.setLineDash([]); x.fillStyle = ac; x.fillRect(0, 0, 1080, 18); x.fillRect(0, 1332, 1080, 18);
   x.textAlign = 'center'; x.fillStyle = paper; x.font = '700 120px ' + T; x.fillText('RUN SCOOTER', 540, 170);
-  x.fillStyle = ac; x.font = '700 44px ' + T; x.fillText(orbe ? 'EDICIÓN ORBE' : 'LA CICLOVÍA SIN FIN', 540, 236);
+  x.fillStyle = ac; x.font = '700 44px ' + T; x.fillText('LA CICLOVÍA SIN FIN', 540, 236);
   x.fillStyle = paper; x.fillRect(150, 290, 780, 470); x.strokeStyle = ink; x.lineWidth = 6; x.strokeRect(150, 290, 780, 470);
   x.fillStyle = ink; x.font = '700 40px ' + T; x.fillText(g.ch ? '★ CARRERA DEL DÍA' : 'FIN DE LA EDICIÓN Nº ' + (g.edition + 1), 540, 360);
   x.font = '700 132px ' + T; x.fillText(fmt(g.score), 540, 500); x.font = '400 38px ' + B; x.fillText('puntos', 540, 548);
@@ -389,7 +390,7 @@ function postalCanvas(g) {
   row('Distancia', fmt(g.p.s) + ' m', 620); row('Entregas · perfectas', g.deliv + ' · ' + g.perf, 672); row(g.ped ? 'Pedidos a barrios' : 'Trucos', String(g.ped ? g.pedN : g.tricks), 724);
   x.fillStyle = bg; x.fillRect(0, 1080, 1080, 252); x.fillStyle = ac; x.fillRect(0, 1080, 1080, 6);
   x.textAlign = 'center'; x.fillStyle = paper; x.font = '700 46px ' + T; x.fillText((VEHI[g.veh.id] || g.veh).name.toUpperCase(), 540, 1150);
-  x.font = '400 34px ' + B; x.fillText('¿Me ganas? ' + new Date().toLocaleDateString(LOC()), 540, 1210);
+  x.font = '400 34px ' + B; x.fillText(tr('¿Me ganas?') + ' ' + new Date().toLocaleDateString(LOC()), 540, 1210);
   x.fillStyle = ac; x.font = '700 30px ' + T; x.fillText(((document.querySelector('meta[property="og:url"]') || {}).content || '').replace(/^https?:\/\//, ''), 540, 1290);
   return c;
 }
@@ -400,7 +401,7 @@ async function postal(g) {
     try {
       const data = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.onerror = no; fr.readAsDataURL(blob); });
       await P.Filesystem.writeFile({ path: name, data, directory: 'CACHE' }); const u = await P.Filesystem.getUri({ path: name, directory: 'CACHE' });
-      await P.Share.share({ title: 'Run Scooter', url: u.uri, dialogTitle: 'Compartir postal' }); return true;
+      await P.Share.share({ title: 'Run Scooter', url: u.uri, dialogTitle: tr('Compartir postal') }); return true;
     } catch (e) { /* cae al método web */ }
   }
   try { const f = new File([blob], name, { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia('(pointer:coarse)').matches) { await navigator.share({ files: [f], title: 'Run Scooter' }); return true; } } catch (e) { if (e && e.name === 'AbortError') return false; }
@@ -408,7 +409,7 @@ async function postal(g) {
 }
 
 /* ---- entrada: deslizar / teclado ---- */
-/* (Edición Orbe) cada barrio nuevo queda en el mapa y da monedas */
+/* cada barrio nuevo queda en el mapa y da monedas */
 function mapVisit(z) { const M = SV.S.orbe.zv; if (!ZONES[z]) return; const nuevo = !M[z]; M[z] = (M[z] | 0) + 1; if (nuevo) { SV.S.coins += 50; UI.toast('🗺 Barrio nuevo en tu mapa: ' + ZONES[z].name + ' · ◉ +50', 'g'); } }
 let sw = null;
 function key(k) { if (mode === 'play' && G && G.p.alive && (Q.length < 4 || k === 'k')) Q.push(k); }
@@ -484,11 +485,11 @@ function tick(dt) {
 
 /* ---- inicio ---- */
 function boot() {
-  SV.load(); if (SV._imp) setTimeout(() => UI.toast('🌐 Tu progreso de la Edición Original viajó a Orbe', 'g'), 900);
+  SV.load(); if (SV._imp) setTimeout(() => UI.toast('🌐 Tus dos partidas ya son una sola', 'g'), 900);
   if (SV.S.set.qn > 0 && SV.S.set.qd !== dayKey()) SV.S.set.qn--; SV.S.set.qd = dayKey();   /* cada día prueba un escalón mejor */
   idiomaIni(); const cv = $('cv'); let ok = false;
   try { ok = R.init(cv); } catch (e) { ERR.push('webgl: ' + e.message); }
-  if (!ok) { document.body.insertAdjacentHTML('beforeend', '<div class="nogl"><div><h1 class="mega" style="font-size:60px;color:#1d4e79">RUN SCOOTER</h1><p>Tu navegador no tiene WebGL activado. Prueba con Chrome, Safari o Firefox actualizados.</p></div></div>'); return; }
+  if (!ok) { document.body.insertAdjacentHTML('beforeend', '<div class="nogl"><div><h1 class="mega" style="font-size:60px;color:#1d4e79">RUN SCOOTER</h1><p>Tu navegador no tiene WebGL activado. Prueba con Chrome, Safari o Firefox actualizados.</p><p lang="en">Your browser has no WebGL. Try an up-to-date Chrome, Safari or Firefox.</p></div></div>'); return; }
   applyQuality();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => UI.fit()); document.body.classList.toggle('lh', !!SV.S.set.lh);
   RN.init(); AU.set(SV.S.set.sfx, SV.S.set.music);

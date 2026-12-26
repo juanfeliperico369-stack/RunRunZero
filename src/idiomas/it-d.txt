@@ -115,7 +115,7 @@ Impossibile creare la cartolina
 Nuovo quartiere sulla tua mappa: {s}
 Hai superato la sfida del tuo amico!
 Hai superato il tuo fantasma di oggi!
-I progressi dell'Edizione Originale sono arrivati a Orbe
+Le tue due partite ora sono una sola
 il ghiaccio
 il separatore della via
 il separatore del bivio

@@ -4,3 +4,47 @@ Mentre giochi, nasconde la barra del browser
 I lettori di EMSAY
 Lì escono le sfide della domenica e le pagine scritte dalla gente. Raccontaci anche cosa non ha funzionato.
 Entra nel gruppo
+Hai scoperto {0} quartieri su {1}
+{0} ordini
+{0} visita
+{0} visite
+svolta a un angolo
+Ogni nuovo quartiere dà ◉ {0}. L'ordine dice dove andare: agli angoli, cerca la strada segnata.
+Regalo
+Nuovi obiettivi:
+Potere
+Sono arrivato a {0} m nella corsa del giorno di Run Scooter! Mi batti oggi? Il mio codice sfida:
+Ho fatto {0} punti, {1} m e {2} consegne in Run Scooter! Mi batti?
+Gioca a Run Scooter, la ciclabile infinita!
+La ciclabile infinita
+Fine dell'edizione n. {0}
+Ordini nei quartieri
+Corsa superata
+Sfida superata! {0} m
+La sfida era {0} m: ti mancavano {1} m.
+Il tuo codice sfida di oggi:
+condividilo e i tuoi amici corrono contro i tuoi {0} m
+Duelli vinti: {0}
+nuovo record!
+obiettivo: {0} m
+Pagine nuove: {0}.
+Leggile in Pagine.
+Sfide completate: {0}
+la tua sessione migliore!
+il tuo stile massimo arriva a ×{0}
+Nella zona libera niente polizia, rivali o consegne: solo tu, le rampe, i corrimano e gli acceleratori.
+Niente polizia, rivali o consegne
+Mi batti?
+Il tuo fantasma di oggi ora è questo percorso: rifai la corsa del giorno per batterlo.
+Il fisico cresce solo a piedi o con veicoli a forza umana.
+Hai già imparato la sua abilità
+−{0} % fiato
+il tuo mentore
+Pagare ◉ {0} a {s} per «{s}»?
+Giorno
+Serie
+Paga
+Riscuoti
+Riscuoti favore
+Condividi cartolina
+Salva le partite

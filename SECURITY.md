@@ -15,21 +15,21 @@
   - la web publicada sale exactamente de `src/`;
   - el bot de lógica da 0 errores;
   - no hay llaves ni tokens en el código.
-- **Dos ediciones, dos firmas** (desde la 2.6):
+- **Un solo juego, una firma** (desde la 3.3.0). La llave de la antigua Edición Orbe queda guardada, sin uso:
 
-  | Edición | App | Llave |
+  | Juego | App | Llave |
   |---|---|---|
-  | Original | `com.juanfeliperico.runscooter` | `firma/runscooter-original.jks.enc` |
-  | Orbe | `com.juanfeliperico.runscooter.orbe` | `firma/runscooter-orbe.jks.enc` |
+  | Run Scooter | `com.juanfeliperico.runscooter` | `firma/runscooter-original.jks.enc` |
+  | Orbe (retirada) | `com.juanfeliperico.runscooter.orbe` | `firma/runscooter-orbe.jks.enc` |
 
   - Las llaves son RSA 4096 y están **cifradas** con AES‑256 (PBKDF2, 600 000 iteraciones).
-  - La frase de cada una vive solo en los Secrets `FIRMA_ORIGINAL` y `FIRMA_ORBE`, y en la copia privada del autor.
+  - La frase vive solo en el Secret `FIRMA_ORIGINAL` y en la copia privada del autor.
   - Si falta el Secret, el flujo firma con una llave temporal y lo avisa. **Desde la 2.7 una APK con firma temporal nunca
     reemplaza la descarga principal**, porque no actualizaría la app ya instalada: la descarga principal es la APK de
     `versiones/<versión>/` firmada por el autor o, si no la hay, la última firmada con la llave estable; la nueva queda en
     `/prueba/` y `firma.txt` del sitio dice cuál es cuál.
   - **La 3.2.0 se firmó a mano** con las llaves nuevas y quedó en `versiones/3.2.0/` (26‑dic‑2026). Para que las siguientes
-    salgan firmadas solas, el autor crea los dos Secrets (paso 1 de abajo).
+    salgan firmadas solas, el autor crea el Secret `FIRMA_ORIGINAL` (paso 1 de abajo).
 - **Llaves nuevas desde el 26‑dic‑2026**, a pedido del autor. Las frases de antes ya no sirven. Una APK firmada con las llaves
   anteriores (hasta la 2.6.0) no se actualiza sola: hay que exportar la partida, desinstalar e instalar la nueva.
 - **Huellas de los certificados** (para comprobar una APK con `apksigner verify --print-certs`):
@@ -50,8 +50,7 @@
   - El **fantasma** (2.7) se guarda como texto de números y se vuelve a validar al leerlo: tamaño máximo, solo números finitos
     y valores acotados. Un fantasma dañado o malicioso simplemente no aparece (probado en Chromium).
   - La **postal** (2.7) se dibuja en un lienzo local, sin internet y sin datos personales.
-- **Cada edición tiene su caché sin conexión.** Ninguna borra ni pisa la de la otra, ni guarda páginas de `/orbe/` o de
-  `/versiones/`.
+- **La caché sin conexión** solo guarda los archivos del juego, nunca páginas de `/versiones/`. La de la antigua Orbe se borra sola.
 
 ## Cómo avisar una falla de seguridad
 - **No abras un issue público** con el detalle de una falla.

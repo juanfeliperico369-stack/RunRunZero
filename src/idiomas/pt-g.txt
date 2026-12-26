@@ -4,3 +4,47 @@ Ao jogar, esconde a barra do navegador
 Os leitores da EMSAY
 É lá que saem os desafios de domingo e as páginas escritas pelas pessoas. Conte também o que falhou.
 Entrar no grupo
+Você descobriu {0} de {1} bairros
+{0} pedidos
+{0} visita
+{0} visitas
+vire numa esquina
+Cada bairro novo dá ◉ {0}. O pedido diz a qual bairro ir: nas esquinas, procure a rua marcada.
+Presente
+Novas conquistas:
+Poder
+Cheguei a {0} m na corrida do dia do Run Scooter! Você me vence hoje? Meu código de desafio:
+Fiz {0} pontos, {1} m e {2} entregas no Run Scooter! Você me vence?
+Jogue Run Scooter, a ciclovia sem fim!
+A ciclovia sem fim
+Fim da edição nº {0}
+Pedidos nos bairros
+Corrida superada
+Desafio superado! {0} m
+O desafio era {0} m: faltaram {1} m.
+Seu código de desafio de hoje:
+compartilhe e seus amigos correm contra os seus {0} m
+Duelos vencidos: {0}
+novo recorde!
+meta: {0} m
+Páginas novas: {0}.
+Leia em Páginas.
+Desafios cumpridos: {0}
+sua melhor sessão!
+seu estilo máximo chega a ×{0}
+Na zona livre não há polícia, rivais nem entregas: só você, as rampas, os corrimãos e os impulsores.
+Sem polícia, rivais nem entregas
+Você me vence?
+Seu fantasma de hoje agora é este percurso: corra de novo a corrida do dia para vencê-lo.
+O físico só cresce a pé ou com veículos de força humana.
+Você já aprendeu a habilidade
+−{0} % fôlego
+seu mentor
+Pagar ◉ {0} a {s} por “{s}”?
+Dia
+Sequência
+Pagar
+Resgatar
+Resgatar favor
+Compartilhar postal
+Salvar partidas

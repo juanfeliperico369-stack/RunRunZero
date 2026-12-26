@@ -3,7 +3,14 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let fmtL = '', fmtF = null; const fmt = n => { const l = LOC(); if (l !== fmtL) { fmtL = l; fmtF = new Intl.NumberFormat(l); } return fmtF.format(Math.round(n)); };   /* (3.1) el formateador se guarda: se usa en cada cuadro */
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const VERSION = '3.2.1', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
+const VERSION = '3.3.0', SKEY = 'runscooter.v1', SKEY_ORBE = 'runscooter.orbe.v1';   /* (3.3) un solo juego; SKEY_ORBE es el guardado de la antigua Edición Orbe, que se junta una sola vez */
+/* junta dos partidas sin perder nada: de cada récord, moneda, premio o visita queda lo mejor; los gustos (ajustes, vehículo, estilo) son los de la partida más avanzada */
+const PROPIO = new Set(['v', 'set', 'veh', 'cos', 'mis', 'misLvl', 'daily', 'ch', 'word', 'ghost', 'reto', 'runs', 'fit', 'inj', 'tut', 'created']);
+function juntaPartidas(a, b) {
+  const av = d => ((d.camp && d.camp.n) || 1) * 1e6 + (+d.xp || 0), [m, o] = av(a) >= av(b) ? [a, b] : [b, a], obj = v => v && typeof v === 'object' && !Array.isArray(v);
+  const f = (x, y) => { for (const k of Object.keys(y)) { if (k === '__proto__') continue; if (x[k] === undefined) x[k] = y[k]; else if (obj(x[k]) && obj(y[k])) f(x[k], y[k]); else if (typeof x[k] === 'number' && typeof y[k] === 'number') x[k] = Math.max(x[k], y[k]); else if (x[k] === '') x[k] = y[k]; } return x; };
+  return f(m, Object.fromEntries(Object.entries(o).filter(([k]) => !PROPIO.has(k))));
+}
 const MREW = [100, 200, 350, 550, 800], MXP = [150, 300, 500, 800, 1200], DAILY = [100, 150, 200, 's1', 300, 400, 's3'];
 
 const SV = {
@@ -25,7 +32,11 @@ const SV = {
     }
     return a;
   },
-  load() { let d = null, imp = 0; try { d = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (!d && EDICION === 'orbe') { d = JSON.parse(localStorage.getItem('runscooter.v1') || 'null'); imp = d ? 1 : 0; } } catch (e) { d = null; } this.S = this.merge(this.def(), d); this.fix(); if (imp) { this.S.orbe.imp = 1; this.save(); } this._imp = imp; return this.S; },   /* (Orbe) la primera vez trae el progreso de la Edición Original */
+  load() {
+    const lee = k => { try { const d = JSON.parse(localStorage.getItem(k) || 'null'); return d && typeof d === 'object' && !Array.isArray(d) ? d : null; } catch (e) { return null; } };
+    let d = lee(SKEY), imp = 0; const o = d && d.junta ? null : lee(SKEY_ORBE); if (o) { d = d ? juntaPartidas(d, o) : o; imp = 1; }
+    this.S = this.merge(this.def(), d); this.S.junta = 1; this.fix(); if (imp) this.save(); this._imp = imp; return this.S;   /* la partida vieja no se borra: queda de respaldo */
+  },
   fix() {
     const S = this.S;
     if (CANAL === 'movil' && !S.sinAvisos) S.abierto = 0; S.owned.foot = 1; if (!VEHI[S.veh] || !tieneV(S.veh)) S.veh = 'foot';
@@ -250,9 +261,9 @@ const UI = {
   },
   pop(txt, cls = '') { const el = $('hPop'); el.className = ''; el.textContent = txt; cancelAnimationFrame(this._pr); this._pr = requestAnimationFrame(() => { el.className = 'pop ' + cls; }); },   /* (2.6) sin forzar reflow */
   banner(ed, zi) { const z = ZONES[zi == null ? ed % ZONES.length : zi]; setTimeout(() => { this.bsub = ''; }, 0); $('hBanner').innerHTML = `<div class="banner"><div class="sp">Edición ${ed + 1}${RAINY(ed) ? ' · ☂ lluvia' : ''}${this.bsub ? ' · ' + this.bsub : ''}</div><div class="mega">${esc(z.name)}</div></div>`; },
-  mapa() {   /* (Edición Orbe) mapa de barrios descubiertos y pedidos entregados */
+  mapa() {   /* mapa de barrios descubiertos y pedidos entregados */
     const S = SV.S, M = S.orbe.zv, all = ZSEQ.concat(ZRUTA), n = all.filter(z => M[z]).length;
-    $('mapaIn').innerHTML = `<p class="kick" style="font-size:18px;margin:0 0 8px">Descubriste ${n} de ${all.length} barrios · 📦 ${fmt(S.orbe.ped)} pedidos</p><div class="mapa">${all.map(z => { const Z = ZONES[z], v = M[z] | 0; return `<div class="mz${v ? ' on' : ''}" style="--c:${Z.ui || '#0e6378'}"><b>${v ? esc(Z.name) : '? ? ?'}</b><small>${v ? v + (v === 1 ? ' visita' : ' visitas') : 'dobla en una esquina'}</small></div>`; }).join('')}</div><p style="font-size:13px;margin:8px 0">Cada barrio nuevo da ◉ 50. El pedido 📦 dice a qué barrio ir: en las esquinas busca la calle marcada.</p><button class="btn pri" data-act="closeMapa">Cerrar</button>`;
+    $('mapaIn').innerHTML = `<p class="kick" style="font-size:18px;margin:0 0 8px">Descubriste ${n} de ${all.length} barrios · 📦 ${fmt(S.orbe.ped)} pedidos</p><div class="mapa">${all.map(z => { const Z = ZONES[z], v = M[z] | 0; return `<div class="mz${v ? ' on' : ''}"><b>${v ? esc(Z.name) : '? ? ?'}</b><small>${v ? v + (v === 1 ? ' visita' : ' visitas') : 'dobla en una esquina'}</small></div>`; }).join('')}</div><p style="font-size:13px;margin:8px 0">Cada barrio nuevo da ◉ 50. El pedido dice a qué barrio ir: en las esquinas, busca la calle marcada.</p><button class="btn pri" data-act="closeMapa">Cerrar</button>`;
     this.ov('oMapa', 1);
   },
   tut(i) { const T = TUT[i]; const el = $('hTut'); if (i < 0 || !T) { el.hidden = true; return; } el.innerHTML = `<b>${T.msg}</b><small>${esc(T.pc)}</small>`; el.hidden = false; }
@@ -265,7 +276,7 @@ async function saveFile(name, text, mime) {
     try {
       await P.Filesystem.writeFile({ path: name, data: text, directory: 'CACHE', encoding: 'utf8' });
       const u = await P.Filesystem.getUri({ path: name, directory: 'CACHE' });
-      if (P.Share) await P.Share.share({ title: name, url: u.uri, dialogTitle: 'Guardar partidas' });
+      if (P.Share) await P.Share.share({ title: name, url: u.uri, dialogTitle: tr('Guardar partidas') });
       return true;
     } catch (e) { /* cae al método web */ }
   }

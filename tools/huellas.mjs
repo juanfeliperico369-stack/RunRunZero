@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import crypto from 'node:crypto'; import path from 'node:path';
 const root = path.resolve(new URL('../', import.meta.url).pathname);
 const pick = d => fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? pick(path.join(d, e.name)) : [path.join(d, e.name)]) : [];
-const files = [...pick('src'), ...pick('tools'), 'web/index.html', 'web/orbe/index.html', ...pick('versiones'), 'AVISO-LEGAL.md', 'README.md'].filter(f => fs.existsSync(path.join(root, f)) && !f.includes('.shot')).sort();
+const files = [...pick('src'), ...pick('tools'), 'web/index.html', ...pick('versiones'), 'AVISO-LEGAL.md', 'README.md'].filter(f => fs.existsSync(path.join(root, f)) && !f.includes('.shot')).sort();
 const ui = fs.readFileSync(path.join(root, 'src/ui.js'), 'utf8'), ver = (ui.match(/VERSION = '([\d.]+)'/) || [])[1];
 const lines = files.map(f => crypto.createHash('sha256').update(fs.readFileSync(path.join(root, f))).digest('hex') + '  ' + f);
 const total = crypto.createHash('sha256').update(lines.join('\n')).digest('hex');

@@ -18,8 +18,8 @@ jobs:
         with: { node-version: 22 }
       - name: Ningún comentario de línea se traga código
         run: node tools/comentarios-tragados.mjs
-      - name: La web publicada sale exactamente de src/ (las dos ediciones)
-        run: node tools/build.mjs && node tools/pagina.mjs && git diff --exit-code -- web/index.html web/orbe/index.html web/oficial web/privacidad
+      - name: La web publicada sale exactamente de src/ 
+        run: node tools/build.mjs && node tools/pagina.mjs && git diff --exit-code -- web/index.html web/orbe web/oficial web/privacidad
       - name: Historia de 100 niveles, premios e idiomas completos
         run: node tools/campana.mjs && node tools/idiomas.mjs
       - name: Los canales del celular y de las tiendas de PC también compilan

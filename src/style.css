@@ -374,16 +374,13 @@ button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 #hud .pop{top:47%;font-size:clamp(15px,4.4vw,21px);border-width:2px;padding:3px 10px;box-shadow:2px 2px 0 var(--ink)}
 .banner .sp{white-space:normal}
 
-/* ---- 2.6: pedido con destino, mapa de Orbe e identidad de la Edición Orbe ---- */
+/* ---- 2.6: pedido con destino y mapa de Orbe ---- */
 .htop>.dest{background:var(--amb);color:var(--ink);font-family:var(--fd);font-size:clamp(13px,3.8vw,17px);padding:4px 10px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
-.mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
-.mz{border:2px solid var(--ink);padding:6px 7px;background:#ddd;color:#555;display:flex;flex-direction:column;min-height:52px;justify-content:center}
+.mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}#mapaIn .btn{width:100%;min-height:48px}#mapaIn .btn:last-child{bottom:-14px}
+.mz{border:2px solid var(--ink);padding:6px 7px;background:#e8e4c4;color:#5b5440;overflow-wrap:anywhere;display:flex;flex-direction:column;min-height:52px;justify-content:center}
 .mz b{font-family:var(--fd);font-size:15px;line-height:1}.mz small{font-size:11px;margin-top:3px}
-.mz.on{background:var(--c);color:#fff;text-shadow:1px 1px 0 var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.mz.on{background:var(--teal);color:#fff3d0}
 .cover .cgrid .btn{min-height:44px}
-html.orbe{--teal:#3b2377;--navy:#2a1a5e;--red:#d4157f;--mar:#24144d;--cream:#efe3f7;--paper:#f7f1fb}
-html.orbe,html.orbe body{background:#2a1a5e}
-html.orbe .cband{background:linear-gradient(90deg,#3b2377,#d4157f)}
 /* (2.8) código de reto */
 .rin{display:flex;gap:6px;align-items:center}
 .rin input{width:7.5em;min-height:44px;font:700 18px/1 var(--fs,monospace);text-transform:uppercase;border:3px solid #151515;background:#fffdf3;color:#151515;padding:0 8px;border-radius:4px}

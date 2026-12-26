@@ -1,6 +1,6 @@
 # Run Scooter · Biblia del proyecto
 
-> Documento maestro del videojuego, versión **3.2.1** (26‑dic‑2026). Reúne la visión, el mundo, las reglas, el arte, la técnica,
+> Documento maestro del videojuego, versión **3.3.0** (26‑dic‑2026). Reúne la visión, el mundo, las reglas, el arte, la técnica,
 > la publicación y la historia del proyecto, para el autor, para quien se sume y para la IA que tome el relevo.
 > © 2026 el autor (cuenta de GitHub `juanfeliperico369-stack`). Todos los derechos reservados: ver `AVISO-LEGAL.md`.
 
@@ -20,41 +20,34 @@ de la semana.
   4. **Para todos y sin internet.** Un solo archivo, liviano, que funciona en teléfonos de gama baja y sin conexión.
 - **Público:** de 10 años en adelante, jugadores casuales de Android y web, con foco en Colombia y Latinoamérica.
 
-## 2. Las dos ediciones (desde la 2.6)
-Las dos son **el mismo videojuego**: comparten motor, mundo, vehículos y progreso. Tienen **firmas distintas** para instalarse
-juntas.
+## 2. Un solo juego (desde la 3.3.0)
+| Dato | Run Scooter |
+|---|---|
+| Web | https://juanfeliperico369-stack.github.io/RunRunZero/ |
+| App Android | `com.juanfeliperico.runscooter` |
+| Guardado | `runscooter.v1` |
+| Colores | Los de la revista EMSAY |
 
-| | Edición Original | Edición Orbe |
-|---|---|---|
-| Qué es | La idea del autor tal como la dirigió, versión a versión | La propuesta de cómo podría ser mejor el juego |
-| Web | `/` | `/orbe/` |
-| App Android | `com.juanfeliperico.runscooter` | `com.juanfeliperico.runscooter.orbe` |
-| Firma | Llave «Edición Original» | Llave «Edición Orbe» |
-| Guardado | `runscooter.v1` | `runscooter.orbe.v1`; la primera vez copia el de la Original |
-| Color | Teal y crema de EMSAY | Índigo y magenta neón |
-| Exclusivo | — | **Pedidos con destino**, **Mapa de Orbe** y **ancho por vehículo** (2.7) |
-| En las dos (2.7) | **Fantasma** de la carrera del día y **postal** para compartir | Lo mismo |
+Hasta la 3.2.1 hubo dos ediciones, Original y Orbe. Desde la 3.3.0 es **un solo juego** con todo lo de las dos (pedido del autor, 26‑dic‑2026). La primera vez que se abre, `juntaPartidas` (`src/ui.js`) une las dos partidas y deja lo mejor de cada una; `/orbe/` lleva al juego.
 
-- **Pedidos con destino**, solo en la Edición Orbe:
+- **Pedidos con destino** (no salen en la carrera del día):
   - al empezar, EMSAY te da un paquete 📦 para un barrio;
   - en las esquinas, una de las calles suele llevar allá y el cartel la marca con 📦;
   - llegar da 500 puntos más una bonificación por rapidez (6 por cada segundo bajo 120), ◉ 30 y estilo, y llega un pedido
     nuevo.
-- **Mapa de Orbe**, solo en la Edición Orbe: una cuadrícula con los 15 barrios. Muestra cuáles descubriste y cuántas veces los
+- **Mapa de Orbe**: una cuadrícula con los 15 barrios. Muestra cuáles descubriste y cuántas veces los
   visitaste, y da ◉ 50 por cada barrio nuevo.
-- **Ancho por vehículo** (2.7), solo en la Edición Orbe: cada vehículo choca según su tamaño. A pie, en monociclo y en
+- **Ancho por vehículo** (2.7): cada vehículo choca según su tamaño. A pie, en monociclo y en
   monociclo eléctrico eres angosto (0,27 m de medio ancho); el triciclo de carga (0,44), el auto (0,56) y el camión (0,62)
-  ocupan más. La Original conserva el ancho único de 0,32 m. La tabla es `HBW`, en `src/game.js`.
+  ocupan más. La tabla es `HBW`, en `src/game.js`.
 - **El bot busca el destino** (2.7): en la portada y en las pruebas, con un pedido activo, el bot dobla en la esquina que lleva
   al barrio del pedido. Entrega un 41 % más de pedidos por partida (de 1,02 a 1,44 en 80 partidas de 240 s).
-- **Fantasma de la carrera del día** (2.7), en las dos ediciones: tu mejor recorrido de hoy corre a tu lado como una silueta
+- **Fantasma de la carrera del día** (2.7): tu mejor recorrido de hoy corre a tu lado como una silueta
   celeste transparente, y te avisa cuando lo pasas. Se guarda comprimido en el perfil (`ghost`: distancia, carril y altura cada
   0,2 s, hasta 300 s) y se valida al leerlo, así que un guardado importado no puede dañar nada. Cambia cada día.
-- **Postal para compartir** (2.7), en las dos ediciones: al terminar, el botón 🖼️ **Postal** crea una imagen de 1080 × 1350
-  con tus puntos, distancia, entregas, vehículo y el enlace de tu edición. No lleva datos personales. En Android se comparte
+- **Postal para compartir** (2.7): al terminar, el botón 🖼️ **Postal** crea una imagen de 1080 × 1350
+  con tus puntos, distancia, entregas, vehículo y el enlace del juego. No lleva datos personales. En Android se comparte
   con el menú del sistema; en la web se comparte o se descarga.
-- En el código todo depende de la constante `EDICION`, en `src/ui.js`, que `tools/build.mjs` cambia a `'orbe'` al compilar
-  la segunda edición.
 
 ## 3. El mundo
 ### 3.1 Orbe y sus barrios
@@ -173,14 +166,13 @@ El recorrido normal pasa por 11 «ediciones» (barrios). En cada esquina puedes 
   - titulares gigantes en tipografía condensada («Titulos») y texto en «Cuerpo», las dos incrustadas;
   - bandas de película, avisos tipo anuncio y sombras duras negras.
 - **Edición neón «Doc Element»:** noche, colores saturados y letreros brillantes.
-- **Edición Orbe:** índigo `#2a1a5e`/`#3b2377` y magenta `#d4157f`.
 - **3D:** todo se modela por código (`src/models.js` y `src/models2.js`). La iluminación tiene brillo especular, contorno y
   oclusión ambiental, y el viento mece los árboles. Hay sombras y lluvia.
 - **Sonido:** música rock y electrónica **generada por código**, con secciones y tonalidad por barrio, y efectos sintetizados.
   `sonido-guardian.js` calla el audio al salir de la app.
 
 ## 6. Técnica
-- **Un solo archivo**, sin librerías externas. `tools/build.mjs` une `src/` en `web/index.html` y en `web/orbe/index.html`.
+- **Un solo archivo**, sin librerías externas. `tools/build.mjs` une `src/` en `web/index.html`.
 - **Orden de los archivos:** `sonido-guardian`, `engine` (WebGL1 propio), `data`, `story`, `game` (lógica y generación),
   `models`, `models2`, `render`, `audio`, `ui` y `main`.
 - **Determinismo:** las partidas usan semillas (`rngOf`). La Carrera del día usa la semilla del día.
@@ -201,13 +193,12 @@ El recorrido normal pasa por 11 «ediciones» (barrios). En cada esquina puedes 
 
 ## 7. Publicación
 - **Web (PWA):** GitHub Pages, desde la rama `gh-pages`, que solo escribe el flujo `publicar.yml` cuando cambia `main`.
-  - `/` es la Original;
-  - `/orbe/` es Orbe;
+  - `/` es el juego;
+  - `/orbe/` lleva al juego, por los enlaces viejos;
   - `/versiones/` tiene las anteriores (la 2.5.1).
 
-  Cada edición tiene su manifest, sus íconos y su caché sin conexión.
-- **Android:** Capacitor 7.6.11. Hay una APK de publicación por edición: no depurable, sin tráfico sin cifrar y firmada con su
-  llave (`firma/*.jks.enc` más los Secrets `FIRMA_ORIGINAL` y `FIRMA_ORBE`).
+- **Android:** Capacitor 8.7.2. Una sola APK de publicación: no depurable, sin tráfico sin cifrar y firmada con su
+  llave (`firma/runscooter-original.jks.enc` más el Secret `FIRMA_ORIGINAL`).
 - **iPhone:** abrir la web en Safari, Compartir y luego «Agregar a inicio».
 
 ## 8. Historia del proyecto
@@ -240,6 +231,7 @@ eran opcionales desde el motor 3.0 (⚙️ Ajustes → Tutorial). El orden suger
 - **3.1.0 «La Gubia» (25‑dic‑2026):** letra propia, dibujos tallados, cajas de imprenta, menos triángulos por cuadro y traducción más completa.
 - **3.1.1 (25‑dic‑2026):** los modelos se dibujan con índices y ocupan menos de la mitad en la tarjeta gráfica.
 - **3.2.0 «La Prensa» (26‑dic‑2026):** pantallas fijas en todo tamaño, Atrás único, calidad automática, modelos que se arman al usarse, Android 16 y toda la interfaz en la paleta de EMSAY (§ 5).
+- **3.3.0 «Un solo juego» (26‑dic‑2026):** se juntan las dos ediciones en una app, con pedidos, mapa y ancho por vehículo para todos.
 - **3.2.1 (26‑dic‑2026):** aviso del casco traducido y material de la ficha de Google Play.
 - Desde la 2.8 lo que sigue vive en **`docs/PLAN-VIVO.md`**, por fases y con su estado.
 

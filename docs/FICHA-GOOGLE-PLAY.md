@@ -1,14 +1,14 @@
 # Ficha de Google Play · lista para copiar
 
-*26‑dic‑2026. Las imágenes están en `tienda/`. Se vuelven a hacer con `node tools/ficha.mjs original es` (o `orbe`, o `en`).*
+*26‑dic‑2026. Las imágenes están en `tienda/`. Se vuelven a hacer con `node tools/ficha.mjs es` (o `en`).*
 
 ## Imágenes
 | Google pide | Archivo |
 |---|---|
-| Ícono, 512×512 | `tienda/original/icono-512.png` |
-| Imagen de cabecera, 1024×500 | `tienda/original/es/cabecera-1024x500.jpg` |
-| Capturas de teléfono, de 2 a 8 | `tienda/original/es/1-calle.jpg` a `8-portada.jpg`, en ese orden |
-| Lo mismo en inglés | `tienda/original/en/` |
+| Ícono, 512×512 | `tienda/icono-512.png` |
+| Imagen de cabecera, 1024×500 | `tienda/es/cabecera-1024x500.jpg` |
+| Capturas de teléfono, de 2 a 8 | `tienda/es/1-calle.jpg` a `8-portada.jpg`, en ese orden |
+| Lo mismo en inglés | `tienda/en/` |
 
 ## Español (Latinoamérica), idioma principal
 **Nombre (máximo 30)**
@@ -37,6 +37,7 @@
 >
 > PARA JUGAR A TU MANERA
 > • Campaña, carrera sin fin, carrera del día y Zona libre para hacer trucos.
+> • Pedidos con destino y un mapa con 15 barrios por descubrir.
 > • Reta a un amigo con un código de seis letras.
 > • Funciona sin internet y sin crear cuentas.
 > • En diez idiomas.
@@ -74,6 +75,7 @@
 >
 > PLAY IT YOUR WAY
 > • Campaign, endless run, daily race and a Free Zone for tricks.
+> • Deliveries with a destination, and a map with 15 neighborhoods to uncover.
 > • Challenge a friend with a six-letter code.
 > • Works offline, no account needed.
 > • In ten languages.

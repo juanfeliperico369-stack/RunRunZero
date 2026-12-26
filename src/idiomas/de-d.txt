@@ -115,7 +115,7 @@ Die Postkarte ließ sich nicht erstellen
 Neues Viertel auf deiner Karte: {s}
 Du hast die Herausforderung deines Freundes geschafft!
 Du hast deinen heutigen Geist überholt!
-Dein Fortschritt der Original-Edition ist nach Orbe gereist
+Deine zwei Spielstände sind jetzt einer
 das Eis
 die Fahrbahntrennung
 die Trennung der Gabelung

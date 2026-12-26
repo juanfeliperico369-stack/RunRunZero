@@ -115,7 +115,7 @@ No se pudo crear la postal
 Barrio nuevo en tu mapa: {s}
 ¡Superaste el reto de tu amigo!
 ¡Pasaste a tu fantasma de hoy!
-Tu progreso de la Edición Original viajó a Orbe
+Tus dos partidas ya son una sola
 el hielo
 el separador de la vía
 el separador de la bifurcación

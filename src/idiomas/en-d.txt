@@ -115,7 +115,7 @@ Couldn't create the postcard
 New neighborhood on your map: {s}
 You beat your friend's challenge!
 You passed today's ghost!
-Your Original Edition progress traveled to Orbe
+Your two saves are now one
 the ice
 the road divider
 the fork divider

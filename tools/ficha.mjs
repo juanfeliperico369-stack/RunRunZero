@@ -1,9 +1,9 @@
 // (3.2) Material de la ficha de Google Play: ocho capturas con titular (1080×1920), imagen de cabecera (1024×500) e ícono (512).
-// Uso: node tools/ficha.mjs [original|orbe] [es|en]   →  tienda/<edición>/<idioma>/   (necesita Playwright)
+// Uso: node tools/ficha.mjs [es|en]   →  tienda/<idioma>/   (necesita Playwright)
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright'), R = path.join(path.dirname(fileURLToPath(import.meta.url)), '..') + '/';
-const ED = process.argv[2] === 'orbe' ? 'orbe' : 'original', L = process.argv[3] === 'en' ? 'en' : 'es', W = R + (ED === 'orbe' ? 'web/orbe/' : 'web/'), O = `${R}tienda/${ED}/${L}/`; fs.mkdirSync(O, { recursive: true });
-const T = ED === 'orbe' ? ['#2a1a5e', '#d9a52f', '#f7f1fb'] : ['#0e6378', '#d9a52f', '#f3efe0'], F = fs.readFileSync(R + 'src/fonts.css', 'utf8');
+const L = process.argv[2] === 'en' ? 'en' : 'es', W = R + 'web/', O = `${R}tienda/${L}/`; fs.mkdirSync(O, { recursive: true });
+const T = ['#0e6378', '#d9a52f', '#f3efe0'], F = fs.readFileSync(R + 'src/fonts.css', 'utf8');
 // nombre · titular es · titular en · fondo · letra · cómo llegar: [tinta, vehículo, metros] o pantalla
 const H = [
   ['1-calle', 'La revista salió en blanco', 'The magazine came out blank', T[0], T[2], { t: 'x1', v: 'scooter', s: 130 }],
@@ -32,6 +32,6 @@ async function lamina([n, es, en, f, c, q]) {
 }
 for (let i = 0; i < H.length; i += 4) await Promise.all(H.slice(i, i + 4).map(lamina));
 const g = await b.newPage({ viewport: { width: 1024, height: 500 } }), ciu = fs.readFileSync(R + 'web/oficial/ciudad.webp').toString('base64');
-await g.setContent(`<style>${F}*{margin:0;box-sizing:border-box}body{width:1024px;height:500px;overflow:hidden;background:#15130f url(data:image/webp;base64,${ciu}) 50% 62%/cover;font:400 168px/.84 Titulos;color:${T[2]}}h1{font:inherit;position:absolute;left:60px;top:70px;text-shadow:7px 7px 0 ${ED === 'orbe' ? '#d4157f' : '#c0191c'}}p{position:absolute;left:60px;top:388px;background:#d9a52f;color:#15130f;border:5px solid #15130f;font:700 30px/1.1 Cuerpo;padding:12px 18px}</style><h1>Run<br>Scooter</h1><p>${L === 'en' ? 'The words rolled away. Go get them.' : 'Las palabras se fueron a rodar. Ve por ellas.'}</p>`);
+await g.setContent(`<style>${F}*{margin:0;box-sizing:border-box}body{width:1024px;height:500px;overflow:hidden;background:#15130f url(data:image/webp;base64,${ciu}) 50% 62%/cover;font:400 168px/.84 Titulos;color:${T[2]}}h1{font:inherit;position:absolute;left:60px;top:70px;text-shadow:7px 7px 0 #c0191c}p{position:absolute;left:60px;top:388px;background:#d9a52f;color:#15130f;border:5px solid #15130f;font:700 30px/1.1 Cuerpo;padding:12px 18px}</style><h1>Run<br>Scooter</h1><p>${L === 'en' ? 'The words rolled away. Go get them.' : 'Las palabras se fueron a rodar. Ve por ellas.'}</p>`);
 await g.evaluate(() => document.fonts.ready); await g.waitForTimeout(200); await g.screenshot({ path: O + 'cabecera-1024x500.jpg', type: 'jpeg', quality: 92 });
-await b.close(); fs.copyFileSync(W + 'icon-512.png', `${R}tienda/${ED}/icono-512.png`); console.log('ficha', ED, L);
+await b.close(); fs.copyFileSync(W + 'icon-512.png', `${R}tienda/icono-512.png`); console.log('ficha', L);

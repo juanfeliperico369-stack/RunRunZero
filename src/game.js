@@ -96,7 +96,7 @@ const TUT = [
   { need: 'deliver', msg: 'TOCA EL BOTÓN ✉ PARA ENTREGAR', pc: 'Tecla E (derecha) · Q (izquierda)' }
 ];
 
-/* (2.7 · Edición Orbe) cada vehículo tiene su ancho: a pie y en monociclo eres angosto; el triciclo, el auto y el camión ocupan más */
+/* (2.7) cada vehículo tiene su ancho: a pie y en monociclo eres angosto; el triciclo, el auto y el camión ocupan más */
 const HBW = { foot: 0.27, quad: 0.3, inline: 0.29, skate: 0.3, long: 0.31, scooter: 0.31, uni: 0.27, bike: 0.34, trike: 0.44, ebike: 0.34, escooter: 0.31, euc: 0.27, moped: 0.37, moto: 0.37, auto: 0.56, camion: 0.62, jetpack: 0.3 };
 const vEst = (g, s) => (14 + 21 * (1 - Math.exp(-(g.free ? Math.min(s, 1400) : s) / 2600))) * (g.vs || g.veh.spd);
 /* ¿se puede pasar de un carril a otro? (las bifurcaciones y los tramos angostos lo impiden) */
@@ -200,7 +200,7 @@ function genSeg(g) {
     if (g.resv.some(x => x > C - 10)) { g.nextSeg = Math.max(...g.resv) + 12; return; }
     const z = zinfo(g, C).z, o = [], sq = g.zseq || ZSEQ, kz = Math.max(0, sq.indexOf(z)); for (let i = 1; i < sq.length; i++) o.push(sq[(kz + i) % sq.length]);
     for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = o[i]; o[i] = o[j]; o[j] = t; }
-    if (g.ped && g.dest >= 0 && g.dest !== z && o[0] !== g.dest && o[1] !== g.dest && g.xr() < 0.6) o[g.xr() < 0.5 ? 0 : 1] = g.dest;   /* (Edición Orbe) una de las calles suele llevar al barrio del pedido */
+    if (g.ped && g.dest >= 0 && g.dest !== z && o[0] !== g.dest && o[1] !== g.dest && g.xr() < 0.6) o[g.xr() < 0.5 ? 0 : 1] = g.dest;   /* una de las calles suele llevar al barrio del pedido */
     const nL = r() < 0.5 ? 1 : 2, nR = r() < 0.65 ? 3 - nL : nL;
     g.corners.push({ s: C, z, L: { z: o[0], n: nL }, R: { z: o[1], n: nR }, done: 0, ai: null });
     g.sideBusy[0] = g.sideBusy[1] = C + 12;
@@ -439,7 +439,7 @@ function deliver(g, side, auto) {
   if (g.tutWait && g.tutWait.need === 'deliver') g.tutWait.ok = 1;
   return true;
 }
-/* (2.6 · Edición Orbe) pedidos con destino: lleva el paquete a un barrio; llegar rápido da más puntos */
+/* (2.6) pedidos con destino: lleva el paquete a un barrio; llegar rápido da más puntos */
 function newDest(g, cur) { const sq = g.zseq || ZSEQ; let z = cur; for (let i = 0; i < 12 && (z === cur || z === g.dest); i++) z = sq[Math.floor(g.xr() * sq.length)]; g.dest = z; g.pedT = g.t; ev(g, 'dest', z); }
 function pedido(g, z) {
   if (g.dest < 0) { newDest(g, z); return; }

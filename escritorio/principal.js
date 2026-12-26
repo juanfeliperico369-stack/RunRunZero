@@ -23,9 +23,7 @@ function menu() {
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     ...(process.platform === 'darwin' ? [{ role: 'appMenu' }] : []),
     { label: t('Juego', 'Game'), submenu: [
-      { label: t('Edición Orbe', 'Orbe Edition'), click: () => win && win.loadURL(BASE + 'orbe/index.html') },
-      { label: t('Edición Original', 'Original Edition'), click: () => win && win.loadURL(BASE + 'index.html') },
-      { type: 'separator' }, { label: t('Pantalla completa', 'Full screen'), role: 'togglefullscreen' }, { label: t('Salir', 'Quit'), role: 'quit' }] }]));
+      { label: t('Pantalla completa', 'Full screen'), role: 'togglefullscreen' }, { label: t('Salir', 'Quit'), role: 'quit' }] }]));
 }
 function abrir() {
   win = new BrowserWindow({ width: 1280, height: 800, minWidth: 380, minHeight: 600, backgroundColor: '#111111', autoHideMenuBar: true, title: 'Run Scooter',
@@ -33,7 +31,7 @@ function abrir() {
   win.webContents.setWindowOpenHandler(({ url }) => { fuera(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(BASE)) { e.preventDefault(); fuera(url); } });
   win.webContents.on('will-attach-webview', e => e.preventDefault());
-  win.on('closed', () => { win = null; }); win.loadURL(BASE + 'orbe/index.html');
+  win.on('closed', () => { win = null; }); win.loadURL(BASE + 'index.html');
   // comprobación de la publicación: abre, mira que el juego arrancó y se cierra
   if (process.argv.includes('--comprobar')) win.webContents.once('did-finish-load', () => setTimeout(() => win.webContents.executeJavaScript('window.__RS ? __RS.mode + " " + __RS.ERR.join("|") : "no arrancó"').then(r => { console.log('comprobar:', r); app.exit(/^menu/.test(r) ? 0 : 1); }), 4000));
 }

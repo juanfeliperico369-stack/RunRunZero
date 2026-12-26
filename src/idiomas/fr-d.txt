@@ -115,7 +115,7 @@ Impossible de créer la carte postale
 Nouveau quartier sur ta carte : {s}
 Tu as battu le défi de ton ami !
 Tu as dépassé ton fantôme du jour !
-Ta progression de l'Édition Originale a voyagé à Orbe
+Tes deux parties n'en font plus qu'une
 le verglas
 le séparateur de la voie
 le séparateur de la bifurcation

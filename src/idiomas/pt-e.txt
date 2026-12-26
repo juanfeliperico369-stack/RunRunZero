@@ -2,6 +2,5 @@ Pixel de bairro
 Console de bolso
 Melhor
 Seção especial · Gente de Orbe
-Edição Orbe · entregas com destino!
 Sessão {0}:
 Melhor: {0} / {1}
