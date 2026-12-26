@@ -11,6 +11,7 @@ permissions:
 concurrency: { group: publicar, cancel-in-progress: false }
 jobs:
   apk:
+    if: github.repository == 'juanfeliperico369-stack/RunRunZero'   # la copia privada no publica ni gasta minutos
     name: APK ${{ matrix.ed }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
