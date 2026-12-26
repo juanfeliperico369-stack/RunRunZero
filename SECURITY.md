@@ -30,9 +30,13 @@
     `/prueba/` y `firma.txt` del sitio dice cuál es cuál.
   - **Hoy (19‑dic‑2026) los dos Secrets no existen**: lo confirman los avisos de la última publicación. Créalos (paso 1 de
     abajo) y vuelve a correr «Publicar Run Scooter» para que la 2.7.0 salga firmada con la llave de siempre.
+- **Llaves nuevas desde el 26‑dic‑2026**, a pedido del autor. Las frases de antes ya no sirven. Una APK firmada con las llaves
+  anteriores (hasta la 2.6.0) no se actualiza sola: hay que exportar la partida, desinstalar e instalar la nueva.
 - **Huellas de los certificados** (para comprobar una APK con `apksigner verify --print-certs`):
-  - Original: `09:3B:36:E3:E5:96:81:4C:81:BE:EC:52:38:B6:1C:6B:0D:79:9A:9D:A3:B7:71:B9:83:86:85:8F:73:84:76:44`
-  - Orbe: `C8:47:FE:0B:BD:08:F0:DA:52:92:D7:10:36:16:FB:55:2D:C7:0B:8A:AF:C9:AC:6B:A8:DA:72:7D:D9:9C:08:6A`
+  - Original: `00:94:63:4A:88:21:74:35:29:74:FB:16:B9:50:B4:4D:97:17:B8:47:FB:3F:39:F0:3D:52:AA:7D:2F:5D:C2:0C`
+    (hasta la 2.6.0: `09:3B:36:E3:E5:96:81:4C:81:BE:EC:52:38:B6:1C:6B:0D:79:9A:9D:A3:B7:71:B9:83:86:85:8F:73:84:76:44`)
+  - Orbe: `D5:45:6F:70:4D:E0:7A:27:02:B0:48:71:28:04:48:8E:CC:D5:1B:EA:25:9A:EE:A4:12:52:56:04:9B:75:95:A2`
+    (hasta la 2.6.0: `C8:47:FE:0B:BD:08:F0:DA:52:92:D7:10:36:16:FB:55:2D:C7:0B:8A:AF:C9:AC:6B:A8:DA:72:7D:D9:9C:08:6A`)
 - **La APK sale en modo publicación**:
   - no es depurable;
   - no permite tráfico sin cifrar;

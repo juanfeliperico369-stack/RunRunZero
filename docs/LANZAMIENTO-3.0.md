@@ -18,7 +18,7 @@ En este orden. Lo primero desbloquea lo demás.
 
 1. **La firma (10 minutos, gratis).** En GitHub, repositorio RunRunZero: *Settings → Secrets and variables → Actions → New repository secret*. Crea `FIRMA_ORIGINAL` y `FIRMA_ORBE` con las dos líneas del archivo privado `CLAVES-SECRETAS.txt`. Guarda copia en dos lugares.
    - **Hazlo antes de subir nada a Play.** Sin eso cada archivo sale con una firma distinta y Play rechaza la segunda versión.
-   - Si no encuentras ese archivo, dímelo antes de abrir la ficha: todavía se pueden crear llaves nuevas sin perder nada.
+   - Las llaves se renovaron el 26‑dic‑2026: usa solo el archivo de ese día.
 2. **Volver a publicar.** *Actions → Publicar Run Scooter → Run workflow*. Al terminar, abre esa ejecución y baja `apk-orbe`. Adentro está el archivo `.aab`, que es el que recibe Play.
 3. **Probar 20 minutos en tu celular**, con la lista de abajo.
 4. **Cuenta de Google Play** en [play.google.com/console](https://play.google.com/console): 25 USD una sola vez, documento y 18 años cumplidos. Elige **personal**.

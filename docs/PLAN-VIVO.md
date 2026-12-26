@@ -30,6 +30,7 @@
 | **Regla del autor: «no te salgas tanto de la estética principal basada en la revista de origen»** | Toda la interfaz vuelve a la paleta de EMSAY. Las tintas que cambian el color solo salen si el jugador las elige | Completado; **vale para todo lo que se dibuje después** |
 | Listo para el lanzamiento | Android 16 (API 36), Capacitor 8, pantalla completa nativa, paquete `.aab` | Completado en el código; faltan los pasos del autor |
 | Planes de lanzamiento, negocio y ganancias | `docs/LANZAMIENTO-3.0.md` y `docs/NEGOCIO-3.0.md`, con un tercer escenario de comunidad pequeña | Completado |
+| Llaves de firma nuevas (26‑dic) | Dos llaves RSA 4096, probadas firmando la 3.2.0. Las claves solo las tiene el autor; aquí quedan cifradas (`firma/`) | Completado; crear los dos Secrets es del autor |
 | **Plan de comunidad sin contar con nadie** | `docs/COMUNIDAD.md`: de dónde salen los 12 probadores, mensajes, 14 días y videos. El juego muestra el grupo si se llena `comunidad` en `negocio.json` | Completado; ejecutarlo es del autor |
 
 ### Pedido del 25‑dic (tarde) · 3.1.0 «La Gubia»
