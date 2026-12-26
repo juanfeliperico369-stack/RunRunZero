@@ -30,6 +30,7 @@
 | **Regla del autor: «no te salgas tanto de la estética principal basada en la revista de origen»** | Toda la interfaz vuelve a la paleta de EMSAY. Las tintas que cambian el color solo salen si el jugador las elige | Completado; **vale para todo lo que se dibuje después** |
 | Listo para el lanzamiento | Android 16 (API 36), Capacitor 8, pantalla completa nativa, paquete `.aab` | Completado en el código; faltan los pasos del autor |
 | Planes de lanzamiento, negocio y ganancias | `docs/LANZAMIENTO-3.0.md` y `docs/NEGOCIO-3.0.md`, con un tercer escenario de comunidad pequeña | Completado |
+| APK 3.2.0 con firma estable (26‑dic) | Firmada con las llaves nuevas y puesta como descarga principal. El `.aab` de Google Play se entregó al autor | Completado |
 | Llaves de firma nuevas (26‑dic) | Dos llaves RSA 4096, probadas firmando la 3.2.0. Las claves solo las tiene el autor; aquí quedan cifradas (`firma/`) | Completado; crear los dos Secrets es del autor |
 | Auditoría total por otra IA (26‑dic) | `docs/PROMPT-AUDITORIA.md`: código, juego, idiomas, arte, crítica cruda, destino y negocio | Prompt listo; falta que otra IA la haga |
 | Repositorio privado y lo público, público (26‑dic) | `docs/DOS-REPOSITORIOS.md`. Copia completa en `RunScooter-Privado` | En proceso: limpiar el público espera el sí del autor |
