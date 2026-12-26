@@ -1,10 +1,10 @@
 Run Scooter · huellas SHA-256 de la obra
-Versión 3.2.0 · generado 2026-12-26
+Versión 3.2.1 · generado 2026-12-26
 Titular: el autor, cuenta de GitHub juanfeliperico369-stack (ver AVISO-LEGAL.md)
-Huella del conjunto (sha256 de esta lista): 9f5900b623a63c097f35173d641e285b1ed1fc1cf43e45f5dd1a73b4577af82e
+Huella del conjunto (sha256 de esta lista): 105d36158e660fe44a4062409c7a908e076f657bfab5e09853cb98240ef3d91d
 
 d7fb4280f52f15a955cb49d5961b42a4628ee2180f1b5588a49eaa7da06cd532  AVISO-LEGAL.md
-41297f3aed4f84aa08de5daa0ecefea17ca398566ca794b351db061f2bb52df6  README.md
+bc5c3119f0b648a297c07859fb92a57d93822dc6e98f57e1a958c753ed73661c  README.md
 b47f2e3d3fc132f70c163fb223110ab2baa0c9cdc4eff753126315d5313899d9  src/atavio.js
 a4aa282e3b46a6a2739f1b68e3fcdaa0e1cc185e9e9951dd33ec88ed7655f4de  src/audio.js
 281534d19e2230ca1dd67c1c5697c799777275017ca861a0dbe996941726eb9c  src/campana.js
@@ -108,7 +108,7 @@ f36a62bea4b4306e3dfe54bfaa034865369a956ad03142bb1fcbfbde6e0431fc  src/render.js
 9fc79cc6213e32e718d245ce3248840ff0544a2443325758b5bfe0a3e8d0db66  src/tablero.js
 dbfeded9fee101f16f31f9893f3550f0bf48b079e48167f0052581e73dc00530  src/tienda.js
 10a04a8fe092214093628351136c9b9604785fd455987b93189bbf1849c7e3db  src/trazo.js
-d327339c9a7b8bb641404396c67e4f21f8e6a6217c109e9ac43482ac8ad295f8  src/ui.js
+c204c847e820eac0b9edde23bb30f20720dd768ed8710bc3ae0a31b1c2d41124  src/ui.js
 f0cff4fbd2efa02a3b09666c161390fe0ccd4175a4aa2acb15581a6a58db60ae  tools/android/MainActivity.java
 92d1bc2d7b1b100d77c68a4e5b909e81817467c6853a6eec30aaf751fed9bba1  tools/assets.mjs
 7ec86a96762a899c4ef26c13b1d9193ef87657f86be8883d83f5797d92809043  tools/bot.mjs
@@ -116,6 +116,7 @@ f0cff4fbd2efa02a3b09666c161390fe0ccd4175a4aa2acb15581a6a58db60ae  tools/android/
 c4192fe5c65c4a1c33acde5d266f5859ffc363cc92757f73b4a627b8e79bfb8b  tools/campana.mjs
 95e6ec104f628f09c79b7cd050f9275cb292f29024fdec3433977db15ead0a20  tools/comentarios-tragados.mjs
 498f81aa3670b5b35dda6944d712f5eb6d315a4d3b6db904ab11524ecaf9a352  tools/escritorio.mjs
+195c51a85290a8e95300d48f194aaee39798cdf792ef3673f901e551fc6f080a  tools/ficha.mjs
 4c88959ae458b22b822b8c81939df0ddcb601d24207f169b83d4ee3f689b612d  tools/historia.mjs
 78787fe21629f1e692a4f1055e1b5cabef5b8d23fbe01df7d51717096ae1f1b1  tools/huellas.mjs
 716310edbd65e3d97e2437fbcc9c0d982acd3e3ae5551452d11815c5844269aa  tools/idiomas.mjs
@@ -161,6 +162,11 @@ a25667082bba699629d13ac27585c0dd8da67abdc128a67434bc1478b54ba866  versiones/3.1.
 46d0dd32b649fa0be8c131f0883afc2741b49e31d8c35b03572566c3419f5b98  versiones/3.2.0/RunScooter-original-3.2.0.apk
 9e3bf175c4e22de3b44c7bb5785bb31f659a38ef968d96083cc142fc235297c8  versiones/3.2.0/RunScooter-original-3.2.0.html
 84f20b7e446cb9ef74f562592a0a333ee2432890d0ec918c07e5a7e94b2d19a2  versiones/3.2.0/SHA256SUMS.txt
-76567108a41cdc7ff015d19c9f266236a0f3864de26d02d4d556e16d251697ad  versiones/index.html
-9e3bf175c4e22de3b44c7bb5785bb31f659a38ef968d96083cc142fc235297c8  web/index.html
-85ed0243f0f972c7adf16416e42323363659b04b8c34c88b0f2d4e69cada75a6  web/orbe/index.html
+00955ebcb444dbedf4fe6d170beebd8d58f8e50633faddfdcbf336b0f12c2188  versiones/3.2.1/RunScooter-orbe-3.2.1.apk
+68a7e57bf75be9c6fa05088d05eac97c944f811a0b25b6268c102d5f79fca4e3  versiones/3.2.1/RunScooter-orbe-3.2.1.html
+75ce6a2f92d3dc5e2c771022c4d3ddab66997768d487aafc3dc353b31a5bfb31  versiones/3.2.1/RunScooter-original-3.2.1.apk
+340e97119eb399ae957869bad413e63208cae98b2eba510b129013320601674f  versiones/3.2.1/RunScooter-original-3.2.1.html
+5951f9a3635114c78a173303a06a25f1312603485e3707a6774b367d8a8ebf1e  versiones/3.2.1/SHA256SUMS.txt
+2b90c92e0e8ef399ecf5ee7f819c58e9f1cbb5a23941c36e6b7dc6f55797670b  versiones/index.html
+340e97119eb399ae957869bad413e63208cae98b2eba510b129013320601674f  web/index.html
+68a7e57bf75be9c6fa05088d05eac97c944f811a0b25b6268c102d5f79fca4e3  web/orbe/index.html

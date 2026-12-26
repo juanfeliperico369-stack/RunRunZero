@@ -4,17 +4,21 @@ Novela gráfica jugable: la revista **EMSAY** salió en blanco, las palabras se 
 Corredor en 3D con 100 niveles en 10 temporadas, una carrera sin fin, 16 vehículos (de los tenis al jetpack) y 101 estilos.
 Funciona **sin internet**, en un solo `index.html`, sin librerías externas (motor WebGL propio y audio sintetizado).
 
-## Descargas (versión 3.2.0)
+## Descargas (versión 3.2.1)
 
 | Edición | Web | APK Android |
 |---|---|---|
 | **Original** (la idea del autor) | https://juanfeliperico369-stack.github.io/RunRunZero/ | https://juanfeliperico369-stack.github.io/RunRunZero/RunScooter.apk |
 | **Orbe** (pedidos con destino y mapa) | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/ | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/RunScooter-Orbe.apk |
 | **PC** (Windows, Mac y Linux) | https://juanfeliperico369-stack.github.io/RunRunZero/oficial/ | [Releases](https://github.com/juanfeliperico369-stack/RunRunZero/releases) |
-| **Anteriores** (3.1.1, 3.1.0, 3.0.1, 3.0.0, 2.9.0, 2.8.0, 2.7.0, 2.6.0 y 2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
+| **Anteriores** (3.2.0, 3.1.1, 3.1.0, 3.0.1, 3.0.0, 2.9.0, 2.8.0, 2.7.0, 2.6.0 y 2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
 
 Las dos ediciones son el mismo videojuego con firmas distintas, así que se instalan juntas en el teléfono. Detalles en
 `docs/proyecto/BIBLIA.md`. Derechos: `AVISO-LEGAL.md` y `docs/legal/`. Seguridad: `SECURITY.md`.
+
+## Novedades 3.2.1 (26‑dic‑2026)
+- El aviso del casco sale en el idioma elegido. Era el único texto del juego que se quedaba en español.
+- Material listo para la ficha de Google Play (`docs/FICHA-GOOGLE-PLAY.md` y `tienda/`).
 
 ## Novedades 3.2.0 «La Prensa» (26‑dic‑2026)
 - **Quieto como una app:** ninguna pantalla se arrastra, rebota ni se agranda con los dedos. Solo se mueven las listas que lo necesitan.

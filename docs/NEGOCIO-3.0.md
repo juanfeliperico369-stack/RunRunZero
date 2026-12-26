@@ -63,7 +63,7 @@ De dónde sale con plan, en la mediana de cada parte: PC 582, compras en el celu
 ## 6. Cuatro cosas que debes saber
 1. **La descarga gratis de PC compite con la de 3 USD.** Es la misma. Quien pague en Steam lo hará por apoyo, logros o comodidad. Si quieres vender más allá, la salida limpia es que la descarga gratis traiga las primeras tres temporadas. Lo dejé como pediste: completa.
 2. **La web no puede llevar anuncios de una red hoy.** La página está cerrada a todo lo externo por seguridad, y las redes piden dominio propio. Por ahora muestra avisos propios de EMSAY, que no pagan.
-3. **En las tiendas conviene una sola app, la Edición Orbe.** Dos casi iguales se quitan reseñas entre ellas, y Google puede verlas como contenido repetido. La Original se queda en la web.
+3. **En las tiendas conviene una sola app, la Original.** Lleva los colores de la revista. Dos casi iguales se quitan reseñas entre ellas, y Google puede verlas como contenido repetido. La Orbe se queda en la página.
 4. **Cobros y anuncios están conectados, pero nadie los ha probado.** Hacen falta tus cuentas. Hasta entonces el celular muestra avisos propios y los botones de compra dicen «Pronto».
 
 ## 7. Qué llenar cuando tengas las cuentas
