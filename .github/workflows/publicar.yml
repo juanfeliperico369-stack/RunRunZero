@@ -4,7 +4,7 @@ name: Publicar Run Scooter (APK + GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'apk/**', 'versiones/**', 'firma/**', '.github/workflows/publicar.yml', 'tools/verify.mjs', 'tools/comentarios-tragados.mjs']
+    paths: ['web/**', 'apk/**', 'versiones/**', 'firma/**', 'tools/android/**', '.github/workflows/publicar.yml', 'tools/verify.mjs', 'tools/comentarios-tragados.mjs']
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,24 +39,28 @@ jobs:
           # en la APK el puente nativo de Capacitor inyecta su propio script: la CSP con huella es solo para la web
           sed -i '/http-equiv="Content-Security-Policy"/d' cap/www/index.html
           cd cap && npm init -y >/dev/null
-          npm i --no-audit --no-fund --save-exact @capacitor/core@7.6.11 @capacitor/cli@7.6.11 @capacitor/android@7.6.11 @capacitor/filesystem@7.1.9 @capacitor/share@7.0.4
-          node -e 'require("fs").writeFileSync("capacitor.config.json", JSON.stringify({ appId: process.env.APPID, appName: process.env.NOMBRE, webDir: "www", android: { backgroundColor: process.env.COLOR, allowMixedContent: false, webContentsDebuggingEnabled: false } }))'
+          npm i --no-audit --no-fund --save-exact @capacitor/core@8.7.2 @capacitor/cli@8.7.2 @capacitor/android@8.7.2 @capacitor/filesystem@8.1.7 @capacitor/share@8.0.4 @capacitor/app@8.1.3
+          node -e 'require("fs").writeFileSync("capacitor.config.json", JSON.stringify({ appId: process.env.APPID, appName: process.env.NOMBRE, webDir: "www", android: { backgroundColor: process.env.COLOR, allowMixedContent: false, webContentsDebuggingEnabled: false }, plugins: { SystemBars: { hidden: true } } }))'
           # (3.0) compras de Play: solo si el autor activó la variable COMPRAS_PLAY=si · avisos de AdMob: solo con ADMOB_APP_ANDROID
           # (sin el identificador de la aplicación en el manifiesto, el complemento de AdMob cierra el juego al abrirlo)
           if [ "$COMPRAS" = si ]; then npm i --no-audit --no-fund --save-exact cordova-plugin-purchase@13.20.1; fi
-          if [ -n "$ADMOB" ]; then npm i --no-audit --no-fund --save-exact @capacitor-community/admob@7; fi
+          if [ -n "$ADMOB" ]; then npm i --no-audit --no-fund --save-exact @capacitor-community/admob@8.5.1; fi
           npx cap add android && npx cap sync android
           if [ -n "$ADMOB" ]; then
             echo "$ADMOB" | grep -qE '^ca-app-pub-[0-9]{16}~[0-9]{10}$' || { echo "::error::ADMOB_APP_ANDROID no tiene la forma ca-app-pub-…~…"; exit 1; }
             sed -i "s#</application>#<meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB\"/></application>#" android/app/src/main/AndroidManifest.xml
           fi
       - name: Íconos, orientación y endurecimiento del manifiesto
-        env: { ICONOS: "${{ matrix.iconos }}", COLOR: "${{ matrix.color }}", FONDO: "${{ matrix.fondo }}" }
+        env: { APPID: "${{ matrix.id }}", ICONOS: "${{ matrix.iconos }}", COLOR: "${{ matrix.color }}", FONDO: "${{ matrix.fondo }}" }
         run: |
           cd cap && mkdir -p assets && cp "../$ICONOS"/*.png assets/
           npx --yes @capacitor/assets@3.0.5 generate --android --iconBackgroundColor "$COLOR" --iconBackgroundColorDark "$COLOR" --splashBackgroundColor "$FONDO" --splashBackgroundColorDark "$COLOR" || echo "aviso: no se generaron íconos"
           M=android/app/src/main/AndroidManifest.xml
           sed -i '0,/<activity/s//<activity android:screenOrientation="sensor"/' "$M"
+          # (3.2) Android 16 (API 36, lo que Play exige desde el 31-ago-2026): actividad propia con pantalla completa y bordes de gesto para el juego
+          sed -i '0,/<application/s//<application android:appCategory="game"/' "$M"
+          J=android/app/src/main/java/$(echo "$APPID" | tr . /); mkdir -p "$J" && sed "s/__PAQUETE__/$APPID/" ../tools/android/MainActivity.java > "$J/MainActivity.java"
+          grep -E 'compileSdk|targetSdk|minSdk' android/variables.gradle; grep -qE 'targetSdkVersion *= *36' android/variables.gradle || { echo '::error::la app no apunta a la API 36'; exit 1; }
           # la versión de la app sale de src/ui.js (2.6.0 → versionCode 20600) para que cada APK nueva actualice encima
           VER=$(grep -oE "VERSION = '[0-9.]+'" ../src/ui.js | grep -oE '[0-9.]+'); CODE=$(echo "$VER" | awk -F. '{print $1*10000+$2*100+$3}')
           sed -i -E "s/versionCode [0-9]+/versionCode $CODE/; s/versionName \"[^\"]*\"/versionName \"$VER\"/" android/app/build.gradle

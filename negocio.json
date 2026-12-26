@@ -5,6 +5,7 @@
   "productos": { "todo": "todo_abierto", "llave": "llave_1", "propina1": "propina_1", "propina2": "propina_2", "propina3": "propina_3" },
   "admob": { "android": "", "ios": "" },
   "donar": "",
+  "comunidad": "",
   "pagina": "https://juanfeliperico369-stack.github.io/RunRunZero/oficial/",
   "privacidad": "https://juanfeliperico369-stack.github.io/RunRunZero/privacidad/",
   "descargas": "https://github.com/juanfeliperico369-stack/RunRunZero/releases/latest",

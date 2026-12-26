@@ -1,39 +1,80 @@
-# Plan de lanzamiento de Run Scooter 3.0
+# Plan de lanzamiento de Run Scooter
 
-*25‑dic‑2026. Cada etapa se abre cuando la anterior cumple su meta, no por calendario. Las fechas son la opción más rápida.*
+*26‑dic‑2026, versión 3.2.0. Cada etapa se abre cuando la anterior cumple su meta. Las fechas son la opción más rápida si empiezas esta semana.*
 
 | Etapa | Cuándo | Qué sale | Pasa a la siguiente si… |
 |---|---|---|---|
-| 0. Papeles | Antes de abrir | Firma estable, DNDA, marca, cuentas | La APK sale firmada con tu llave |
-| 1. Web y PC gratis | Enero | Página oficial, Windows, Mac y Linux | 300 personas juegan y la mitad pasa del nivel 3 |
-| 2. Play, prueba cerrada | Enero a febrero | Android para 20 invitados | 14 días sin fallas y 12 siguen activos |
-| 3. Play, Colombia | Febrero o marzo | Gratis, solo Colombia | Nota de 4,2 o más y 20 % vuelve al día siguiente |
-| 4. Play, Latinoamérica y España | Un mes después | Lo mismo | Las compras y avisos cubren los costos |
-| 5. Steam | Página en marzo, venta en junio | 3 USD, sin avisos | 1.000 personas lo tienen en su lista de deseados |
-| 6. iPhone | Después de Steam | Gratis | Hay con qué pagar los 99 USD al año |
-| 7. Epic, Microsoft, Amazon | Al final | 3 USD | Steam vendió más de 200 copias |
+| 0. Papeles | Hasta el 3 de enero | Firma, cuenta de Play, DNDA | La app sale firmada con tu llave |
+| 1. Comunidad | 4 al 17 de enero | Redes, grupo y web gratis | 20 personas listas para probar |
+| 2. Play, prueba cerrada | 18 al 31 de enero | Android para ellas | 12 o más siguen inscritas al día 14 |
+| 3. Permiso de Google | 1 al 10 de febrero | Formulario | Lo aprueban |
+| 4. Play, Colombia | Mediados de febrero | Gratis, solo Colombia | Nota de 4,2 o más y 20 % vuelve al día siguiente |
+| 5. Latinoamérica y España | Marzo | Lo mismo | Sin fallas graves en dos semanas |
+| 6. Steam | Página en marzo, venta en junio | 3 USD, sin avisos | 1.000 personas en la lista de deseados |
+| 7. iPhone, Epic, Microsoft | Después | Según la tienda | Lo ganado paga la entrada |
 
 ## Etapa 0 · Lo que solo puedes hacer tú
-1. **La firma.** Crear los Secrets `FIRMA_ORIGINAL` y `FIRMA_ORBE` (`SECURITY.md`, paso 1). Sin eso, cada APK nueva obliga a desinstalar la anterior.
-2. **Derechos.** Registrar el programa y la obra en la DNDA, y averiguar la marca «Run Scooter» en la SIC (`docs/legal/`). Averigua el nombre antes de pagar tiendas: cambiarlo después cuesta más.
-3. **Cuenta de Google Play** (25 USD). Las cuentas personales nuevas necesitan **12 personas probando durante 14 días seguidos** antes de publicar. Invita a 20, porque si alguien se sale el conteo se daña.
-4. **Dominio propio**, unos 12 USD al año. La página, la privacidad y los anuncios lo van a pedir.
+En este orden. Lo primero desbloquea lo demás.
 
-## Etapa 3 · Por qué Colombia primero
-Un estreno pequeño deja arreglar lo que falla antes de que lo vea el mundo: la nota de las primeras reseñas pesa durante meses. Además la historia, el humor y la ciclovía son de aquí.
+1. **La firma (10 minutos, gratis).** En GitHub, repositorio RunRunZero: *Settings → Secrets and variables → Actions → New repository secret*. Crea `FIRMA_ORIGINAL` y `FIRMA_ORBE` con las dos líneas del archivo privado `CLAVES-SECRETAS.txt`. Guarda copia en dos lugares.
+   - **Hazlo antes de subir nada a Play.** Sin eso cada archivo sale con una firma distinta y Play rechaza la segunda versión.
+   - Si no encuentras ese archivo, dímelo antes de abrir la ficha: todavía se pueden crear llaves nuevas sin perder nada.
+2. **Volver a publicar.** *Actions → Publicar Run Scooter → Run workflow*. Al terminar, abre esa ejecución y baja `apk-orbe`. Adentro está el archivo `.aab`, que es el que recibe Play.
+3. **Probar 20 minutos en tu celular**, con la lista de abajo.
+4. **Cuenta de Google Play** en [play.google.com/console](https://play.google.com/console): 25 USD una sola vez, documento y 18 años cumplidos. Elige **personal**.
+5. **Registrar la obra** en la DNDA, en línea y gratis (`docs/legal/DERECHOS-DE-AUTOR.md`).
+6. **Averiguar el nombre** «Run Scooter» en la SIC y en Play Store antes de gastar en marca. Cambiarlo después cuesta más.
 
-## Etapa 5 · Steam
+**Pueden esperar:** AdMob, dominio, donaciones, Steam y la marca. No frenan la prueba cerrada.
+
+### Lista para tu celular
+- Abrir, jugar los niveles 1 a 3 y cerrar. ¿Guardó?
+- Botón o gesto de Atrás en cada pantalla. En la portada debe pedir una segunda vez.
+- Girar el celular jugando: debe quedar en pausa.
+- Deslizar desde los bordes mientras juegas: no debe salirse.
+- Recibir una llamada en plena carrera.
+- Diez minutos seguidos: ¿se calienta?, ¿baja la fluidez?
+- Modo avión: debe funcionar igual.
+
+## Etapa 2 · Abrir la prueba en Play, paso a paso
+1. **Crear aplicación:** nombre «Run Scooter», español (Latinoamérica), juego, gratis. *Gratis no se puede cambiar a pago después.*
+2. **Una sola app, la Edición Orbe** (`com.juanfeliperico.runscooter.orbe`). Dos casi iguales pueden pasar por contenido repetido y se quitan reseñas. La Original sigue en la web.
+3. **Contenido de la aplicación:**
+   - política de privacidad: `https://juanfeliperico369-stack.github.io/RunRunZero/privacidad/`;
+   - anuncios: el juego muestra avisos propios de EMSAY al terminar un nivel. Declara que **sí** contiene anuncios: es lo prudente y ya quedas listo para AdMob;
+   - público: **13 años en adelante**;
+   - seguridad de los datos: hoy no recoge nada. Al conectar AdMob hay que cambiarlo;
+   - clasificación: responde el cuestionario con la verdad. Hay choques de caricatura, sin sangre.
+4. **Ficha:** ícono, imagen de cabecera, al menos cuatro capturas y los textos.
+5. **Pruebas → Prueba cerrada → Crear versión.** Sube el `.aab`, acepta la firma de Google y elige Colombia más los países de tus probadores.
+6. **Probadores → Grupos de Google.** Pega el correo del grupo. Copia el enlace de participación y mándalo.
+7. **Espera la revisión**, que puede tardar días. **Los 14 días cuentan desde que cada persona se inscribe**, no desde que subes el archivo.
+
+El día a día de la prueba está en `docs/COMUNIDAD.md`, sección 6.
+
+## Etapa 3 · El permiso
+Google hace tres grupos de preguntas ([lista oficial](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)): cómo fue la prueba, para quién es el juego y qué cambiaste. Suele responder en siete días o menos.
+- Di números: «28 inscritos, 17 siguieron, 41 comentarios».
+- Nombra tres cambios concretos, con su versión.
+- Qué lo hace único: «Una novela gráfica que se juega: recorres una ciclovía recogiendo las palabras de una revista en blanco. Sin internet, en diez idiomas y sin nada exclusivo de compra».
+
+## Etapa 4 · La semana del estreno
+- **Lunes:** compra, aviso y «restaurar compras» probados en un celular real, si ya conectaste las cuentas.
+- **Martes:** sale, con un despliegue del 20 %. Un video de 15 segundos.
+- **Miércoles a viernes:** contestar cada reseña y corregir lo que se repita.
+- **Sábado:** carrera del día con código de reto.
+- **Domingo:** no publicar nada. Mirar en qué nivel se va la gente.
+
+**Por qué Colombia primero:** la nota de las primeras reseñas pesa durante meses. Un estreno pequeño deja arreglar lo que falla antes de que lo vea el mundo.
+
+**Arreglos después del estreno:** sí se puede, como dices, y basta con subir otra versión. Dos cosas no se arreglan así: la nota de las primeras reseñas y la firma perdida.
+
+## Reglas de Android que cambiaron este año
+- **Android 16.** Desde el 31 de agosto de 2026 las apps nuevas deben apuntar a la API 36 ([Google](https://developer.android.com/google/play/requirements/target-sdk)). La 3.2.0 ya cumple; la 3.1.1 no.
+- **Descargas fuera de Play.** Google empezó a exigir desarrolladores verificados en cuatro países el 30 de septiembre y lo llevará al resto del mundo en 2027 ([Google](https://android-developers.googleblog.com/2026/06/android-developer-verification.html)). La APK de la página tendrá más trabas. Tu cuenta de Play sirve para verificarte.
+
+## Etapa 6 · Steam
 - **Lo que se conoce:** hay que juntar listas de deseados antes de vender.
-- **Lo poco conocido:** la lista de deseados se llena sobre todo con una demo en Next Fest, y a cada juego le toca **una sola vez**. Hay que llegar con la página lista y la demo pulida. Las fechas de 2027 están por confirmar.
-- La página debe estar publicada al menos dos semanas antes de vender, y hay una espera después de pagar los 100 USD. Confirma los plazos al abrir la cuenta.
-- **Idiomas:** inglés 36,8 %, chino simplificado 23,4 %, ruso 10,1 % y español 4,2 % de los usuarios ([Steam, abril de 2026](https://ixbt.games/en/news/2026/05/03/valve-nazvala-samye-populiarnye-videokarty-steam-v-aprele-2026-goda-i-podtverdila-vazhnost-russkoi-lokalizatsii.html)). El juego ya trae los cuatro. **Antes de vender, una persona nativa debe leer el chino y el ruso:** los traduje yo y nadie los ha revisado.
-
-## Público y privacidad
-El juego no recoge datos ni pide cuentas. Al conectar AdMob eso cambia: la red sí recoge datos. Declara el juego para **13 años o más**, no para niños, o tendrás que usar solo redes aprobadas para menores. Actualiza ese día la política de privacidad.
-
-## La semana del estreno
-- **Lunes:** revisar que compra, aviso y «restaurar compras» funcionen en un celular real.
-- **Martes:** sale. Un video de 15 segundos con el cambio de tinta.
-- **Miércoles a viernes:** responder cada reseña y publicar un arreglo si hace falta.
-- **Sábado:** carrera del día con código de reto, para que la gente rete a sus amigos.
-- **Domingo:** nada nuevo. Mirar en qué nivel se va la gente.
+- **Lo poco conocido:** esa lista se llena sobre todo con una demo en Next Fest, y a cada juego le toca **una sola vez**. Hay que llegar con la página lista y la demo pulida.
+- La página debe estar publicada al menos dos semanas antes de vender. Confirma los plazos al abrir la cuenta.
+- **Idiomas:** inglés 36,8 %, chino simplificado 23,4 %, ruso 10,1 % y español 4,2 % ([Steam, abril de 2026](https://ixbt.games/en/news/2026/05/03/valve-nazvala-samye-populiarnye-videokarty-steam-v-aprele-2026-goda-i-podtverdila-vazhnost-russkoi-lokalizatsii.html)). El juego trae los cuatro, pero **ninguna persona nativa ha leído el chino ni el ruso**.

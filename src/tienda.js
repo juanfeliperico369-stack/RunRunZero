@@ -76,6 +76,7 @@ UI.tienda = function () {
     h += caja('', '💾 Descargar gratis', 'Para Windows, Mac y Linux. Sin internet, sin cuentas y con tu partida en tu computador.', '<button class="btn" data-act="bajar">Descargar</button>');
     if (NEG.tiendas.length) h += caja('', '🛒 También en tiendas', 'Comprarlo ahí es otra forma de apoyarnos.', `<div class="tds">${NEG.tiendas.map((t, i) => `<button class="btn gh" data-act="tiendaExt" data-arg="${i}"${t.u ? '' : ' disabled'}><b>${esc(t.n)}</b><small>${t.u ? esc(t.p) : 'Pronto'}</small></button>`).join('')}</div>`);
   }
+  if (/^https:/.test(NEG.comunidad || '')) h += caja('', '✉ Los lectores de EMSAY', 'Ahí salen los retos del domingo y las páginas que escribe la gente. Cuéntanos también qué te falló.', '<button class="btn pri" data-act="grupo">Entrar al grupo</button>');   /* (3.2) aparece sola cuando el autor pone el enlace en negocio.json */
   if (puedeAbrir()) h += `<div class="opt"><span>Todo abierto<small>Apágalo para ganarlo todo jugando, desde cero. No pierdes nada: puedes volver a encenderlo</small></span><button class="tg${ab ? ' on' : ''}" data-act="abrir">${ab ? 'SÍ' : 'NO'}</button></div>`;
   h += '<div class="qz fino"><p><b>Nada es exclusivo de compra.</b> Los cien niveles entregan todo el catálogo. Tu partida vive en tu aparato: expórtala en Ajustes cuando quieras.</p></div>';
   $('tdBody').innerHTML = h;

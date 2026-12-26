@@ -113,7 +113,9 @@ class MB {
 }
 
 /* ---------- Renderizador ---------- */
-const VS = `attribute vec3 aP;attribute vec3 aN;attribute vec4 aC;attribute vec2 aT;
+const VS = `attribute vec3 aP;attribute vec3 aN;attribute vec4 aQ;attribute vec2 aT;
+#define aC vec4(aQ.r,aQ.g*2.0,aQ.ba)
+
 uniform mat4 uM,uV,uP;uniform vec2 uBend;uniform vec4 uHill;uniform float uH0;uniform float uPal;uniform float uTime;uniform float uSway;uniform vec3 uTint,uTintE,uK0,uK1,uK2,uK3,uK4;
 varying vec3 vN;varying vec3 vC;varying float vE;varying vec2 vT;varying float vD;varying float vH;varying vec3 vW;varying float vPF;
 void main(){vec4 w=uM*vec4(aP,1.0);vH=w.y;vPF=uPal;if(uSway>0.5&&uPal>0.5&&aC.r<0.06&&aP.y>0.9){float sw=sin(uTime*1.7+w.z*0.21+w.x*0.37)*0.045*aP.y;w.x+=sw;w.z+=sw*0.6;}if(uHill.w>0.5){float sa=uHill.z-w.z;w.y+=clamp((sa-150.0)/250.0,0.0,1.0)*(6.0*sin(uHill.x-w.z*0.0105)+2.2*sin(uHill.y-w.z*0.027))-uH0;}vec4 v=uV*w;float z=min(v.z,0.0);v.x+=uBend.x*z*z;v.y+=uBend.y*z*z;
@@ -199,7 +201,7 @@ const R = {
     for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(this.prog, i); U[a.name] = gl.getUniformLocation(this.prog, a.name); }
     const SU = this.SU = {}, n2 = gl.getProgramParameter(this.sprog, gl.ACTIVE_UNIFORMS);
     for (let i = 0; i < n2; i++) { const a = gl.getActiveUniform(this.sprog, i); SU[a.name] = gl.getUniformLocation(this.sprog, a.name); }
-    this.A = ['aP', 'aN', 'aC', 'aT'].map(k => gl.getAttribLocation(this.prog, k));
+    this.A = ['aP', 'aN', 'aQ', 'aT'].map(k => gl.getAttribLocation(this.prog, k));
     this.sA = gl.getAttribLocation(this.sprog, 'aP');
     this.sbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.sbuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
@@ -241,33 +243,49 @@ const R = {
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
   },
+  /* (3.2) Los modelos se arman la primera vez que hacen falta (o en los ratos libres de la portada) y quedan empacados:
+     cada vértice una sola vez y en 28 bytes en vez de 48 (posición exacta, normal en 8 bits, color y textura en 16). */
   _up(m) {
-    const gl = this.gl, x = this.indices(m.data); m.b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.b); gl.bufferData(gl.ARRAY_BUFFER, x ? x.v : m.data, gl.STATIC_DRAW); m.ib = null;
-    if (x) { m.ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, x.i, gl.STATIC_DRAW); }
+    if (!m.p) return; const gl = this.gl, x = m.p; m.b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.b); gl.bufferData(gl.ARRAY_BUFFER, x.v, gl.STATIC_DRAW);
+    m.ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, x.i, gl.STATIC_DRAW); this.last = null;
   },
-  /* (3.1.1) guarda una sola vez cada vértice repetido y una lista de índices: la tarjeta calcula menos y ocupa la mitad. Compara bit a bit, así que el dibujo es idéntico */
-  indices(d) {
-    const n = d.length / 12; if (!n) return null; let T = 16; while (T < n * 2) T *= 2;
-    const u = new Uint32Array(d.buffer, d.byteOffset, d.length), tab = new Int32Array(T).fill(-1), o = new Uint32Array(d.length), i = new Uint16Array(n); let q = 0;
+  empaca(d) {
+    const n = d.length / 12; let T = 16; while (T < n * 2) T *= 2;
+    const u = new Uint32Array(d.buffer, d.byteOffset, d.length), tab = new Int32Array(T).fill(-1), de = new Uint32Array(n), i = new Uint32Array(n); let q = 0;
     for (let j = 0; j < n; j++) {
-      const a = j * 12; let h = 0; for (let k = 0; k < 12; k++) { h = Math.imul(h ^ u[a + k], 0x9e3779b1); h ^= h >>> 15; } h &= T - 1;
+      const a = j * 12; let h = Math.imul(u[a] ^ (u[a + 1] >>> 3), 0x9e3779b1) ^ Math.imul(u[a + 2] ^ (u[a + 3] >>> 5), 0x85ebca6b) ^ Math.imul(u[a + 4] ^ u[a + 6], 0xc2b2ae35) ^ u[a + 10]; h ^= h >>> 15; h = Math.imul(h, 0x9e3779b1); h ^= h >>> 13; h &= T - 1;
       for (;; h = (h + 1) & (T - 1)) {
-        const t = tab[h]; if (t < 0) { if (q > 65534) return null; o.set(u.subarray(a, a + 12), q * 12); tab[h] = q; i[j] = q++; break; }
-        const b = t * 12; let k = 0; while (k < 12 && o[b + k] === u[a + k]) k++; if (k === 12) { i[j] = t; break; }
+        const t = tab[h]; if (t < 0) { de[q] = a; tab[h] = q; i[j] = q++; break; }
+        const b = de[t]; let k = 0; while (k < 12 && u[b + k] === u[a + k]) k++; if (k === 12) { i[j] = t; break; }
       }
     }
-    return { v: o.slice(0, q * 12), i };
+    const v = new ArrayBuffer(q * 28), F = new Float32Array(v), B = new Int8Array(v), S = new Uint16Array(v), c8 = x => Math.round(Math.max(-1, Math.min(1, x)) * 127), c16 = x => Math.round(Math.max(0, Math.min(1, x)) * 65535);
+    for (let j = 0; j < q; j++) {
+      const a = de[j], f = j * 7, b = j * 28, w = j * 14; F[f] = d[a]; F[f + 1] = d[a + 1]; F[f + 2] = d[a + 2]; B[b + 12] = c8(d[a + 3]); B[b + 13] = c8(d[a + 4]); B[b + 14] = c8(d[a + 5]);
+      S[w + 8] = c16(d[a + 6]); S[w + 9] = c16(d[a + 7] / 2); S[w + 10] = c16(d[a + 8]); S[w + 11] = c16(d[a + 9]); S[w + 12] = c16(d[a + 10]); S[w + 13] = c16(d[a + 11]);
+    }
+    return { v, f: F, q, i: q > 65535 ? i : new Uint16Array(i) };
   },
-  mesh(mb) { const m = { data: new Float32Array(mb.d), n: mb.d.length / 12, b: null }; this._up(m); this.meshes.push(m); if (mb.lo) { m.lo = this.mesh(mb.lo); m.lk = mb.lk || 1; } return m; },
+  suelta(m) {   /* lo contrario de empacar: los doce números de cada esquina, para armar la versión lejana */
+    const { v, f, i } = m.p, B = new Int8Array(v), S = new Uint16Array(v), d = new Float32Array(i.length * 12);
+    for (let j = 0; j < i.length; j++) { const t = i[j], a = j * 12; for (let k = 0; k < 3; k++) { d[a + k] = f[t * 7 + k]; d[a + 3 + k] = B[t * 28 + 12 + k] / 127; } for (let k = 0; k < 6; k++) d[a + 6 + k] = S[t * 14 + 8 + k] / 65535 * (k === 1 ? 2 : 1); } return d;
+  },
+  mesh(mb) { const m = { hacer: mb, n: 0, b: null, p: null }; this.meshes.push(m); return m; },
+  arma(m) {
+    let mb = m.hacer; if (!mb) return; m.hacer = null; if (mb.perezoso) mb = mb.perezoso(); const d = new Float32Array(mb.d); m.n = d.length / 12; m.p = this.empaca(d); this._up(m);
+    if (mb.lo) { m.lo = this.mesh(mb.lo); m.lk = mb.lk || 1; }
+  },
+  /* adelanta modelos pendientes mientras quede tiempo; devuelve false cuando ya no falta ninguno */
+  calienta(ms) { const t = performance.now(); if (this.lost) return true; for (let i = this.tibio || 0; i < this.meshes.length; i++) { this.tibio = i; if (this.meshes[i].hacer) { this.arma(this.meshes[i]); if (performance.now() - t > ms) return true; } } this.tibio = this.meshes.length; return false; },
   /* (3.0) versión lejana: junta los vértices que caen en la misma celda y suelta los triángulos que desaparecen (no abre huecos) */
   lejos(m, g = 1) {
-    const d = m.data, N = 12, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (let i = 0; i < d.length; i += N) for (let k = 0; k < 3; k++) { const v = d[i + k]; if (v < a[k]) a[k] = v; if (v > b[k]) b[k] = v; }
+    const d = this.suelta(m), N = 12, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (let i = 0; i < d.length; i += N) for (let k = 0; k < 3; k++) { const v = d[i + k]; if (v < a[k]) a[k] = v; if (v > b[k]) b[k] = v; }
     const c = g * Math.min(0.26, Math.max(0.045, Math.max(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 55)), K = new Map(), id = new Int32Array(d.length / N), P = [];
     for (let i = 0, j = 0; i < d.length; i += N, j++) { const k = Math.round((d[i] - a[0]) / c) * 4194304 + Math.round((d[i + 1] - a[1]) / c) * 2048 + Math.round((d[i + 2] - a[2]) / c); let q = K.get(k); if (q === undefined) { q = P.length; K.set(k, q); P.push([0, 0, 0, 0]); } const o = P[q]; o[0] += d[i]; o[1] += d[i + 1]; o[2] += d[i + 2]; o[3]++; id[j] = q; }
     const o = []; for (let t = 0; t < id.length; t += 3) { if (id[t] === id[t + 1] || id[t + 1] === id[t + 2] || id[t] === id[t + 2]) continue; for (let j = t; j < t + 3; j++) { const q = P[id[j]], i = j * N; o.push(q[0] / q[3], q[1] / q[3], q[2] / q[3]); for (let k = 3; k < N; k++) o.push(d[i + k]); } }
-    return o.length && o.length < d.length * 0.8 ? this.mesh({ d: o }) : m;
+    if (!o.length || o.length >= d.length * 0.8) return m; const x = this.mesh({ d: o }); this.arma(x); return x;
   },
-  free(m) { if (!m) return; if (m.lo) this.free(m.lo); if (m.lq && m.lq !== m) this.free(m.lq); const i = this.meshes.indexOf(m); if (i >= 0) this.meshes.splice(i, 1); this.gl.deleteBuffer(m.b); if (m.ib) this.gl.deleteBuffer(m.ib); if (this.last === m) this.last = null; },
+  free(m) { if (!m) return; if (m.lo) this.free(m.lo); if (m.lq && m.lq !== m) this.free(m.lq); const i = this.meshes.indexOf(m); if (i >= 0) { this.meshes.splice(i, 1); if (i < (this.tibio || 0)) this.tibio--; } if (m.b) this.gl.deleteBuffer(m.b); if (m.ib) this.gl.deleteBuffer(m.ib); if (this.last === m) this.last = null; },
   resize(scale) {
     const d = Math.min(window.devicePixelRatio || 1, 2) * scale; this.dpr = d;
     const w = Math.max(1, Math.round(this.cv.clientWidth * d)), h = Math.max(1, Math.round(this.cv.clientHeight * d));
@@ -276,7 +294,7 @@ const R = {
   },
   // env: {top,hor,fog,fogR,sun,sunC,stars,amb,sunI,emit,L,bend}
   begin(cam, env, time) {
-    const gl = this.gl; if (!gl || this.lost) return false;
+    const gl = this.gl; if (!gl || this.lost) return false; if (this.pide) { const m = this.pide; this.pide = null; if (m.p && m.b) m.lq = this.lejos(m, this.pideG); }
     this._on = !!(this.ink && this.dext && this._fbo()); gl.bindFramebuffer(gl.FRAMEBUFFER, this._on ? this.fb.f : null);
     gl.viewport(0, 0, this.w, this.h);
     gl.clearColor(env.hor[0], env.hor[1], env.hor[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -317,7 +335,7 @@ const R = {
   lodZ: -55, lkMax: 9, tris: 0, _ff: false,   /* (3.0) más allá de esta distancia se dibuja la versión simple del modelo */
   /* (3.1) ¿se puede saltar? Esfera del modelo contra los dos costados y la espalda de la cámara, con la curva de la vía incluida. Arriba y abajo no se recorta (hay cerros). */
   fuera(m, M) {
-    if (m.R === undefined) { const d = m.data, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (let i = 0; i < d.length; i += 12) for (let k = 0; k < 3; k++) { const v = d[i + k]; if (v < a[k]) a[k] = v; if (v > b[k]) b[k] = v; } m.C = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]; let q = 0; for (let i = 0; i < d.length; i += 12) q = Math.max(q, (d[i] - m.C[0]) ** 2 + (d[i + 1] - m.C[1]) ** 2 + (d[i + 2] - m.C[2]) ** 2); m.R = Math.sqrt(q); }
+    if (m.R === undefined) { const d = m.p.f, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (let i = 0; i < d.length; i += 7) for (let k = 0; k < 3; k++) { const v = d[i + k]; if (v < a[k]) a[k] = v; if (v > b[k]) b[k] = v; } m.C = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]; let q = 0; for (let i = 0; i < d.length; i += 7) q = Math.max(q, (d[i] - m.C[0]) ** 2 + (d[i + 1] - m.C[1]) ** 2 + (d[i + 2] - m.C[2]) ** 2); m.R = Math.sqrt(q); }
     const V = this.V, C = m.C, x = M[0] * C[0] + M[4] * C[1] + M[8] * C[2] + M[12], y = M[1] * C[0] + M[5] * C[1] + M[9] * C[2] + M[13], z = M[2] * C[0] + M[6] * C[1] + M[10] * C[2] + M[14];
     const r = m.R * Math.sqrt(Math.max(M[0] * M[0] + M[1] * M[1] + M[2] * M[2], M[4] * M[4] + M[5] * M[5] + M[6] * M[6], M[8] * M[8] + M[9] * M[9] + M[10] * M[10])) * 1.05 + 0.4 + this.hm * (Math.abs(V[4]) + Math.abs(V[6]));
     const vz = V[2] * x + V[6] * y + V[10] * z + V[14]; if (vz - r > 0) return true;
@@ -326,21 +344,21 @@ const R = {
   },
   bx: 0, hm: 12,
   draw(m, M, tint = ONE, tintE = ONE, emit = -1) {
-    if (this.fuera(m, M)) return; const gl = this.gl, U = this.U; if (m.lo && M[14] < this.lodZ * Math.min(m.lk, this.lkMax)) m = m.lo; const bj = this.lodZ > -20; if (m.n > (bj ? 240 : 700) && M[14] < this.lodZ * (bj ? 1.8 : 2.3)) m = m.lq || (m.lq = this.lejos(m, bj ? 1.9 : 1));
+    if (m.hacer) this.arma(m); if (!m.n || this.fuera(m, M)) return; const gl = this.gl, U = this.U; if (m.lo && M[14] < this.lodZ * Math.min(m.lk, this.lkMax)) { m = m.lo; if (m.hacer) this.arma(m); if (!m.n) return; } const bj = this.lodZ > -20; if (m.n > (bj ? 240 : 700) && M[14] < this.lodZ * (bj ? 1.8 : 2.3)) { if (m.lq) m = m.lq; else if (!this.pide) { this.pide = m; this.pideG = bj ? 1.9 : 1; } }   /* la versión lejana se arma entre cuadros, de a una */
     const ff = M[0] * (M[5] * M[10] - M[6] * M[9]) - M[4] * (M[1] * M[10] - M[2] * M[9]) + M[8] * (M[1] * M[6] - M[2] * M[5]) < 0; if (ff !== this._ff) { gl.frontFace(ff ? gl.CW : gl.CCW); this._ff = ff; }   /* los modelos en espejo también reciben bien la luz */
     if (this.last !== m) {
       gl.bindBuffer(gl.ARRAY_BUFFER, m.b);
-      gl.vertexAttribPointer(this.A[0], 3, gl.FLOAT, false, 48, 0);
-      if (this.A[1] >= 0) gl.vertexAttribPointer(this.A[1], 3, gl.FLOAT, false, 48, 12);
-      if (this.A[2] >= 0) gl.vertexAttribPointer(this.A[2], 4, gl.FLOAT, false, 48, 24);
-      if (this.A[3] >= 0) gl.vertexAttribPointer(this.A[3], 2, gl.FLOAT, false, 48, 40);
-      if (m.ib) gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); this.last = m;
+      gl.vertexAttribPointer(this.A[0], 3, gl.FLOAT, false, 28, 0);
+      if (this.A[1] >= 0) gl.vertexAttribPointer(this.A[1], 3, gl.BYTE, true, 28, 12);
+      if (this.A[2] >= 0) gl.vertexAttribPointer(this.A[2], 4, gl.UNSIGNED_SHORT, true, 28, 16);
+      if (this.A[3] >= 0) gl.vertexAttribPointer(this.A[3], 2, gl.UNSIGNED_SHORT, true, 28, 24);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); this.last = m;
     }
     if (this._tint !== tint) { gl.uniform3fv(U.uTint, tint); this._tint = tint; }
     if (this._tintE !== tintE) { gl.uniform3fv(U.uTintE, tintE); this._tintE = tintE; }
     const e = emit < 0 ? this.emit : emit; if (e !== this._e) { gl.uniform1f(U.uEmit, e); this._e = e; }
     gl.uniformMatrix4fv(U.uM, false, M);
-    if (m.ib) gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0); else gl.drawArrays(gl.TRIANGLES, 0, m.n); this.draws++; this.tris += m.n / 3;
+    gl.drawElements(gl.TRIANGLES, m.n, m.p.q > 65535 ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0); this.draws++; this.tris += m.n / 3;
   },
   blend(on, alpha = 1) {
     const gl = this.gl;

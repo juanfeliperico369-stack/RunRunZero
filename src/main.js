@@ -1,6 +1,6 @@
 /* ===== ARRANQUE, BUCLE Y FLUJO DE PARTIDA ===== */
 const Q = [];
-let lastCh = false, lastFree = false, lastRuta = false, lastNiv = 0, G = null, DEMO = null, GAR = null, mode = 'menu', acc = 0, last = 0, now = 0, count = 0, reviveT = 0, overShown = false, autoplay = false, fpsA = [], qChecked = false, misT = 0, confirmFn = null;
+let dtR = 0, lastCh = false, lastFree = false, lastRuta = false, lastNiv = 0, G = null, DEMO = null, GAR = null, mode = 'menu', acc = 0, last = 0, now = 0, count = 0, reviveT = 0, overShown = false, autoplay = false, fpsA = [], misT = 0, confirmFn = null;
 const ERR = [];
 window.addEventListener('error', e => { ERR.push(String(e.message || e)); });
 window.addEventListener('unhandledrejection', e => { ERR.push('promesa: ' + String(e.reason && e.reason.message || e.reason)); });
@@ -8,9 +8,9 @@ window.addEventListener('unhandledrejection', e => { ERR.push('promesa: ' + Stri
 function vib(ms) { if (SV.S.set.vib && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { /* sin vibración */ } }
 function applyQuality() {
   const q = SV.S.set.q, d = window.devicePixelRatio || 1;
-  const sc = q === 'alta' ? 1 : q === 'baja' ? Math.min(1, 1 / d) * 0.8 : Math.min(1, (SV.S.set.qAuto === 'low' ? 1.0 : 1.5) / d);
-  RN.quality = q === 'baja' || (q === 'auto' && SV.S.set.qAuto === 'low') ? 0.6 : 1;
-  R.lodZ = q === 'baja' || (q === 'auto' && SV.S.set.qAuto === 'low') ? -15 : q === 'alta' ? -80 : -46; R.lkMax = R.lodZ > -20 ? 1.2 : R.lodZ > -60 ? 2.2 : 9;
+  const sc = q === 'alta' ? 1 : q === 'baja' ? Math.min(1, 1 / d) * 0.8 : Math.min(1, CAL.E[CAL.niv()][0] / d);
+  RN.quality = CAL.baja() ? 0.6 : 1;
+  R.lodZ = CAL.baja() ? -15 : q === 'alta' ? -80 : -46; R.lkMax = R.lodZ > -20 ? 1.2 : R.lodZ > -60 ? 2.2 : 9;
   R.resize(sc);
 }
 function newDemo() { DEMO = newGame({ seed: (Math.random() * 1e9) | 0, veh: SV.S.veh, ai: true, demo: true, cluesLeft: 0 }); }
@@ -54,7 +54,7 @@ function retoAccept(txt) {
 }
 const daySeed = () => { let h = 2166136261; for (const c of 'RS' + dayKey()) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 function startRun(ch, free, ruta, niv) {
-  const S = SV.S; AU.init(); AU.music(true); if (ch === undefined) { ch = lastCh; free = lastFree; ruta = lastRuta; niv = lastNiv; } lastNiv = niv || 0; lastCh = !!ch; lastFree = !!free && !ch; lastRuta = !!ruta && !ch && !lastFree;
+  const S = SV.S; AU.init(); AU.music(true); PANT.completa(); CAL.v = []; CAL.t = 0; CAL.espera = 1.5; if (ch === undefined) { ch = lastCh; free = lastFree; ruta = lastRuta; niv = lastNiv; } lastNiv = niv || 0; lastCh = !!ch; lastFree = !!free && !ch; lastRuta = !!ruta && !ch && !lastFree;
   for (const o of ['oOver', 'oRevive', 'oPause', 'oDaily', 'oPre', 'oNivel', 'oComic', 'oAviso']) UI.ov(o, 0); UI.hideScreens(); UI.preview = null;
   refreshPlayer();
   /* motor 3.0: el tutorial es opcional (un botón, nunca sale solo). La primera vez solo se avisa; se pide en ⚙️ → Tutorial */
@@ -72,7 +72,7 @@ function startRun(ch, free, ruta, niv) {
   Q.length = 0; acc = 0; overShown = false; reviveT = 0; RN.parts.length = 0; UI.hud = { s: -1, c: -1, d: -1, m: '', pk: '', b: -1, sl: 99, dl: '', en: -1, top: '' };
   $('hud').hidden = false; $('hBanner').innerHTML = ''; UI.tut(-1); $('hCnt').hidden = true;
   if (S.boostTip < 3) { S.boostTip++; setTimeout(() => { if (mode === 'play') UI.toast('⚡ IMPULSO gasta ' + ENL[G.veh.kind].toLowerCase() + ' · ■ FRENO para semáforos, bajadas y animales', 'g'); }, 2600); }
-  G.ch = !!ch; UI.banner(0, G.zseq ? G.zseq[0] : 0); AU.zone = 0; mode = 'play'; if (ch) UI.toast('★ CARRERA DEL DÍA · misma ruta para todos y rivales en pista', 'g'); if (lastFree) { $('hBanner').innerHTML = '<div class="banner"><div class="sp">Sin policía, rivales ni entregas</div><div class="mega">ZONA LIBRE</div></div>'; UI.toast('🛹 Cumple los retos para subir tu habilidad · en pausa terminas la sesión', 'g'); } fpsA = []; qChecked = false;
+  G.ch = !!ch; UI.banner(0, G.zseq ? G.zseq[0] : 0); AU.zone = 0; mode = 'play'; if (ch) UI.toast('★ CARRERA DEL DÍA · misma ruta para todos y rivales en pista', 'g'); if (lastFree) { $('hBanner').innerHTML = '<div class="banner"><div class="sp">Sin policía, rivales ni entregas</div><div class="mega">ZONA LIBRE</div></div>'; UI.toast('🛹 Cumple los retos para subir tu habilidad · en pausa terminas la sesión', 'g'); } fpsA = [];
 }
 function toMenu() {
   mode = 'menu'; G = null; nivClima(null); $('hud').hidden = true; for (const o of ['oOver', 'oRevive', 'oPause', 'oPre', 'oNivel', 'oComic', 'oAviso']) UI.ov(o, 0);
@@ -278,7 +278,7 @@ function act(a, arg, el) {
     case 'preNo': UI.ov('oPre', 0); if (mode === 'over') act('go', 'sNiv'); break;
     case 'preGar': UI.ov('oPre', 0); act('go', 'sGarage'); break;
     case 'cmOk': { UI.ov('oComic', 0); const f = UI.ccb; UI.ccb = null; if (f) f(); break; }
-    case 'ntab': UI.ntab = clamp(arg | 0, 0, 9); UI.tablero(); $('sNiv').scrollTop = 0; break;
+    case 'ntab': UI.ntab = clamp(arg | 0, 0, 9); UI.tablero(); UI.lista('sNiv').scrollTop = 0; break;
     case 'verComic': UI.comic(clamp(arg | 0, 0, 9), false, null); break;
     case 'verFinal': UI.comic(9, true, null); break;
     case 'avOk': AVISO.cerrar(); break;
@@ -287,6 +287,7 @@ function act(a, arg, el) {
     case 'restaurar': TIENDA.restaurar(); break;
     case 'abrir': if (!puedeAbrir()) break; S.abierto = S.abierto ? 0 : 1; SV.fix(); SV.save(); refreshPlayer(); UI.show(UI.cur); UI.toast(S.abierto ? '🔓 Todo abierto' : '🎮 Ahora lo ganas todo jugando', 'g'); break;
     case 'donar': enlace(NEG.donar); break;
+    case 'grupo': enlace(NEG.comunidad); break;
     case 'bajar': enlace(NEG.descargas); break;
     case 'tiendaExt': enlace((NEG.tiendas[+arg] || {}).u); break;
     case 'lang': idioma(arg); break;
@@ -329,7 +330,7 @@ function act(a, arg, el) {
     case 'read': UI.read(+arg); break;
     case 'closeRead': if (el && el.id === 'oRead' || el.tagName === 'BUTTON') { UI.ov('oRead', 0); UI.story(); } break;
     case 'set': S.set[arg] = S.set[arg] ? 0 : 1; SV.save(); if (arg === 'hora') RN.hr = null; if (arg === 'comic') { ponTinta.u = null; S.set.comicAuto = 0; } document.body.classList.toggle('lh', !!S.set.lh); AU.set(S.set.sfx, S.set.music); $('hFps').hidden = !S.set.fps; UI.settings(); break;
-    case 'qual': S.set.q = arg; SV.save(); applyQuality(); UI.settings(); break;
+    case 'qual': S.set.q = arg; S.set.qn = 0; CAL.alto = CAL.techo = CAL.antes = 0; SV.save(); applyQuality(); UI.settings(); break;
     case 'tut': S.tut = 1; S.tutPedido = 1; SV.save(); UI.toast('El tutorial saldrá en tu próxima partida'); break;
     case 'exp': saveFile('runscooter-partidas-' + dayKey() + '.json', exportJSON(), 'application/json').then(ok => ok && UI.toast('Partidas exportadas ✔')); break;
     case 'csv': saveFile('runscooter-partidas-' + dayKey() + '.csv', '﻿' + exportCSV(), 'text/csv').then(ok => ok && UI.toast('CSV exportado ✔')); break;
@@ -372,7 +373,7 @@ function act(a, arg, el) {
 /* (2.7) Postal de la partida: una imagen de 1080 × 1350 para compartir en redes (sin datos personales, sin internet) */
 function postalCanvas(g) {
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const x = c.getContext('2d'), orbe = EDICION === 'orbe';
-  const bg = orbe ? '#2a1a5e' : '#0e6378', ac = orbe ? '#ff2fb3' : '#ffc23a', paper = '#f3efe0', ink = '#151515', T = '"Titulos", "Arial Black", sans-serif', B = '"Cuerpo", Georgia, serif';
+  const bg = orbe ? '#2a1a5e' : '#0e6378', ac = orbe ? '#c0191c' : '#d9a52f', paper = '#f3efe0', ink = '#151515', T = '"Titulos", "Arial Black", sans-serif', B = '"Cuerpo", Georgia, serif';
   x.fillStyle = bg; x.fillRect(0, 0, 1080, 1350);
   for (let i = 0; i < 26; i++) { x.fillStyle = i % 2 ? 'rgba(255,255,255,.04)' : 'rgba(0,0,0,.05)'; x.fillRect(0, i * 52, 1080, 26); }
   x.fillStyle = '#2b2d33'; x.beginPath(); x.moveTo(110, 1350); x.lineTo(470, 610); x.lineTo(610, 610); x.lineTo(970, 1350); x.fill();
@@ -411,9 +412,9 @@ async function postal(g) {
 function mapVisit(z) { const M = SV.S.orbe.zv; if (!ZONES[z]) return; const nuevo = !M[z]; M[z] = (M[z] | 0) + 1; if (nuevo) { SV.S.coins += 50; UI.toast('🗺 Barrio nuevo en tu mapa: ' + ZONES[z].name + ' · ◉ +50', 'g'); } }
 let sw = null;
 function key(k) { if (mode === 'play' && G && G.p.alive && (Q.length < 4 || k === 'k')) Q.push(k); }
-window.addEventListener('pointerdown', e => { if (mode !== 'play') return; if (e.target.closest && e.target.closest('button')) return; if (sw && !sw.used && sw.id !== e.pointerId) return; sw = { x: e.clientX, y: e.clientY, id: e.pointerId, used: false }; }, { passive: true });
+window.addEventListener('pointerdown', e => { if (mode !== 'play') return; if (e.target.closest && e.target.closest('button')) return; if (sw && !sw.used && sw.id !== e.pointerId) return; if (e.pointerType === 'touch' && e.clientY > innerHeight - 10) return;   /* ahí empieza el gesto de ir al inicio */ sw = { x: e.clientX, y: e.clientY, id: e.pointerId, used: false }; }, { passive: true });
 window.addEventListener('pointermove', e => {
-  if (!sw || sw.used || e.pointerId !== sw.id) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y, th = 24;
+  if (!sw || sw.used || e.pointerId !== sw.id) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y, th = clamp(Math.min(innerWidth, innerHeight) * 0.06, 16, 32);
   if (Math.max(Math.abs(dx), Math.abs(dy)) < th) return; sw.used = true;
   key(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'L' : 'R') : (dy < 0 ? 'U' : 'D'));
 }, { passive: true });
@@ -423,25 +424,27 @@ window.addEventListener('keyup', e => { if ((e.key === 'x' || e.key === 'X' || e
 window.addEventListener('keydown', e => {
   const k = e.key, m = { ArrowLeft: 'L', a: 'L', A: 'L', ArrowRight: 'R', d: 'R', D: 'R', ArrowUp: 'U', w: 'U', W: 'U', ' ': 'U', ArrowDown: 'D', s: 'D', S: 'D', f: 'B', F: 'B', Shift: 'B', q: 'Q', Q: 'Q', e: 'E', E: 'E', x: 'K', X: 'K', Control: 'K' }[k];
   if (m && (mode === 'play')) { e.preventDefault(); if (!e.repeat) key(m); return; }
-  if ((k === 'Escape' || k === 'p' || k === 'P') && (mode === 'play' || mode === 'pause')) { e.preventDefault(); pause(mode === 'play'); }
+  if ((k === 'p' || k === 'P') && (mode === 'play' || mode === 'pause')) { e.preventDefault(); pause(mode === 'play'); }
+  if (k === 'Escape' && !(mode === 'menu' && UI.cur === 'sCover' && !PANT.abierta())) { e.preventDefault(); PANT.atras(); }
   if (k === 'Enter' && mode === 'menu' && UI.cur === 'sCover' && !document.querySelector('.ov.on')) nivAbrir(nivMax());
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; act(b.dataset.act, b.dataset.arg, e.target); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (mode === 'play') pause(true); if (AU.ctx) AU.ctx.suspend().catch(() => {}); } else if (AU.ctx) AU.ctx.resume().catch(() => {}); });
-document.addEventListener('contextmenu', e => { if (mode === 'play') e.preventDefault(); });
 
 /* ---- bucle principal ---- */
 function loop(ts) {
   requestAnimationFrame(loop);
-  now = ts / 1000; let dt = Math.min(0.1, Math.max(0, now - (last || now))); last = now;
+  now = ts / 1000; let dt = Math.min(0.1, Math.max(0, now - (last || now))); last = now; dtR = dt;
   try { tick(dt); } catch (e) { ERR.push('tick: ' + (e && e.stack || e)); }
 }
 function tick(dt) {
   let g = DEMO, view = 'menu';
   if (mode === 'menu' && UI.cur === 'sGarage') { g = GAR; view = 'garage'; }
   else if (mode !== 'menu') { g = G; view = 'play'; }
-  if (!g) return;
+  if (!g) return; PANT.jugando(mode === 'play' || mode === 'count');
+  if (mode !== 'play') R.calienta(mode === 'menu' ? 6 : 3);
   if (mode === 'menu' && (UI.cur === 'sRank' || UI.cur === 'sStory' || UI.cur === 'sMis' || UI.cur === 'sAch' || UI.cur === 'sMent' || UI.cur === 'sSet' || UI.cur === 'sNiv' || UI.cur === 'sTienda')) return;
+  if (mode === 'pause') { if (tick.pz > 2 && now - tick.pt < 0.5) return; tick.pz = (tick.pz | 0) + 1; tick.pt = now; dt = 0; } else tick.pz = 0;   /* en pausa la imagen no cambia: no se gasta batería redibujándola */
   if (mode === 'play' || (mode === 'menu' && view === 'menu')) {
     acc += dt; let n = 0;
     while (acc >= DT && n < 14) {
@@ -461,7 +464,7 @@ function tick(dt) {
       if ((misT += dt) > 0.3) { misT = 0; checkMissions(g, false); if (g.niv) nivTick(g, false); }
       if (!g.p.alive && g.p.deadT > 1.1 && !overShown) onDeath();
       fpsA.push(dt); if (fpsA.length > 240) fpsA.shift();
-      if (!qChecked && fpsA.length >= 240 && SV.S.set.q === 'auto') { qChecked = true; const avg = fpsA.reduce((a, b) => a + b, 0) / fpsA.length; if (avg > 1 / 40 && SV.S.set.qAuto !== 'low') { SV.S.set.qAuto = 'low'; SV.save(); applyQuality(); } else if (avg > 1 / 32 && SV.S.set.comic && !SV.S.set.comicAuto) { SV.S.set.comic = 0; SV.S.set.comicAuto = 1; SV.save(); ponTinta.u = null; UI.toast('Apagué la estética de cómic para que ruede fluido. Vuelve a encenderla en Ajustes'); } }
+      CAL.mide(dtR);
     }
   } else if (mode === 'dead' || mode === 'over') {
     if (mode === 'dead') { reviveT -= dt; $('rvRing').textContent = Math.max(0, Math.ceil(reviveT)); if (reviveT <= 0) endRun(); }
@@ -482,10 +485,11 @@ function tick(dt) {
 /* ---- inicio ---- */
 function boot() {
   SV.load(); if (SV._imp) setTimeout(() => UI.toast('🌐 Tu progreso de la Edición Original viajó a Orbe', 'g'), 900);
+  if (SV.S.set.qn > 0 && SV.S.set.qd !== dayKey()) SV.S.set.qn--; SV.S.set.qd = dayKey();   /* cada día prueba un escalón mejor */
   idiomaIni(); const cv = $('cv'); let ok = false;
   try { ok = R.init(cv); } catch (e) { ERR.push('webgl: ' + e.message); }
   if (!ok) { document.body.insertAdjacentHTML('beforeend', '<div class="nogl"><div><h1 class="mega" style="font-size:60px;color:#1d4e79">RUN SCOOTER</h1><p>Tu navegador no tiene WebGL activado. Prueba con Chrome, Safari o Firefox actualizados.</p></div></div>'); return; }
-  applyQuality(); window.addEventListener('resize', () => { applyQuality(); if (UI.cur === 'sCover') UI.fit(); });
+  applyQuality();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => UI.fit()); document.body.classList.toggle('lh', !!SV.S.set.lh);
   RN.init(); AU.set(SV.S.set.sfx, SV.S.set.music);
   const atlas = boot.atlas = () => { try { R.texture(makeAtlas()); } catch (e) { ERR.push('atlas: ' + e.message); } };
@@ -503,9 +507,9 @@ function boot() {
   setTimeout(() => { const S = SV.S; if (S.daily.last !== dayKey()) claimDaily(); }, 600);
   /* (2.8) un enlace con #reto=XXXXXX acepta el reto de un amigo; el código se valida y se borra de la barra */
   const hm = /[#&]reto=([0-9A-Za-z-]{6,12})/.exec(location.hash || ''); if (hm) { setTimeout(() => retoAccept(hm[1]), 1400); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* sin historial */ } }
-  TIENDA.iniciar(); AVISO.iniciar();
+  TIENDA.iniciar(); AVISO.iniciar(); PANT.iniciar();
   requestAnimationFrame(loop);
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !window.Capacitor && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(e => ERR.push('sw: ' + e.message));
 }
-window.__RS = { AU, simulate, aiThink, ERR, get G() { return G; }, get mode() { return mode; }, get S() { return SV.S; }, start: startRun, menu: toMenu, act, key, set autoplay(v) { autoplay = !!v; }, R, RN, UI, SV, exportJSON, exportCSV, importJSON, VERSION, NIV, REW, CANAL, startNivel: n => startRun(false, false, false, n), nivTick, TIENDA, AVISO, dib: { vin: () => TEMP.flatMap(T => T.comic.slice(0, 2).map((v, i) => COMIC.vin(v, T.col, i))), guias: () => Object.keys(CARA2).filter(k => k === 'loca' || k === 'sombra').map(k => avatar(guiaDe(k))), ico: () => Object.values(ICO.V).map((d, i) => ICO.svg(Object.keys(ICO.V)[i])) } };
+window.__RS = { AU, simulate, aiThink, ERR, get G() { return G; }, get mode() { return mode; }, get S() { return SV.S; }, start: startRun, menu: toMenu, act, key, set autoplay(v) { autoplay = !!v; }, R, RN, UI, SV, exportJSON, exportCSV, importJSON, VERSION, NIV, REW, CANAL, PANT, CAL, startNivel: n => startRun(false, false, false, n), nivTick, TIENDA, AVISO, dib: { vin: () => TEMP.flatMap(T => T.comic.slice(0, 2).map((v, i) => COMIC.vin(v, T.col, i))), guias: () => Object.keys(CARA2).filter(k => k === 'loca' || k === 'sombra').map(k => avatar(guiaDe(k))), ico: () => Object.values(ICO.V).map((d, i) => ICO.svg(Object.keys(ICO.V)[i])) } };
 boot();

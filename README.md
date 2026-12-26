@@ -4,17 +4,25 @@ Novela gráfica jugable: la revista **EMSAY** salió en blanco, las palabras se 
 Corredor en 3D con 100 niveles en 10 temporadas, una carrera sin fin, 16 vehículos (de los tenis al jetpack) y 101 estilos.
 Funciona **sin internet**, en un solo `index.html`, sin librerías externas (motor WebGL propio y audio sintetizado).
 
-## Descargas (versión 3.1.1)
+## Descargas (versión 3.2.0)
 
 | Edición | Web | APK Android |
 |---|---|---|
 | **Original** (la idea del autor) | https://juanfeliperico369-stack.github.io/RunRunZero/ | https://juanfeliperico369-stack.github.io/RunRunZero/RunScooter.apk |
 | **Orbe** (pedidos con destino y mapa) | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/ | https://juanfeliperico369-stack.github.io/RunRunZero/orbe/RunScooter-Orbe.apk |
 | **PC** (Windows, Mac y Linux) | https://juanfeliperico369-stack.github.io/RunRunZero/oficial/ | [Releases](https://github.com/juanfeliperico369-stack/RunRunZero/releases) |
-| **Anteriores** (3.1.0, 3.0.1, 3.0.0, 2.9.0, 2.8.0, 2.7.0, 2.6.0 y 2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
+| **Anteriores** (3.1.1, 3.1.0, 3.0.1, 3.0.0, 2.9.0, 2.8.0, 2.7.0, 2.6.0 y 2.5.1) | https://juanfeliperico369-stack.github.io/RunRunZero/versiones/ | en la misma página |
 
 Las dos ediciones son el mismo videojuego con firmas distintas, así que se instalan juntas en el teléfono. Detalles en
 `docs/proyecto/BIBLIA.md`. Derechos: `AVISO-LEGAL.md` y `docs/legal/`. Seguridad: `SECURITY.md`.
+
+## Novedades 3.2.0 «La Prensa» (26‑dic‑2026)
+- **Quieto como una app:** ninguna pantalla se arrastra, rebota ni se agranda con los dedos. Solo se mueven las listas que lo necesitan.
+- **Para cualquier pantalla:** celulares pequeños, altos, plegables, tabletas, a lo ancho y monitores. Respeta la muesca y la barra del sistema, con botones o con gestos.
+- **Atrás hace lo que se espera:** cierra la ventana, vuelve a la portada, pausa la carrera y solo sale tras avisar.
+- **Arranca más rápido:** los modelos se arman cuando hacen falta y ocupan 6 MB en vez de 53. La calidad se ajusta sola al celular.
+- **Los colores de EMSAY:** petróleo, crema, mostaza, marino y rojo en toda la interfaz. Se quitaron los tonos vivos que no eran de la revista.
+- **Android 16:** la app cumple el nivel que hoy exige Google Play.
 
 ## Novedades 3.1.1 (25‑dic‑2026)
 - **La mitad de memoria en los modelos:** cada vértice repetido se guarda una sola vez, así que el celular calcula menos. El dibujo es idéntico.
