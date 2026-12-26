@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url); const { chromium } = require('playwright');
 const root = new URL('../', import.meta.url).pathname, web = root + 'web/', VERSION = (fs.readFileSync(root + 'src/ui.js', 'utf8').match(/VERSION = '([\d.]+)'/) || [])[1];
 const fonts = fs.readFileSync(root + 'src/fonts.css', 'utf8');
-const TH = { original: { bg: '#0e6378', pa: '#f8ebca', am: '#ffc23a', ink: '#1d4e79', red: '#c0191c', band: 'EMSAY', k: 'sin fin' }, orbe: { bg: '#3b2377', pa: '#f7f1fb', am: '#ff9bd2', ink: '#2a1a5e', red: '#d4157f', band: 'ORBE', k: 'edición orbe' } };
+const TH = { original: { bg: '#0e6378', pa: '#f8ebca', am: '#d9a52f', ink: '#1d4e79', red: '#c0191c', band: 'EMSAY', k: 'sin fin' }, orbe: { bg: '#3b2377', pa: '#f7f1fb', am: '#ff9bd2', ink: '#2a1a5e', red: '#d4157f', band: 'ORBE', k: 'edición orbe' } };
 let T = TH.original;
 const icon = (S, kind) => `<!doctype html><html><head><style>${fonts}
 *{margin:0;box-sizing:border-box}html,body{width:${S}px;height:${S}px;overflow:hidden}
@@ -41,10 +41,10 @@ await shot(`<!doctype html><html><head><style>${fonts}*{margin:0;box-sizing:bord
 .l{position:absolute;left:0;top:0;width:470px;height:630px;display:flex;flex-direction:column;padding:0 34px;color:#1d4e79}
 .band{position:absolute;left:0;top:0;width:1200px;height:58px;background:${T.bg};display:flex;color:#fff;font:30px Titulos,sans-serif;align-items:center;padding-left:34px;z-index:3}
 .band span{margin-left:auto;background:#efdcae;color:#0e6378;height:58px;display:flex;align-items:center;padding:0 26px;font-size:24px}
-.t1{font-size:232px;line-height:.8;margin-top:96px}.t1{text-shadow:7px 6px 0 #ffc23a}.t2{font-size:112px;line-height:.9;color:#c0191c;text-shadow:4px 3px 0 #1d4e79}
+.t1{font-size:232px;line-height:.8;margin-top:96px}.t1{text-shadow:7px 6px 0 #d9a52f}.t2{font-size:112px;line-height:.9;color:#c0191c;text-shadow:4px 3px 0 #1d4e79}
 .k{font:italic 800 32px Cuerpo,sans-serif;color:#15130f;margin:10px 0 14px}.tag{font-size:44px;color:#0e6378;line-height:.9}
 .ph{position:absolute;right:0;top:58px;width:730px;height:572px;background:url(data:image/png;base64,${b64}) center/cover;border-left:8px solid #15130f}
-.adv{position:absolute;right:26px;bottom:24px;background:#ffc23a;border:3px solid #15130f;font-size:20px;text-align:center;padding:4px 10px;line-height:.9;color:#15130f;box-shadow:5px 5px 0 #c0191c}
+.adv{position:absolute;right:26px;bottom:24px;background:#d9a52f;border:3px solid #15130f;font-size:20px;text-align:center;padding:4px 10px;line-height:.9;color:#15130f;box-shadow:5px 5px 0 #c0191c}
 .adv b{display:block;font-size:30px;font-weight:400;background:#15130f;color:#f3efe0;margin:3px -10px;padding:2px}
 .foot{position:absolute;left:0;bottom:0;width:470px;height:46px;background:#efdcae;display:flex;align-items:center;padding-left:34px;font-size:24px;color:#1d4e79}</style></head><body>
 <div class="band">${T.band === 'ORBE' ? 'EMSAY · EDICIÓN ORBE' : 'EMSAY'}<span>DISPONIBLE CADA DOMINGO</span></div><div class="ph"></div>
