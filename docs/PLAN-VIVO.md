@@ -21,6 +21,17 @@
 | Cuentas, firma, DNDA y marca | Lista en `docs/LANZAMIENTO-3.0.md`, etapa 0 | Del autor |
 | Prueba en celulares reales | Solo se probó en navegador de escritorio con tamaño de celular | Pendiente |
 
+### Pedido del 25‑dic (noche) · 3.2.0 «La Prensa»
+| Pedido | Qué se hizo | Estado |
+|---|---|---|
+| Optimizar y mejorar el rendimiento | Modelos que se arman al usarse y quedan empacados: de 53 a 6 MB. Arranque en la mitad del tiempo en la prueba con procesador 6 veces más lento. Calidad que baja y sube sola | Completado; sin medir en un celular real |
+| Todo tipo de pantalla, con botones o gestos | Revisado en 18 tamaños, de 320×568 a 2560×1080, y en español, alemán, ruso y japonés. Muesca, barra y bordes respetados | Completado |
+| Que no se mueva como una página | Solo se desliza el contenido largo. Sin rebote, pellizco ni doble toque. Atrás único (`src/pantalla.js`) | Completado |
+| **Regla del autor: «no te salgas tanto de la estética principal basada en la revista de origen»** | Toda la interfaz vuelve a la paleta de EMSAY. Las tintas que cambian el color solo salen si el jugador las elige | Completado; **vale para todo lo que se dibuje después** |
+| Listo para el lanzamiento | Android 16 (API 36), Capacitor 8, pantalla completa nativa, paquete `.aab` | Completado en el código; faltan los pasos del autor |
+| Planes de lanzamiento, negocio y ganancias | `docs/LANZAMIENTO-3.0.md` y `docs/NEGOCIO-3.0.md`, con un tercer escenario de comunidad pequeña | Completado |
+| **Plan de comunidad sin contar con nadie** | `docs/COMUNIDAD.md`: de dónde salen los 12 probadores, mensajes, 14 días y videos. El juego muestra el grupo si se llena `comunidad` en `negocio.json` | Completado; ejecutarlo es del autor |
+
 ### Pedido del 25‑dic (tarde) · 3.1.0 «La Gubia»
 | Pedido | Qué se hizo | Estado |
 |---|---|---|

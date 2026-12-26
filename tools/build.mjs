@@ -7,7 +7,7 @@ import fs from 'node:fs'; import crypto from 'node:crypto'; import { execSync } 
 import { cargaIdiomas } from './idiomas.mjs';
 const root = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'), src = root + 'src/', out = process.env.SALIDA || root + 'web/';
 const URL_PUB = process.env.PUB_URL || 'https://juanfeliperico369-stack.github.io/RunRunZero/';
-const order = ['sonido-guardian', 'engine', 'data', 'story', 'campana', 'game', 'models', 'models2', 'esculpe', 'render', 'atavio', 'audio', 'musica', 'i18n', 'trazo', 'ui', 'comic', 'tienda', 'tablero', 'main'];
+const order = ['sonido-guardian', 'engine', 'data', 'story', 'campana', 'game', 'models', 'models2', 'esculpe', 'render', 'atavio', 'audio', 'musica', 'i18n', 'trazo', 'ui', 'comic', 'tienda', 'tablero', 'pantalla', 'main'];
 const CANAL = process.env.CANAL || 'web'; if (!['web', 'movil', 'pago'].includes(CANAL)) throw new Error('CANAL: web, movil o pago');   /* (3.0) movil = Play Store e iOS · pago = tiendas de PC */
 let js = "(()=>{'use strict';\n" + order.map(f => `/* ---- ${f}.js ---- */\n` + fs.readFileSync(src + f + '.js', 'utf8')).join('\n') + '\n})();';
 js = js.replace("const CANAL = 'web';", () => `const CANAL = '${CANAL}';`).replace(/\/\*NEGOCIO\*\/[\s\S]*?\/\*FIN\*\//, () => { const N = JSON.parse(fs.readFileSync(root + 'negocio.json', 'utf8')); delete N._; return JSON.stringify(N); }).replace(/\/\*IDIOMAS\*\/[\s\S]*?\/\*FIN\*\//, () => JSON.stringify(cargaIdiomas(src + 'idiomas/')));

@@ -1,10 +1,11 @@
-# El negocio de Run Scooter 3.0
+# El negocio de Run Scooter
 
-*25‑dic‑2026. Las cifras de ingresos son estimaciones propias, no promesas. Se repiten con `node tools/negocio-sim.mjs`.*
+*26‑dic‑2026. Las cifras de ingresos son estimaciones propias, no promesas. Se repiten con `node tools/negocio-sim.mjs`.*
 
 ## 1. En corto
 - **Sin plan de difusión**, lo más probable es ganar unos **270 USD en dos años**, menos que los 447 USD que cuesta estar en todas las tiendas.
-- **Con el plan de lanzamiento y comunidad**, lo más probable son unos **1.900 USD**, y 1 de cada 6 simulaciones pasa de 5.000 USD.
+- **Con una comunidad pequeña** (el caso que veo más realista empezando sin contactos), unos **600 USD**. Cubre los costos 6 de cada 10 veces.
+- **Con el plan de lanzamiento y comunidad completo**, lo más probable son unos **1.900 USD**, y 1 de cada 6 simulaciones pasa de 5.000 USD.
 - **Lo que mueve la aguja es cuánta gente llega**, no el precio ni la cantidad de anuncios. Por eso conviene entrar a las tiendas de a una.
 
 Estas cifras son más bajas que las del informe de la 2.7 (`docs/proyecto/MERCADO-FUTURO-Y-LANZAMIENTO.md`). Aquel suponía 15.000 y 60.000 instalaciones; este supone 3.000 y 25.000, más prudente para un juego nuevo sin presupuesto.
@@ -35,15 +36,16 @@ Estas cifras son más bajas que las del informe de la 2.7 (`docs/proyecto/MERCAD
 | USD después de comisiones, antes de impuestos | Mala suerte (P10) | Lo más probable (P50) | Buena suerte (P90) | Cubre los costos |
 |---|---|---|---|---|
 | Sin plan | 83 | 267 | 935 | 30 % de las veces |
-| Con plan | 589 | 1.908 | 6.948 | 94 % de las veces |
+| Comunidad pequeña | 187 | 599 | 2.185 | 62 % de las veces |
+| Con plan completo | 586 | 1.911 | 6.828 | 94 % de las veces |
 
-De dónde sale con plan, en la mediana de cada parte: PC 588, compras en el celular 373, avisos 334, donaciones 29.
+De dónde sale con plan, en la mediana de cada parte: PC 582, compras en el celular 371, avisos 331, donaciones 30.
 
 **Supuestos:**
 | Dato | Rango | Origen |
 |---|---|---|
-| Instalaciones en celular | mediana 3.000 sin plan, 25.000 con plan | Supuesto propio |
-| Copias de PC | mediana 80 y 500, menos 10 % a 50 % por la descarga gratis | Supuesto propio |
+| Instalaciones en celular | mediana 3.000 sin plan, 8.000 con comunidad pequeña, 25.000 con plan completo | Supuesto propio |
+| Copias de PC | mediana 80, 150 y 500, menos 10 % a 50 % por la descarga gratis | Supuesto propio |
 | Niveles que termina cada persona | 3 a 15 en promedio | Supuesto propio, a partir de la retención de arriba |
 | Pago por mil avisos | 0,8 a 6 USD | En EE. UU. ronda los 14 USD ([Adapty](https://adapty.io/blog/mobile-interstitial-ads/)); en Latinoamérica paga mucho menos y solo hallé un dato de 2018 |
 | Quien compra «Todo abierto» | 0,2 % a 1,2 % | Supuesto propio |
@@ -66,3 +68,17 @@ De dónde sale con plan, en la mediana de cada parte: PC 588, compras en el celu
 
 ## 7. Qué llenar cuando tengas las cuentas
 Todo va en `negocio.json`: enlaces de tiendas y donación, e identificadores de AdMob. Son datos públicos; **las contraseñas nunca van ahí**. En GitHub: los Secrets de firma, y las variables `COMPRAS_PLAY=si` y `ADMOB_APP_ANDROID`.
+
+## 8. En qué orden gastar
+| Cuándo | Qué | USD | Solo si… |
+|---|---|---|---|
+| Ahora | Google Play | 25 | Siempre |
+| Tras el estreno en Colombia | Dominio | 12 al año | Vas a conectar AdMob |
+| Marzo | Steam | 100 | La gente vuelve al día siguiente (20 % o más) |
+| Después | App Store | 99 al año | Lo ganado lo paga |
+| Al final | Epic | 100 | Steam vendió más de 200 copias |
+
+**La entrada real cuesta 25 USD, no 447.** Con ese orden, el peor caso es perder 25 dólares y no 447.
+
+## 9. Lo que de verdad puede dejar
+La plata de los dos primeros años es poca en casi todos los casos. Lo que queda es otra cosa: un juego publicado en diez idiomas, un personaje y un mundo propios, y gente que ya te conoce para el siguiente juego. Con eso se puede aspirar a convocatorias de cultura digital, a trabajos por encargo y a que EMSAY salga en papel. Nada de eso está en la simulación porque no tengo cómo medirlo.

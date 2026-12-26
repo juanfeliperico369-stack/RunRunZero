@@ -88,10 +88,10 @@ UI.nivCard = function () {
   const C = SV.S.camp, n = nivMax(), L = NIV[n], T = TEMP[L.s], p = C.pn === n ? L.p.filter((q, i) => C['p' + i] >= q.n).length : 0;
   $('cNiv').innerHTML = `<button class="ncard" data-act="nivAbre" data-arg="${n}" style="--c0:${T.col[0]};--c1:${T.col[1]};--c2:${T.col[2]}"><span class="num">${n}</span><span class="tx"><small>${esc(T.t)}</small><b>${esc(L.t)}</b><em>${[0, 1, 2].map(i => i < p ? '●' : '○').join(' ')}</em></span><span class="go">▶</span></button>`;
 };
-const ACENTO = { x2: '#ff8a5c', x3: '#39c8ff', x4: '#d8a93a', x5: '#ff5a4d', x6: '#f4a6c0', x7: '#ff7a45', x8: '#7fb6ff', x9: '#c9ccd2' };
+const TINTA_REV = { x4: 1, x5: 1, x9: 1 };   /* (3.2) sin elegir tinta, los niveles usan la de la revista; solo grabado, rojo y gris cambian con la historia */
 /* la tinta que toca: la elegida; o la de la temporada en los niveles; o una distinta por edición en el modo sin fin */
 function ponTinta(g) {
-  const S = SV.S, id = S.cos.tinta || 'x0', mt = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; let t = id;
-  if (id === 'x0') { if (g && g.niv) t = TEMP[g.niv.s].tinta; else if (g && !g.demo) { const L = COS.tinta.filter(c => c.k && (c.id === 'x1' || tieneC(c.id))); t = L[g.edition % L.length].id; } else t = TEMP[NIV[nivMax()].s].tinta; }
-  if (UI.tp) t = UI.tp; if (!S.set.comic) t = 'x0'; if (t === ponTinta.u) return; ponTinta.u = t; RN.setTinta(t, mt); const px = !!(COSI[t] && COSI[t].pix); if (px !== PIXEL()) { document.body.classList.toggle('pix', px); for (const e of document.querySelectorAll('#ui .et')) if (e._eo !== undefined) e.innerHTML = ICO.html(tr(e._eo)); if (!g || g.demo) setTimeout(() => { const cu = UI.cur; if ($(cu) && cu !== 'sCover') { const y = $(cu).scrollTop; UI.show(cu); $(cu).scrollTop = y; } }, 0); } document.body.dataset.tinta = t; document.body.style.setProperty('--tc', ACENTO[t] || '#ffc23a');
+  const S = SV.S, id = S.cos.tinta || 'x0', mt = (ponTinta.mq || (ponTinta.mq = matchMedia('(prefers-reduced-motion: reduce)'))).matches; let t = id;
+  if (id === 'x0') { if (g && g.niv) t = TINTA_REV[TEMP[g.niv.s].tinta] ? TEMP[g.niv.s].tinta : 'x1'; else if (g && !g.demo) { const L = COS.tinta.filter(c => c.k && (c.id === 'x1' || (TINTA_REV[c.id] && tieneC(c.id)))); t = L[g.edition % L.length].id; } else t = 'x1'; }
+  if (UI.tp) t = UI.tp; if (!S.set.comic) t = 'x0'; if (t === ponTinta.u) return; ponTinta.u = t; RN.setTinta(t, mt); const px = !!(COSI[t] && COSI[t].pix); if (px !== PIXEL()) { document.body.classList.toggle('pix', px); for (const e of document.querySelectorAll('#ui .et')) if (e._eo !== undefined) e.innerHTML = ICO.html(tr(e._eo)); if (!g || g.demo) setTimeout(() => { const cu = UI.cur; if ($(cu) && cu !== 'sCover') { const y = UI.lista(cu).scrollTop; UI.show(cu); UI.lista(cu).scrollTop = y; } }, 0); } document.body.dataset.tinta = t; document.body.style.setProperty('--tc', '#d9a52f');
 }

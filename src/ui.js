@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let fmtL = '', fmtF = null; const fmt = n => { const l = LOC(); if (l !== fmtL) { fmtL = l; fmtF = new Intl.NumberFormat(l); } return fmtF.format(Math.round(n)); };   /* (3.1) el formateador se guarda: se usa en cada cuadro */
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const VERSION = '3.1.1', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
+const VERSION = '3.2.0', EDICION = 'original', SKEY = EDICION === 'orbe' ? 'runscooter.orbe.v1' : 'runscooter.v1';   /* (2.6) build.mjs cambia EDICION a 'orbe' para la segunda edición (guardado aparte) */
 const MREW = [100, 200, 350, 550, 800], MXP = [150, 300, 500, 800, 1200], DAILY = [100, 150, 200, 's1', 300, 400, 's3'];
 
 const SV = {
@@ -12,7 +12,7 @@ const SV = {
     return { v: 1, coins: 0, stars: 0, xp: 0, best: 0, bestDist: 0, veh: 'foot', owned: { foot: 1 }, cos: { casco: 'h0', ropa: 'r0', pintura: 'p0', estela: 't0', mascota: 'm0', piel: 's0', pelo: 'k0', cara: 'f0', espalda: 'b0', camara: 'c0', tinta: 'x0' }, ownedCos: { h0: 1, r0: 1, p0: 1, t0: 1, m0: 1 }, ach: {},
       fit: 25, skill: 0, inj: 0, ment: {}, vup: {}, cnt: { footM: 0, near: 0, perf: 0, boosts: 0, civic: 0, grind: 0, duels: 0, esc: 0 }, riv: { w: 0, l: 0 },
       up: { magnet: 0, turbo: 0, x2: 0, gift: 0, en: 0, rue: 0, fre: 0, mor: 0 }, clues: 0, readClues: 0, mis: [], misLvl: {}, misDone: 0, daily: { last: '', streak: 0 }, ch: { day: '', best: 0, rew: '' }, word: { day: '', got: '', done: 0, doneDay: '' }, boostTip: 0, rank: 0,
-      set: { sfx: 1, music: 1, vib: 1, q: 'auto', fps: 0, lh: 0, mus: 'mix', hora: 1, comic: 1, lang: '' }, camp: { n: 1, pn: 0, p0: 0, p1: 0, p2: 0, hist: {}, vis: {}, adv: 0, fin: 0 }, abierto: CANAL === 'movil' ? 0 : 1, sinAvisos: 0, llaves: 0, propinas: 0, txs: '', orbe: { zv: {}, ped: 0, imp: 0 }, ghost: { day: '', d: 0, p: '' }, reto: { day: '', d: 0, ed: 0 }, clases: {}, tut: 1, runs: [], tot: { runs: 0, dist: 0, coins: 0, time: 0, deliv: 0 }, created: Date.now() };
+      set: { sfx: 1, music: 1, vib: 1, q: 'auto', fps: 0, lh: 0, mus: 'mix', full: 1, qn: 0, qd: '', hora: 1, comic: 1, lang: '' }, camp: { n: 1, pn: 0, p0: 0, p1: 0, p2: 0, hist: {}, vis: {}, adv: 0, fin: 0 }, abierto: CANAL === 'movil' ? 0 : 1, sinAvisos: 0, llaves: 0, propinas: 0, txs: '', orbe: { zv: {}, ped: 0, imp: 0 }, ghost: { day: '', d: 0, p: '' }, reto: { day: '', d: 0, ed: 0 }, clases: {}, tut: 1, runs: [], tot: { runs: 0, dist: 0, coins: 0, time: 0, deliv: 0 }, created: Date.now() };
   },
   merge(a, b) {
     if (!b || typeof b !== 'object' || Array.isArray(b)) return a;
@@ -54,7 +54,7 @@ const vupCost = (v, lv) => Math.round(Math.max(250, v.price * 0.1) * (lv + 1) / 
 const DSVG = { get per() { return ICO.svg('diario'); }, get rev() { return ICO.svg('revista'); }, get cor() { return ICO.svg('sobre'); }, get pos() { return ICO.svg('poster'); }, get kio() { return ICO.svg('caja'); } };
 const DNAME = { per: 'Periódico', rev: 'Revista', cor: 'Correo', pos: 'Póster', kio: 'Paquete' };
 const UICO = { magnet: 'iman', turbo: 'rayo', x2: 'por2', gift: 'trebol', en: 'corazon', rue: 'tenis', fre: 'freno', mor: 'morral' };
-const KIND = { h: 'Fuerza', e: 'Eléctrico', m: 'Motor', f: 'Especial' }, ENL = { h: 'ALIENTO', e: 'BATERÍA', m: 'GASOLINA', f: 'COMBUSTIBLE' }, DICO = { per: '📰', rev: '📖', cor: '✉', pos: '🖼', kio: '📦' }, DCOLS = { per: '#8a8f96', rev: '#39c8ff', cor: '#ffc23a', pos: '#ff2fb3', kio: '#2dffb3' };
+const KIND = { h: 'Fuerza', e: 'Eléctrico', m: 'Motor', f: 'Especial' }, ENL = { h: 'ALIENTO', e: 'BATERÍA', m: 'GASOLINA', f: 'COMBUSTIBLE' }, DICO = { per: '📰', rev: '📖', cor: '✉', pos: '🖼', kio: '📦' }, DCOLS = { per: '#8a8f96', rev: '#6f9fa8', cor: '#d9a52f', pos: '#b5402f', kio: '#8fae7d' };
 const priceTxt = it => it.ach ? '🏆 Logro: ' + (ACH.find(a => a[0] === it.ach) || ['', ''])[1] : it.st ? '✦ ' + it.st : '◉ ' + fmt(it.p || 0);
 function checkAch(g) {
   const S = SV.S, got = [];
@@ -71,8 +71,9 @@ const UI = {
     this.cur = id;
     if (id === 'sCover') this.cover(); else if (id === 'sGarage') this.garage(); else if (id === 'sRank') this.rank(); else if (id === 'sStory') this.story(); else if (id === 'sMis') this.missions(); else if (id === 'sAch') this.ach(); else if (id === 'sMent') this.ment(); else if (id === 'sSet') this.settings(); else if (id === 'sNiv') this.tablero(); else if (id === 'sTienda') this.tienda();
     this.tp = '';
-    const el = $(id); if (el) el.scrollTop = 0;
+    if (id !== 'sCover') this.lista(id).scrollTop = 0;
   },
+  lista(id) { return $(id).querySelector('.page') || $(id); },   /* (3.2) la pantalla no se mueve: se mueve su lista */
   hideScreens() { for (const s of document.querySelectorAll('.scr')) s.classList.remove('on'); this.cur = ''; },
   ov(id, on) { $(id).classList.toggle('on', !!on); },
   toast(txt, cls = '') {   /* (2.6) cola: los avisos salen uno tras otro y no chocan al empezar */
@@ -95,7 +96,8 @@ const UI = {
     $('dMent').hidden = !MENT.some(m => !S.ment[m.id] && (mentProg(S, m) >= m.n || S.coins >= m.price));
   },
   /* que el título nunca se salga de la pantalla (fuentes grandes del celular, pantallas angostas) */
-  fit() { for (const el of document.querySelectorAll('.cover .mega.t1, .cover .mega.t2')) { el.style.fontSize = ''; let fs = parseFloat(getComputedStyle(el).fontSize), n = 0; while (el.scrollWidth > el.clientWidth + 1 && fs > 24 && n++ < 60) { fs *= 0.95; el.style.fontSize = fs.toFixed(1) + 'px'; } } },
+  fit() { for (const el of document.querySelectorAll('.cover .mega.t1, .cover .mega.t2')) { el.style.fontSize = ''; let fs = parseFloat(getComputedStyle(el).fontSize), n = 0; while (el.scrollWidth > el.clientWidth + 1 && fs > 24 && n++ < 8) { fs *= Math.min(0.98, el.clientWidth / el.scrollWidth); el.style.fontSize = fs.toFixed(1) + 'px'; } }
+    for (const el of document.querySelectorAll('.cover .cgrid span')) { el.style.fontSize = ''; const k = el.clientWidth / el.scrollWidth; if (k < 0.99) el.style.fontSize = Math.max(7.5, parseFloat(getComputedStyle(el).fontSize) * k - 0.2).toFixed(1) + 'px'; } PANT.cabe(); },
   ment() {
     const S = SV.S; $('mtWallet').innerHTML = this.wallet();
     $('mtBody').innerHTML = MENT.map(m => {
@@ -187,7 +189,7 @@ const UI = {
   settings() {
     const S = SV.S, t = (k, on, lab, sub) => `<div class="opt"><span>${lab}${sub ? '<small>' + sub + '</small>' : ''}</span><button class="tg${on ? ' on' : ''}" data-act="set" data-arg="${k}">${on ? 'SÍ' : 'NO'}</button></div>`;
     const q = ['auto', 'alta', 'baja'].map(x => `<button class="${S.set.q === x ? 'on' : ''}" data-act="qual" data-arg="${x}">${x}</button>`).join('');
-    $('setBody').innerHTML = idiomaSel() + t('comic', S.set.comic, 'Estética de cómic', 'Tinta, semitono y papel. Cámbiala en Garaje → Estilo') + t('sfx', S.set.sfx, 'Efectos de sonido') + t('music', S.set.music, 'Música') + t('vib', S.set.vib, 'Vibración', 'En celulares compatibles') + t('fps', S.set.fps, 'Mostrar FPS') + t('lh', S.set.lh, 'Modo zurdo', 'Botón ⚡ IMPULSO a la izquierda') + t('hora', S.set.hora, 'Hora real', 'El cielo de Orbe sigue la hora de tu celular: atardecer y noche') +
+    $('setBody').innerHTML = idiomaSel() + t('comic', S.set.comic, 'Estética de cómic', 'Tinta, semitono y papel. Cámbiala en Garaje → Estilo') + t('sfx', S.set.sfx, 'Efectos de sonido') + t('music', S.set.music, 'Música') + t('vib', S.set.vib, 'Vibración', 'En celulares compatibles') + (PANT.nativo() || !matchMedia('(pointer:coarse)').matches ? '' : t('full', S.set.full, 'Pantalla completa', 'Al jugar, esconde la barra del navegador')) + t('fps', S.set.fps, 'Mostrar FPS') + t('lh', S.set.lh, 'Modo zurdo', 'Botón ⚡ IMPULSO a la izquierda') + t('hora', S.set.hora, 'Hora real', 'El cielo de Orbe sigue la hora de tu celular: atardecer y noche') +
       `<div class="opt"><span>Calidad gráfica<small>Auto ajusta según tu celular</small></span><div class="seg">${q}</div></div>
       <div class="opt"><span>Banda sonora<small>Mezcla: cada temporada y cada barrio con su tema. O solo rock, o solo electrónica</small></span><div class="seg">${[['mix', 'Mezcla'], ['rock', 'Rock'], ['electro', 'Electro']].map(x => `<button class="${S.set.mus === x[0] ? 'on' : ''}" data-act="mus" data-arg="${x[0]}">${x[1]}</button>`).join('')}</div></div>
       <div class="opt disco"><span>Tocadiscos<small>Doce temas propios. Cada temporada tiene el suyo: toca uno para oírlo</small></span><div class="row">${TEMP.map((T, i) => T.t).concat(['Portada', 'El final']).map((n, i) => `<button class="chip${AU.forz === i ? ' on' : ''}" data-act="tema" data-arg="${i}">${AU.forz === i ? '■' : '▶'} ${esc(n)}</button>`).join('')}</div></div>
@@ -197,7 +199,7 @@ const UI = {
       <div class="cat" style="color:#2b2112">Mis partidas (${S.runs.length})</div>
       <div class="row"><button class="btn" data-act="exp">Exportar .json</button><button class="btn" data-act="csv">Exportar .csv</button><button class="btn gh" data-act="imp">Importar</button></div>
       <div class="cat" style="color:#2b2112">Zona peligrosa</div><button class="btn red" data-act="reset">Borrar progreso</button>
-      <div class="film" style="margin-top:16px;--fc:#a42cff">RUN SCOOTER v${VERSION} · juego sin internet<br>Ciudad de Orbe · editorial EMSAY<br>Motor 3D propio · sin librerías · sin internet<br>Alegreya Sans © The Alegreya Sans Project Authors · SIL OFL 1.1</div>`;
+      <div class="film" style="margin-top:16px;--fc:#1b4459">RUN SCOOTER v${VERSION} · juego sin internet<br>Ciudad de Orbe · editorial EMSAY<br>Motor 3D propio · sin librerías · sin internet<br>Alegreya Sans © The Alegreya Sans Project Authors · SIL OFL 1.1</div>`;
   },
   hud: { s: -1, c: -1, d: -1, m: '', pk: '', b: -1, sl: 99, dl: '', en: -1, top: '' },
   updHud(g) {
@@ -240,9 +242,9 @@ const UI = {
     }
     const m = '×' + (g.mult * (P.x2 > 0 ? 2 : 1) * (g.veh.id === 'bike' ? 1.15 : 1) * (1 + 0.5 * P.boost)).toFixed(2).replace(/\.?0+$/, '');
     if (m !== H.m) { H.m = m; $('hMult').textContent = m; }
-    const pw = [['magnet', 'IMÁN', '#ff5a2a'], ['turbo', 'TURBO', '#ffc23a'], ['x2', '×2', '#ff2fb3'], ['glide', 'PARAGUAS', '#2dffb3']].filter(p => P[p[0]] > 0);
+    const pw = [['magnet', 'IMÁN', '#cf5a2e'], ['turbo', 'TURBO', '#d9a52f'], ['x2', '×2', '#b5402f'], ['glide', 'PARAGUAS', '#8fae7d']].filter(p => P[p[0]] > 0);
     const pk = pw.map(p => p[0]).join() + (P.shield ? 'S' : '');
-    if (pk !== H.pk) { H.pk = pk; $('hPow').innerHTML = pw.map(p => `<div class="pw" style="--c:${p[2]}"><span>${p[1]}</span><i><b id="pb-${p[0]}"></b></i></div>`).join('') + (P.shield ? '<div class="pw" style="--c:#39c8ff"><span>CASCO ✔</span></div>' : ''); }
+    if (pk !== H.pk) { H.pk = pk; $('hPow').innerHTML = pw.map(p => `<div class="pw" style="--c:${p[2]}"><span>${p[1]}</span><i><b id="pb-${p[0]}"></b></i></div>`).join('') + (P.shield ? '<div class="pw" style="--c:#6f9fa8"><span>CASCO ✔</span></div>' : ''); }
     for (const p of pw) { const el = $('pb-' + p[0]); if (el) el.style.width = (P[p[0]] / g.dur[p[0]] * 100).toFixed(1) + '%'; }
     $('hStum').hidden = !(P.stumble > 0 && P.alive);
   },

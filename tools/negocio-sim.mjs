@@ -5,7 +5,7 @@ const N = +(process.argv[2] || 40000);
 let a = 20261225; const rnd = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const U = (l, h) => l + (h - l) * rnd(), LU = (l, h) => Math.exp(U(Math.log(l), Math.log(h))), G = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(6.283185 * rnd()), LN = (med, s) => med * Math.exp(s * G());
 const FIJOS = 25 + 99 * 2 + 100 + 100 + 12 * 2;   // Play una vez, Apple dos años, Steam, Epic y dominio dos años (Microsoft y Amazon: por confirmar)
-const ESC = { 'sin plan': [3000, 80, 4000], 'con plan': [25000, 500, 25000] };   // medianas a 24 meses: instalaciones en celular, copias de PC, visitantes web
+const ESC = { 'sin plan': [3000, 80, 4000], 'comunidad pequeña': [8000, 150, 10000], 'con plan': [25000, 500, 25000] };   // medianas a 24 meses: instalaciones en celular, copias de PC, visitantes web
 function corre(k) {
   const [mi, mp, mw] = ESC[k], f = [];
   for (let i = 0; i < N; i++) {
