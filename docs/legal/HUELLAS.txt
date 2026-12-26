@@ -1,7 +1,7 @@
 Run Scooter · huellas SHA-256 de la obra
 Versión 3.2.0 · generado 2026-12-26
 Titular: el autor, cuenta de GitHub juanfeliperico369-stack (ver AVISO-LEGAL.md)
-Huella del conjunto (sha256 de esta lista): f311ffffd23e14843b2122e4400e6c5431168797792533ec357c676c9afa5285
+Huella del conjunto (sha256 de esta lista): 9f5900b623a63c097f35173d641e285b1ed1fc1cf43e45f5dd1a73b4577af82e
 
 d7fb4280f52f15a955cb49d5961b42a4628ee2180f1b5588a49eaa7da06cd532  AVISO-LEGAL.md
 41297f3aed4f84aa08de5daa0ecefea17ca398566ca794b351db061f2bb52df6  README.md
@@ -156,9 +156,11 @@ aa71345b3693d6412f995d477311ce05824837d279cff9e8465859cbdafa8b20  versiones/3.1.
 f6b01aa84b06e3677e4e8a447e560121a7560c4adeb225705aa38a01bff85b81  versiones/3.1.1/RunScooter-orbe-3.1.1.html
 23d259e847a8725bf93498220557d4fcebde35fdd496d80fc8c1691dec1880e6  versiones/3.1.1/RunScooter-original-3.1.1.html
 a25667082bba699629d13ac27585c0dd8da67abdc128a67434bc1478b54ba866  versiones/3.1.1/SHA256SUMS.txt
+6a4cce20bd7d04269786745a6b0937c5494e6917eeb604e84f13932e5bed1d83  versiones/3.2.0/RunScooter-orbe-3.2.0.apk
 85ed0243f0f972c7adf16416e42323363659b04b8c34c88b0f2d4e69cada75a6  versiones/3.2.0/RunScooter-orbe-3.2.0.html
+46d0dd32b649fa0be8c131f0883afc2741b49e31d8c35b03572566c3419f5b98  versiones/3.2.0/RunScooter-original-3.2.0.apk
 9e3bf175c4e22de3b44c7bb5785bb31f659a38ef968d96083cc142fc235297c8  versiones/3.2.0/RunScooter-original-3.2.0.html
-be3c7a2b184943254bda6b7642a504015c33ffdb49dbeea3ed63d56d617bc6e6  versiones/3.2.0/SHA256SUMS.txt
-327733f82ae9bd0c2a21407355d2b3bcbc91407a5265a83c0f6fc18285b8315d  versiones/index.html
+84f20b7e446cb9ef74f562592a0a333ee2432890d0ec918c07e5a7e94b2d19a2  versiones/3.2.0/SHA256SUMS.txt
+76567108a41cdc7ff015d19c9f266236a0f3864de26d02d4d556e16d251697ad  versiones/index.html
 9e3bf175c4e22de3b44c7bb5785bb31f659a38ef968d96083cc142fc235297c8  web/index.html
 85ed0243f0f972c7adf16416e42323363659b04b8c34c88b0f2d4e69cada75a6  web/orbe/index.html

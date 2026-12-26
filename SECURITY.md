@@ -28,8 +28,8 @@
     reemplaza la descarga principal**, porque no actualizaría la app ya instalada: la descarga principal es la APK de
     `versiones/<versión>/` firmada por el autor o, si no la hay, la última firmada con la llave estable; la nueva queda en
     `/prueba/` y `firma.txt` del sitio dice cuál es cuál.
-  - **Hoy (19‑dic‑2026) los dos Secrets no existen**: lo confirman los avisos de la última publicación. Créalos (paso 1 de
-    abajo) y vuelve a correr «Publicar Run Scooter» para que la 2.7.0 salga firmada con la llave de siempre.
+  - **La 3.2.0 se firmó a mano** con las llaves nuevas y quedó en `versiones/3.2.0/` (26‑dic‑2026). Para que las siguientes
+    salgan firmadas solas, el autor crea los dos Secrets (paso 1 de abajo).
 - **Llaves nuevas desde el 26‑dic‑2026**, a pedido del autor. Las frases de antes ya no sirven. Una APK firmada con las llaves
   anteriores (hasta la 2.6.0) no se actualiza sola: hay que exportar la partida, desinstalar e instalar la nueva.
 - **Huellas de los certificados** (para comprobar una APK con `apksigner verify --print-certs`):
